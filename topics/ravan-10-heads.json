@@ -1,0 +1,61 @@
+{
+  "topic": "ravan-10-heads",
+  "title": "Ravan Ke 10 Sar",
+  "language": "hi-IN",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "रामायण फिल्म आई... क्या रावण के दस सर सिर्फ कहानी हैं? या कुछ और? दशानन, यानी दस सिरों वाला रावण। शास्त्र कहते हैं, ये दस सर दस आंतरिक वृत्तियों के प्रतीक हैं। दस सिर, एक शरीर, यानी दस आवाज़ें, एक ही मन। काम, क्रोध, लोभ, मोह, मद, मात्सर्य, मन, बुद्धि, चित्त, अहंकार। हर सिर एक भावना, एक कमज़ोरी। दूसरा नज़रिया: दस इंद्रियाँ। पाँच ज्ञानेंद्रिय और पाँच कर्मेंद्रिय, जो हमें बाहर की दुनिया से बाँधती हैं, और भीतर की ओर देखने ही नहीं देतीं। और रावण खुद? वो सिर्फ राक्षस नहीं था। शिव का भक्त, वीणा वादक, वेदों का ज्ञाता, छह शास्त्रों का विद्वान। शिव तांडव स्तोत्र भी उसी की रचना मानी जाती है। ज्ञान था, तप था, शक्ति थी। लेकिन जब ज्ञान अहंकार बन गया, विद्वान रावण, दानव रावण बन गया। रामायण सिर्फ इतिहास नहीं, अपने अंदर के रावण को समझने का आईना है। आपके अंदर कौन सा सर सबसे मजबूत है? कमेंट में बताइए, और ऐसे ही ज्ञान के लिए फॉलो करना मत भूलिए।",
+  "text_caption": "Ramayana film aayi... kya Ravan ke 10 sar sirf kahani hain? Ya kuch aur? Dashanan, yani 10 siron wala Ravan. Shastra kehte hain, ye 10 sar 10 andar ki vrittiyon ke prateek hain. 10 sir, ek sharir, yani 10 awaazein, ek hi man. Kaam, krodh, lobh, moh, mad, matsarya, man, buddhi, chitta, ahankar. Har sar ek bhavna, ek kamzori. Dusra nazariya: 10 indriyan. 5 gyanendriye aur 5 karmendriye, jo hamein bahar ki duniya se bandhti hain, aur bheetar ki ore dekhne hi nahi detin. Aur Ravan khud? Woh sirf rakshas nahi tha. Shiv ka bhakt, veena vadak, Vedon ka gyata, chhah shastron ka vidwan. Shiv Tandav Stotra bhi usi ki rachna maani jaati hai. Gyan tha, tap tha, shakti thi. Lekin jab gyan ahankar ban gaya, vidwan Ravan, danav Ravan ban gaya. Ramayan sirf itihas nahi, apne andar ke Ravan ko samajhne ka aaina hai. Aapke andar kaun sa sar sabse strong hai? Comment mein bataiye, aur aise hi gyan ke liye follow karna mat bhooliye.",
+  "palette": {
+    "ground": "#120a1e",
+    "ink": "#fff2dc",
+    "accent": "#ff4d1f",
+    "accent2": "#f7b733",
+    "glow": "#ff8a1e",
+    "muted": "#b9a18c",
+    "obsidian": "#1b1030",
+    "ember": "#ff6a00"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "weight": 30,
+      "text_devanagari": "रामायण फिल्म आई... क्या रावण के दस सर सिर्फ कहानी हैं?",
+      "text_caption": "Ramayana film aayi... kya Ravan ke 10 sar sirf kahani hain?"
+    },
+    {
+      "index": 2,
+      "text_devanagari": "या कुछ और? दशानन, यानी दस सिरों वाला रावण। शास्त्र कहते हैं, ये दस सर दस आंतरिक वृत्तियों के प्रतीक हैं। दस सिर, एक शरीर, यानी दस आवाज़ें, एक ही मन।",
+      "text_caption": "Ya kuch aur? Dashanan, yani 10 siron wala Ravan. Shastra kehte hain, ye 10 sar 10 andar ki vrittiyon ke prateek hain. 10 sir, ek sharir, yani 10 awaazein, ek hi man."
+    },
+    {
+      "index": 3,
+      "text_devanagari": "काम, क्रोध, लोभ, मोह, मद, मात्सर्य, मन, बुद्धि, चित्त, अहंकार। हर सिर एक भावना, एक कमज़ोरी।",
+      "text_caption": "Kaam, krodh, lobh, moh, mad, matsarya, man, buddhi, chitta, ahankar. Har sar ek bhavna, ek kamzori."
+    },
+    {
+      "index": 4,
+      "text_devanagari": "दूसरा नज़रिया: दस इंद्रियाँ। पाँच ज्ञानेंद्रिय और पाँच कर्मेंद्रिय, जो हमें बाहर की दुनिया से बाँधती हैं, और भीतर की ओर देखने ही नहीं देतीं।",
+      "text_caption": "Dusra nazariya: 10 indriyan. 5 gyanendriye aur 5 karmendriye, jo hamein bahar ki duniya se bandhti hain, aur bheetar ki ore dekhne hi nahi detin."
+    },
+    {
+      "index": 5,
+      "text_devanagari": "और रावण खुद? वो सिर्फ राक्षस नहीं था। शिव का भक्त, वीणा वादक, वेदों का ज्ञाता, छह शास्त्रों का विद्वान। शिव तांडव स्तोत्र भी उसी की रचना मानी जाती है।",
+      "text_caption": "Aur Ravan khud? Woh sirf rakshas nahi tha. Shiv ka bhakt, veena vadak, Vedon ka gyata, chhah shastron ka vidwan. Shiv Tandav Stotra bhi usi ki rachna maani jaati hai."
+    },
+    {
+      "index": 6,
+      "text_devanagari": "ज्ञान था, तप था, शक्ति थी। लेकिन जब ज्ञान अहंकार बन गया, विद्वान रावण, दानव रावण बन गया।",
+      "text_caption": "Gyan tha, tap tha, shakti thi. Lekin jab gyan ahankar ban gaya, vidwan Ravan, danav Ravan ban gaya."
+    },
+    {
+      "index": 7,
+      "text_devanagari": "रामायण सिर्फ इतिहास नहीं, अपने अंदर के रावण को समझने का आईना है।",
+      "text_caption": "Ramayan sirf itihas nahi, apne andar ke Ravan ko samajhne ka aaina hai."
+    },
+    {
+      "index": 8,
+      "text_devanagari": "आपके अंदर कौन सा सर सबसे मजबूत है? कमेंट में बताइए, और ऐसे ही ज्ञान के लिए फॉलो करना मत भूलिए।",
+      "text_caption": "Aapke andar kaun sa sar sabse strong hai? Comment mein bataiye, aur aise hi gyan ke liye follow karna mat bhooliye."
+    }
+  ]
+}

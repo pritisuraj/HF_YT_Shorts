@@ -1,0 +1,28 @@
+{
+  "topic": "india-mini-continent",
+  "audio": "voice.wav",
+  "duration": 133.63,
+  "fps": 30,
+  "frames": 4009,
+  "generatedAt": "2026-12-24T08:10:00.000Z",
+  "alignment": {
+    "method": "whisper-plus-pause",
+    "model": "base",
+    "language": "hi",
+    "words": 254
+  },
+  "scenes": [
+    { "index": 1, "start": 0, "end": 4.5, "duration": 4.5 },
+    { "index": 2, "start": 4.5, "end": 12.1, "duration": 7.6 },
+    { "index": 3, "start": 12.1, "end": 17.95, "duration": 5.85 },
+    { "index": 4, "start": 17.95, "end": 26.99, "duration": 9.04 },
+    { "index": 5, "start": 26.99, "end": 36.12, "duration": 9.13 },
+    { "index": 6, "start": 36.12, "end": 46.14, "duration": 10.02 },
+    { "index": 7, "start": 46.14, "end": 59.76, "duration": 13.62 },
+    { "index": 8, "start": 59.76, "end": 75.2, "duration": 15.44 },
+    { "index": 9, "start": 75.2, "end": 85.53, "duration": 10.33 },
+    { "index": 10, "start": 85.53, "end": 97.81, "duration": 12.28 },
+    { "index": 11, "start": 97.81, "end": 113.79, "duration": 15.98 },
+    { "index": 12, "start": 113.79, "end": 133.63, "duration": 19.84 }
+  ]
+}

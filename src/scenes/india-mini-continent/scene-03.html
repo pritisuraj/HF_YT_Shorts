@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 03 — Continent Kya Hota Hai?</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="3" data-duration="5.85">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 3 • DEFINITION</span>
+    <span class="count"><b>03</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Globe atlas with 5 geographer parameters">
+      <defs>
+        <radialGradient id="s3globe" cx="40%" cy="34%" r="68%">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity=".42"/>
+          <stop offset="65%" stop-color="#1D2E47"/>
+          <stop offset="100%" stop-color="#0B1320"/>
+        </radialGradient>
+      </defs>
+      <!-- Atlas Globe -->
+      <g id="s3-globe" class="pop">
+        <circle cx="540" cy="690" r="248" fill="url(#s3globe)" stroke="#38BDF8" stroke-width="5"/>
+        <!-- Latitude/longitude ellipses -->
+        <ellipse cx="540" cy="690" rx="118" ry="248" fill="none" stroke="#38BDF8" stroke-width="2.5" opacity=".45"/>
+        <ellipse cx="540" cy="690" rx="200" ry="248" fill="none" stroke="#38BDF8" stroke-width="2" opacity=".3"/>
+        <line x1="292" y1="690" x2="788" y2="690" stroke="#38BDF8" stroke-width="2.5" opacity=".5"/>
+        <path d="M326 575 Q540 622 754 575" fill="none" stroke="#38BDF8" stroke-width="2.5" opacity=".4"/>
+        <path d="M326 805 Q540 758 754 805" fill="none" stroke="#38BDF8" stroke-width="2.5" opacity=".4"/>
+        <!-- Stylized landmasses -->
+        <path d="M402 586 Q456 544 520 568 Q556 598 526 646 Q490 662 456 648 Q420 638 402 586 Z" fill="#10B981" opacity=".82"/>
+        <path d="M568 564 Q648 538 712 582 Q702 642 648 666 Q618 716 592 690 Q574 636 568 564 Z" fill="#F97316" opacity=".86"/>
+        <path d="M454 714 Q524 700 546 756 Q522 830 480 840 Q442 798 454 714 Z" fill="#10B981" opacity=".76"/>
+        <path d="M626 758 Q686 742 720 788 Q696 842 636 828 Z" fill="#FBBF24" opacity=".8"/>
+      </g>
+      <!-- Orbiting info badges -->
+      <g id="s3-b1" class="pop">
+        <rect x="114" y="422" width="356" height="82" rx="41" fill="#1D2E47" stroke="#94A3B8" stroke-width="3.5"/>
+        <text x="292" y="473" font-size="27" font-weight="800" fill="#F8FAFC" text-anchor="middle">No 1 Strict Rule!</text>
+      </g>
+      <g id="s3-b2" class="pop">
+        <rect x="598" y="422" width="376" height="82" rx="41" fill="#1D2E47" stroke="#F97316" stroke-width="3.5"/>
+        <text x="786" y="473" font-size="27" font-weight="800" fill="#F97316" text-anchor="middle">5 Geographer Checks</text>
+      </g>
+      <!-- Bottom highlighted counter card -->
+      <g id="s3-card" class="pop">
+        <rect x="190" y="990" width="700" height="106" rx="34" fill="#1D2E47" stroke="#10B981" stroke-width="4"/>
+        <circle cx="264" cy="1043" r="32" fill="#10B981"/>
+        <text x="264" y="1055" font-size="38" font-weight="900" fill="#0B1320" text-anchor="middle">5</text>
+        <text x="580" y="1054" font-size="34" font-weight="800" fill="#F8FAFC" text-anchor="middle">Common Continent Parameters</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">CONTINENT KYA HOTA HAI?</div>
+    <div class="caption s">Koi ek <span class="c">strict rule</span> nahi hota, par geographers aam taur par <span class="a">5 khaas cheezein</span> dekhte hain.</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i><b id="bar-03"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("india-scene-03", 5.85, function (tl) {
+    tl.from("#s3-globe", { scale: .78, opacity: 0, duration: .65, ease: "back.out(1.6)" }, .1)
+      .from("#s3-b1", { x: -45, opacity: 0, duration: .45, ease: "power3.out" }, .75)
+      .from("#s3-b2", { x: 45, opacity: 0, duration: .45, ease: "power3.out" }, 1.45)
+      .from("#s3-card", { y: 46, scale: .9, opacity: 0, duration: .52, ease: "back.out(1.6)" }, 2.15)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .18)
+      .to("#s3-globe", { y: -10, duration: 1.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.5);
+  });
+</script>
+</body>
+</html>

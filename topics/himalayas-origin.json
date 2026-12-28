@@ -1,0 +1,105 @@
+{
+  "topic": "himalayas-origin",
+  "title": "Himalayas Origin: Collision That Built Peaks",
+  "language": "hi-IN",
+  "target_duration_sec": [
+    110,
+    130
+  ],
+  "theme": "alpine-night-glacial-peak",
+  "palette": {
+    "ground": "#0A1624",
+    "groundInner": "#14263B",
+    "surface": "#1B314A",
+    "border": "#2C4968",
+    "grid": "#203854",
+    "ink": "#F8FAFC",
+    "accent": "#7DD3FC",
+    "accent2": "#06B6D4",
+    "glow": "#E0F2FE",
+    "active": "#F59E0B",
+    "muted": "#94A3B8"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "text_devanagari": "दुनिया के सबसे ऊँचे पहाड़ — हिमालय — कभी एक गहरे समंदर के नीचे छुपे थे!",
+      "text_caption": "Duniya ke sabse oonche pahad - Himalayas - kabhi ek gahre samundar ke neeche chhupe the!",
+      "visual": "Cross-section of Indian and Eurasian plates colliding with turquoise Tethys Sea rising into glowing snow-capped Himalayan peaks."
+    },
+    {
+      "index": 2,
+      "text_devanagari": "चलिए चलते हैं पाँच से छह करोड़ साल पीछे। तब इंडिया गोंडवानालैंड से अलग होकर तेज़ी से नॉर्थ की तरफ़ बढ़ रहा था!",
+      "text_caption": "Chaliye chalte hain 5 se 6 crore saal peeche. Tab India Gondwanaland se alag hokar tezi se north ki taraf badh raha tha!",
+      "visual": "Minimal flat-vector globe map showing the Indian landmass breaking from Gondwanaland with bold sandstone-ochre northward motion arrows."
+    },
+    {
+      "index": 3,
+      "text_devanagari": "तब इंडिया और यूरेशिया के बीच कोई पहाड़ नहीं था — वहाँ फैला था एक विशाल, गहरा समंदर — टेथिस सी!",
+      "text_caption": "Tab India aur Eurasia ke beech koi pahad nahi tha - wahan faila tha ek vishal, gahra samundar - Tethys Sea!",
+      "visual": "Clean geological cross-section showing two distant land plates separated by a deep marine turquoise Tethys Sea basin."
+    },
+    {
+      "index": 4,
+      "text_devanagari": "करोड़ों सालों तक आसपास की नदियों ने मिट्टी, रेत और पत्थर — यानी सेडिमेंट्स — इस टेथिस समंदर के फ़्लोर पर जमा कर दिए।",
+      "text_caption": "Croreon saalon tak aaspaas ki nadiyon ne mitti, ret aur pathar - yaani sediments - is Tethys samundar ke floor par jama kar diye.",
+      "visual": "Animated river streams carrying layered ochre sand, mud, and pebble particles settling into stacked sediment bands on the Tethys Sea floor."
+    },
+    {
+      "index": 5,
+      "text_devanagari": "फिर आया सबसे बड़ा पल! लगभग पाँच करोड़ साल पहले, इंडियन प्लेट सीधा यूरेशियन प्लेट से टकरा गई। ये थी धरती की सबसे बड़ी टक्कर!",
+      "text_caption": "Phir aaya sabse bada pal! Lagbhag 5 crore saal pehle, Indian Plate seedha Eurasian Plate se takra gayi. Ye thi dharti ki sabse badi takkar!",
+      "visual": "Dramatic horizontal collision arrows slamming the Indian Plate block into the Eurasian Plate block with warm ochre shockwave rings."
+    },
+    {
+      "index": 6,
+      "text_devanagari": "इसे ऐसे समझिए — अगर आप टेबल पर रखे दो भारी कारपेट या कागज़ की शीट्स को एक-दूसरे की तरफ़ पुश करें, तो क्या होगा?",
+      "text_caption": "Ise aise samjhiye - agar aap table par rakhe do bhaari carpets ya kagaz ki sheets ko ek-doosre ki taraf push karein, to kya hoga?",
+      "visual": "Simple classroom analogy illustration: two flat colored sheets on a clean dark table with hands/arrows pushing inward from both sides."
+    },
+    {
+      "index": 7,
+      "text_devanagari": "बीच का नरम हिस्सा सीधा ऊपर की तरफ़ फ़ोल्ड और क्रम्पल होकर उठने लगता है — बिल्कुल छोटी पहाड़ियों जैसा!",
+      "text_caption": "Beech ka naram hissa seedha upar ki taraf fold aur crumple hokar uthne lagta hai - bilkul chhoti pahadiyon jaisa!",
+      "visual": "The pushed carpet/paper sheets buckling sharply upward in smooth sinusoidal folds forming mountain-like ridges."
+    },
+    {
+      "index": 8,
+      "text_devanagari": "बिल्कुल वैसे ही, टेथिस सी की ज़मीन और मोटे सेडिमेंट्स दोनों प्लेट्स के बीच दबकर ऊपर उठ गए — और खड़े हुए फ़ोल्ड माउंटेन्स, यानी हमारे हिमालय!",
+      "text_caption": "Bilkul waise hi, Tethys Sea ki zameen aur mote sediments dono plates ke beech dabkar upar uth gaye - aur khade hue fold mountains, yaani hamare Himalayas!",
+      "visual": "Tethys sediment strata crumpling vertically between the colliding plates into towering glacier-capped Himalayan fold mountain peaks."
+    },
+    {
+      "index": 9,
+      "text_devanagari": "और इसका सबसे हैरान करने वाला सबूत? आज भी हिमालय की ऊँचाई पर मरीन फ़ॉसिल्स — समंदरी जीवों और शेल्स के निशान — मिलते हैं!",
+      "text_caption": "Aur iska sabse hairan karne wala saboot? Aaj bhi Himalayas ki oonchai par marine fossils - samundari jeevon aur shells ke nishaan - milte hain!",
+      "visual": "High-altitude snow peak silhouette with zoomed magnifying badge revealing glowing ochre spiral ammonite and seashell fossils."
+    },
+    {
+      "index": 10,
+      "text_devanagari": "यानी जो बर्फीली चट्टानें आज बादलों को छूती हैं, वो कभी करोड़ों साल पहले किसी समंदर के नीचे दबी थीं!",
+      "text_caption": "Yaani jo barfili chattanein aaj baadlon ko chhooti hain, woh kabhi croreon saal pehle kisi samundar ke neeche dabi thin!",
+      "visual": "Split vertical comparison card: icy cloud-touching Himalayan ridge on top linked by dotted lines to ancient submerged seabed fossils below."
+    },
+    {
+      "index": 11,
+      "text_devanagari": "लेकिन कहानी अभी ख़त्म नहीं हुई! इंडियन प्लेट अब भी रुकी नहीं है — वह हर साल कुछ सेंटीमीटर नॉर्थ की तरफ़ पुश कर रही है।",
+      "text_caption": "Lekin kahani abhi khatam nahi hui! Indian Plate ab bhi ruki nahi hai - woh har saal kuch centimetres north ki taraf push kar rahi hai.",
+      "visual": "Modern satellite-style cross-section with a ruler badge showing steady annual northward push arrow of a few centimetres per year."
+    },
+    {
+      "index": 12,
+      "text_devanagari": "इसी वजह से माउंट एवरेस्ट और हिमालय आज भी धीरे-धीरे ऊँचे हो रहे हैं — और इसी भारी प्रेशर से इस इलाके में भूकंप भी आते हैं!",
+      "text_caption": "Isi wajah se Mt. Everest aur Himalayas aaj bhi dheere-dheere oonche ho rahe hain - aur isi bhaari pressure se is ilake mein earthquakes bhi aate hain!",
+      "visual": "Mt. Everest peak icon ticking subtly upward with altitude arrows while concentric seismic fault wave rings pulse along the plate boundary."
+    },
+    {
+      "index": 13,
+      "text_devanagari": "तो समंदर की मिट्टी से बने दुनिया के सबसे ऊँचे पहाड़ — ये है धरती की सबसे बड़ी टक्कर की कहानी! आपको सबसे ज़्यादा कौन सी ज्योग्राफ़ी स्टोरी जाननी है? कमेंट में बताएँ और ऐसे शॉर्ट्स के लिए फ़ॉलो करें!",
+      "text_caption": "To samundar ki mitti se bane duniya ke sabse oonche pahad - ye hai dharti ki sabse badi takkar ki kahani! Aapko sabse zyada kaun si Geography story jaanni hai? Comment mein batayein aur aise Shorts ke liye follow karein!",
+      "visual": "Hero summary frame of glowing Himalayan peaks over deep navy contours with crisp comment and follow pill badges."
+    }
+  ],
+  "text_devanagari": "दुनिया के सबसे ऊँचे पहाड़ — हिमालय — कभी एक गहरे समंदर के नीचे छुपे थे! चलिए चलते हैं पाँच से छह करोड़ साल पीछे। तब इंडिया गोंडवानालैंड से अलग होकर तेज़ी से नॉर्थ की तरफ़ बढ़ रहा था! तब इंडिया और यूरेशिया के बीच कोई पहाड़ नहीं था — वहाँ फैला था एक विशाल, गहरा समंदर — टेथिस सी! करोड़ों सालों तक आसपास की नदियों ने मिट्टी, रेत और पत्थर — यानी सेडिमेंट्स — इस टेथिस समंदर के फ़्लोर पर जमा कर दिए। फिर आया सबसे बड़ा पल! लगभग पाँच करोड़ साल पहले, इंडियन प्लेट सीधा यूरेशियन प्लेट से टकरा गई। ये थी धरती की सबसे बड़ी टक्कर! इसे ऐसे समझिए — अगर आप टेबल पर रखे दो भारी कारपेट या कागज़ की शीट्स को एक-दूसरे की तरफ़ पुश करें, तो क्या होगा? बीच का नरम हिस्सा सीधा ऊपर की तरफ़ फ़ोल्ड और क्रम्पल होकर उठने लगता है — बिल्कुल छोटी पहाड़ियों जैसा! बिल्कुल वैसे ही, टेथिस सी की ज़मीन और मोटे सेडिमेंट्स दोनों प्लेट्स के बीच दबकर ऊपर उठ गए — और खड़े हुए फ़ोल्ड माउंटेन्स, यानी हमारे हिमालय! और इसका सबसे हैरान करने वाला सबूत? आज भी हिमालय की ऊँचाई पर मरीन फ़ॉसिल्स — समंदरी जीवों और शेल्स के निशान — मिलते हैं! यानी जो बर्फीली चट्टानें आज बादलों को छूती हैं, वो कभी करोड़ों साल पहले किसी समंदर के नीचे दबी थीं! लेकिन कहानी अभी ख़त्म नहीं हुई! इंडियन प्लेट अब भी रुकी नहीं है — वह हर साल कुछ सेंटीमीटर नॉर्थ की तरफ़ पुश कर रही है। इसी वजह से माउंट एवरेस्ट और हिमालय आज भी धीरे-धीरे ऊँचे हो रहे हैं — और इसी भारी प्रेशर से इस इलाके में भूकंप भी आते हैं! तो समंदर की मिट्टी से बने दुनिया के सबसे ऊँचे पहाड़ — ये है धरती की सबसे बड़ी टक्कर की कहानी! आपको सबसे ज़्यादा कौन सी ज्योग्राफ़ी स्टोरी जाननी है? कमेंट में बताएँ और ऐसे शॉर्ट्स के लिए फ़ॉलो करें!",
+  "text_caption": "Duniya ke sabse oonche pahad - Himalayas - kabhi ek gahre samundar ke neeche chhupe the! Chaliye chalte hain 5 se 6 crore saal peeche. Tab India Gondwanaland se alag hokar tezi se north ki taraf badh raha tha! Tab India aur Eurasia ke beech koi pahad nahi tha - wahan faila tha ek vishal, gahra samundar - Tethys Sea! Croreon saalon tak aaspaas ki nadiyon ne mitti, ret aur pathar - yaani sediments - is Tethys samundar ke floor par jama kar diye. Phir aaya sabse bada pal! Lagbhag 5 crore saal pehle, Indian Plate seedha Eurasian Plate se takra gayi. Ye thi dharti ki sabse badi takkar! Ise aise samjhiye - agar aap table par rakhe do bhaari carpets ya kagaz ki sheets ko ek-doosre ki taraf push karein, to kya hoga? Beech ka naram hissa seedha upar ki taraf fold aur crumple hokar uthne lagta hai - bilkul chhoti pahadiyon jaisa! Bilkul waise hi, Tethys Sea ki zameen aur mote sediments dono plates ke beech dabkar upar uth gaye - aur khade hue fold mountains, yaani hamare Himalayas! Aur iska sabse hairan karne wala saboot? Aaj bhi Himalayas ki oonchai par marine fossils - samundari jeevon aur shells ke nishaan - milte hain! Yaani jo barfili chattanein aaj baadlon ko chhooti hain, woh kabhi croreon saal pehle kisi samundar ke neeche dabi thin! Lekin kahani abhi khatam nahi hui! Indian Plate ab bhi ruki nahi hai - woh har saal kuch centimetres north ki taraf push kar rahi hai. Isi wajah se Mt. Everest aur Himalayas aaj bhi dheere-dheere oonche ho rahe hain - aur isi bhaari pressure se is ilake mein earthquakes bhi aate hain! To samundar ki mitti se bane duniya ke sabse oonche pahad - ye hai dharti ki sabse badi takkar ki kahani! Aapko sabse zyada kaun si Geography story jaanni hai? Comment mein batayein aur aise Shorts ke liye follow karein!"
+}

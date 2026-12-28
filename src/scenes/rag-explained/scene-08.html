@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 08 — RAG Explained</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="8" data-duration="10.48">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 8 • STEP 1: RETRIEVAL</span>
+    <span class="count"><b>08</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="PDF split into chunks and searched">
+      <!-- Big PDF on Left -->
+      <g id="s8-pdf" class="pop">
+        <rect x="78" y="470" width="236" height="440" rx="30" fill="#2B2130" stroke="#FBBF24" stroke-width="5"/>
+        <rect x="110" y="508" width="96" height="40" rx="10" fill="#FBBF24"/>
+        <text x="158" y="537" font-size="22" font-weight="900" fill="#141016" text-anchor="middle">PDF</text>
+        <rect x="110" y="576" width="172" height="12" rx="6" fill="#F8FAFC" opacity=".45"/>
+        <rect x="110" y="608" width="150" height="12" rx="6" fill="#F8FAFC" opacity=".35"/>
+        <rect x="110" y="662" width="172" height="12" rx="6" fill="#38BDF8"/>
+        <rect x="110" y="694" width="156" height="12" rx="6" fill="#38BDF8" opacity=".7"/>
+        <rect x="110" y="748" width="166" height="12" rx="6" fill="#F8FAFC" opacity=".3"/>
+        <rect x="110" y="780" width="142" height="12" rx="6" fill="#F8FAFC" opacity=".25"/>
+        <text x="196" y="866" font-size="24" font-weight="800" fill="#FBBF24" text-anchor="middle">Notes / DB</text>
+      </g>
+      <!-- Arrow -->
+      <g id="s8-arr1" class="pop">
+        <path d="M332 690 H412" stroke="#FBBF24" stroke-width="8" stroke-linecap="round"/>
+        <path d="M392 668 L420 690 L392 712" fill="none" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Middle: Chunks stack -->
+      <g id="s8-chunks">
+        <g id="s8-c1" class="pop">
+          <rect x="444" y="456" width="234" height="92" rx="22" fill="#231A27" stroke="#4A3A4E" stroke-width="3"/>
+          <text x="561" y="510" font-size="24" font-weight="700" fill="#C8BDD0" text-anchor="middle">Chunk 1</text>
+        </g>
+        <g id="s8-c2" class="pop">
+          <rect x="444" y="576" width="234" height="92" rx="22" fill="#2B2130" stroke="#38BDF8" stroke-width="5"/>
+          <text x="561" y="618" font-size="24" font-weight="800" fill="#38BDF8" text-anchor="middle">Chunk 2 ✓</text>
+          <text x="561" y="648" font-size="19" font-weight="700" fill="#F8FAFC" text-anchor="middle">Exact Match!</text>
+        </g>
+        <g id="s8-c3" class="pop">
+          <rect x="444" y="696" width="234" height="92" rx="22" fill="#231A27" stroke="#4A3A4E" stroke-width="3"/>
+          <text x="561" y="750" font-size="24" font-weight="700" fill="#C8BDD0" text-anchor="middle">Chunk 3</text>
+        </g>
+        <g id="s8-c4" class="pop">
+          <rect x="444" y="816" width="234" height="92" rx="22" fill="#2B2130" stroke="#34D399" stroke-width="5"/>
+          <text x="561" y="858" font-size="24" font-weight="800" fill="#34D399" text-anchor="middle">Chunk 4 ✓</text>
+          <text x="561" y="888" font-size="19" font-weight="700" fill="#F8FAFC" text-anchor="middle">Exact Match!</text>
+        </g>
+      </g>
+      <!-- Search Magnifier + Result -->
+      <g id="s8-search" class="pop">
+        <path d="M694 622 L768 674" stroke="#38BDF8" stroke-width="6" stroke-dasharray="10 8"/>
+        <path d="M694 862 L768 746" stroke="#34D399" stroke-width="6" stroke-dasharray="10 8"/>
+        <rect x="772" y="592" width="230" height="236" rx="36" fill="#2B2130" stroke="#38BDF8" stroke-width="5"/>
+        <circle cx="887" cy="680" r="42" fill="none" stroke="#FBBF24" stroke-width="10"/>
+        <line x1="918" y1="712" x2="948" y2="742" stroke="#FBBF24" stroke-width="12" stroke-linecap="round"/>
+        <text x="887" y="788" font-size="26" font-weight="800" fill="#F8FAFC" text-anchor="middle">Best Match</text>
+      </g>
+      <!-- Top label -->
+      <g id="s8-top" class="pop">
+        <rect x="290" y="366" width="500" height="62" rx="31" fill="#2B2130" stroke="#38BDF8" stroke-width="2.5"/>
+        <text x="540" y="406" font-size="26" font-weight="800" fill="#38BDF8" text-anchor="middle">Cut into Chunks → Search Exact Lines</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">STEP 1 · RETRIEVAL</div>
+    <div class="caption xs">PDF aur notes ko chhote <span class="a">chunks</span> mein kaat kar, sirf sawal se milte-julte <span class="c">asli paragraphs</span> nikaale jaate hain.</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-08"></b></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("rag-scene-08", 10.48, function (tl) {
+    tl.from("#s8-top", { y: -24, opacity: 0, duration: .45, ease: "power2.out" }, .1)
+      .from("#s8-pdf", { x: -45, opacity: 0, duration: .55, ease: "back.out(1.4)" }, .25)
+      .from("#s8-arr1", { scale: 0, opacity: 0, duration: .4, ease: "back.out(2)" }, 1.1)
+      .from("#s8-c1", { x: -24, opacity: 0, duration: .4, ease: "power2.out" }, 1.5)
+      .from("#s8-c2", { x: -24, opacity: 0, duration: .4, ease: "back.out(1.6)" }, 1.85)
+      .from("#s8-c3", { x: -24, opacity: 0, duration: .4, ease: "power2.out" }, 2.2)
+      .from("#s8-c4", { x: -24, opacity: 0, duration: .4, ease: "back.out(1.6)" }, 2.55)
+      .from("#s8-search", { scale: .8, opacity: 0, duration: .6, ease: "back.out(1.6)" }, 4.2)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .1)
+      .from(".caption", { y: 32, opacity: 0, duration: .5, ease: "power3.out" }, .25)
+      .to("#s8-c2, #s8-c4", { scale: 1.05, duration: .7, yoyo: true, repeat: 2, ease: "sine.inOut" }, 5.0);
+  });
+</script>
+</body>
+</html>

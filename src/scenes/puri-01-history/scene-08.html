@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-01-history — Scene 08</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="8" data-duration="10.36" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#F5B041" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.32"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HISTORY</span>
+    </div>
+
+    <div class="hero-stage">
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Apex Box: Lord Jagannath (Supreme Sovereign) -->
+        <g id="tier-1">
+          <rect x="200" y="130" width="680" height="190" rx="34" fill="#161B26" stroke="#F5B041" stroke-width="5"/>
+          <circle cx="540" cy="196" r="24" fill="#F5B041" opacity="0.22"/>
+          <circle cx="540" cy="196" r="10" fill="#F5B041"/>
+          <text x="540" y="252" text-anchor="middle" fill="#F5B041" font-family="Consolas, monospace" font-size="22" font-weight="800" letter-spacing="0.16em">REAL SOVEREIGNTY</text>
+          <text x="540" y="298" text-anchor="middle" fill="#F4F4F5" font-family="Segoe UI, sans-serif" font-size="40" font-weight="800">Lord Jagannath</text>
+        </g>
+
+        <!-- Downward Dashed Connector 1 -->
+        <line id="conn-1" x1="540" y1="322" x2="540" y2="412" stroke="#F5B041" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
+        <polygon points="526,404 554,404 540,428" fill="#F5B041"/>
+
+        <!-- Middle Box: King as Rauta (Deputy / Servant) -->
+        <g id="tier-2">
+          <rect x="230" y="430" width="620" height="180" rx="32" fill="#161B26" stroke="#E05252" stroke-width="4.5"/>
+          <text x="540" y="492" text-anchor="middle" fill="#E05252" font-family="Consolas, monospace" font-size="22" font-weight="800" letter-spacing="0.16em">RAUTA • DEPUTY / SERVANT</text>
+          <text x="540" y="544" text-anchor="middle" fill="#F4F4F5" font-family="Segoe UI, sans-serif" font-size="38" font-weight="800">Eastern Ganga King</text>
+          <text x="540" y="584" text-anchor="middle" fill="#9CA3AF" font-size="24">Rules on behalf of the deity</text>
+        </g>
+
+        <!-- Downward Dashed Connector 2 -->
+        <line id="conn-2" x1="540" y1="612" x2="540" y2="690" stroke="#E05252" stroke-width="4.5" stroke-dasharray="10 8" stroke-linecap="round"/>
+        <polygon points="526,682 554,682 540,704" fill="#E05252"/>
+
+        <!-- Bottom Box: Kingdom / Administration -->
+        <g id="tier-3">
+          <rect x="260" y="706" width="560" height="136" rx="28" fill="#161B26" stroke="#38BDF8" stroke-width="3.5"/>
+          <text x="540" y="762" text-anchor="middle" fill="#38BDF8" font-family="Consolas, monospace" font-size="21" font-weight="800" letter-spacing="0.14em">GOVERNANCE</text>
+          <text x="540" y="808" text-anchor="middle" fill="#F4F4F5" font-family="Segoe UI, sans-serif" font-size="34" font-weight="800">Kalinga / Odisha State</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 48px; top: 214px;">SOVEREIGN POWER</div>
+      <div id="co-right" class="callout-pill coral" style="right: 48px; top: 214px;">KING = SERVANT</div>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Iska matlab tha ki rajya ki asli satta Bhagwan Jagannath ki hai, aur raja bas unke sewak ke roop mein shasan karta hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-01-scene-08", 10.36, function (tl, ctx) {
+      tl.from("#tier-1", { y: -40, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 0.1);
+      ctx.ambient.drawLine(tl, document.getElementById("conn-1"), 0.55, 0.45);
+      tl.from("#tier-2", { scale: 0.88, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 0.8);
+      ctx.ambient.drawLine(tl, document.getElementById("conn-2"), 1.25, 0.45);
+      tl.from("#tier-3", { y: 40, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 1.5);
+      ctx.ambient.pulse(tl, "#tier-1", 10.36, 1.03, 2.8);
+      tl.from("#co-left", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.3);
+      tl.from("#co-right", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.6);
+    }, {
+      heroMode: "svg"
+    });
+  </script>
+</body>
+</html>

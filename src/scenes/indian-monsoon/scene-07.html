@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 07 — Arabian Sea & Western Ghats</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="7" data-duration="6.84">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">BRANCH 1 • WESTERN GHATS</span>
+    <span class="count"><b>07</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ab7" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#60A5FA"/></marker>
+        <linearGradient id="cl7" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#475569"/><stop offset="1" stop-color="#1E293B"/></linearGradient>
+      </defs>
+      <!-- Ocean floor on left -->
+      <rect x="64" y="690" width="380" height="190" rx="28" fill="#0C4A6E" opacity=".6" stroke="#60A5FA" stroke-width="3.5"/>
+      <text x="254" y="794" text-anchor="middle" font-size="30" font-weight="900" fill="#93C5FD">ARABIAN SEA</text>
+      <!-- Western Ghats steep ridge -->
+      <g id="s7-ghats" class="pop">
+        <path d="M404 880 L470 500 L560 400 L660 460 L790 610 L1016 610 L1016 880 Z" fill="#193238" stroke="#34D399" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M470 500 L560 400 L626 440 L558 478 Z" fill="#34D399" opacity=".32"/>
+        <text x="640" y="730" text-anchor="middle" font-size="34" font-weight="900" fill="#34D399">WESTERN GHATS</text>
+        <text x="640" y="776" text-anchor="middle" font-size="25" font-weight="700" fill="#F8FAFC">Kerala Coast Entry</text>
+      </g>
+      <!-- Rising moist wind arrows -->
+      <g id="s7-wind" fill="none" stroke="#60A5FA" stroke-width="14" stroke-linecap="round">
+        <path d="M128 600 Q330 590 420 420" marker-end="url(#ab7)"/>
+        <path d="M168 520 Q340 505 450 320" stroke-width="10" stroke-dasharray="14 12" opacity=".82" marker-end="url(#ab7)"/>
+      </g>
+      <!-- Heavy Storm Cloud parked above Ghats -->
+      <g id="s7-cloud" class="pop" transform="translate(360, 170)">
+        <path d="M68 124 C28 124 18 86 48 66 C56 30 104 16 138 42 C162 12 222 24 234 62 C268 66 280 108 250 124 Z" fill="url(#cl7)" stroke="#60A5FA" stroke-width="5"/>
+        <text x="144" y="92" text-anchor="middle" font-size="26" font-weight="900" fill="#F8FAFC">RAIN CLOUD</text>
+      </g>
+      <!-- Heavy Rain Lines -->
+      <g id="s7-rain" stroke="#60A5FA" stroke-width="7" stroke-linecap="round">
+        <line x1="428" y1="322" x2="396" y2="412"/>
+        <line x1="478" y1="322" x2="446" y2="412" stroke="#34D399"/>
+        <line x1="528" y1="322" x2="496" y2="412"/>
+        <line x1="578" y1="322" x2="546" y2="412" stroke="#F8FAFC"/>
+        <line x1="454" y1="440" x2="424" y2="520" stroke="#34D399"/>
+        <line x1="504" y1="440" x2="474" y2="520"/>
+      </g>
+      <g id="s7-tag" class="pop" transform="translate(706, 200)">
+        <rect width="290" height="74" rx="37" fill="#193238" stroke="#34D399" stroke-width="3.5"/>
+        <text x="145" y="47" text-anchor="middle" font-size="26" font-weight="900" fill="#34D399">🌧 BHAARI BARISH</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">KERALA COAST • OROGRAPHIC RAIN</div>
+    <div class="caption s"><span class="b">Arabian Sea branch</span> Kerala se entry maarti hai aur oonche <span class="m">Western Ghats</span> se takrakar bhaari barish karti hai!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-07"></b></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("monsoon-scene-07", 6.84, function (tl) {
+    tl.from("#s7-ghats", { y: 60, opacity: 0, duration: .6, ease: "power3.out" }, 0)
+      .from("#s7-wind path", { opacity: 0, x: -40, stagger: .22, duration: .65, ease: "power2.out" }, .6)
+      .from("#s7-cloud", { scale: .6, y: -30, opacity: 0, duration: .55, ease: "back.out(1.7)" }, 1.4)
+      .from("#s7-rain line", { opacity: 0, y: -24, stagger: .12, duration: .4 }, 2.0)
+      .from("#s7-tag", { scale: .7, opacity: 0, duration: .45, ease: "back.out(1.8)" }, 2.8)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .1)
+      .from(".caption", { y: 30, opacity: 0, duration: .45 }, .2)
+      .to("#s7-rain", { y: 26, duration: .65, yoyo: true, repeat: 4, ease: "sine.inOut" }, 3.0);
+  });
+</script>
+</body>
+</html>

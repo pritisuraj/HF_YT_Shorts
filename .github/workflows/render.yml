@@ -1,0 +1,122 @@
+name: Render Shorts (Parallel Matrix)
+
+on:
+  workflow_dispatch:
+    inputs:
+      topics:
+        description: "Comma-separated topic slugs (e.g. pangaea-story,indian-monsoon)"
+        required: true
+        type: string
+      run_audio_sync:
+        description: "Run audio sync (Python + faster-whisper) before rendering"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: Parse topic matrix
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.parse.outputs.matrix }}
+    steps:
+      - name: Parse comma-separated topics
+        id: parse
+        env:
+          RAW_TOPICS: ${{ github.event.inputs.topics }}
+        run: |
+          node -e '
+            const raw = process.env.RAW_TOPICS || "";
+            const list = raw
+              .split(",")
+              .map(s => s.trim())
+              .filter(Boolean);
+            if (!list.length) {
+              console.error("No valid topic slugs provided.");
+              process.exit(1);
+            }
+            console.log("Topics:", list);
+            require("fs").appendFileSync(
+              process.env.GITHUB_OUTPUT,
+              "matrix=" + JSON.stringify({ topic: list }) + "\n"
+            );
+          '
+
+  render:
+    name: Render ${{ matrix.topic }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install FFmpeg & Chromium system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            fonts-noto-core \
+            fonts-noto-ui-core \
+            libatk1.0-0 \
+            libatk-bridge2.0-0 \
+            libcups2 \
+            libdrm2 \
+            libxkbcommon0 \
+            libxcomposite1 \
+            libxdamage1 \
+            libxfixes3 \
+            libxrandr2 \
+            libgbm1 \
+            libasound2t64 || sudo apt-get install -y --no-install-recommends libasound2
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Puppeteer Chromium browser
+        run: npx puppeteer browsers install chrome
+
+      - name: Setup Python & faster-whisper (optional audio sync)
+        if: ${{ github.event.inputs.run_audio_sync == 'true' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install faster-whisper
+        if: ${{ github.event.inputs.run_audio_sync == 'true' }}
+        run: pip install --no-cache-dir faster-whisper
+
+      - name: Run audio sync
+        if: ${{ github.event.inputs.run_audio_sync == 'true' }}
+        run: npm run audio -- --topic "${{ matrix.topic }}"
+
+      - name: Render final MP4 & thumbnail
+        run: npm run render -- --topic "${{ matrix.topic }}"
+
+      - name: Collect artifacts
+        shell: bash
+        run: |
+          mkdir -p "artifact-${{ matrix.topic }}"
+          find out -maxdepth 2 -type f \( -name "*${{ matrix.topic }}*.mp4" -o -name "*${{ matrix.topic }}*.png" \) -exec cp {} "artifact-${{ matrix.topic }}/" \;
+          ls -lh "artifact-${{ matrix.topic }}"
+
+      - name: Upload rendered MP4 & thumbnail
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ matrix.topic }}
+          path: artifact-${{ matrix.topic }}/*
+          if-no-files-found: error
+          retention-days: 14

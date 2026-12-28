@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ravan Ke 10 Sar - Scene 1</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  .ring {
+    position: absolute; width: 760px; height: 760px; border-radius: 999px;
+    border: 2px solid rgba(255, 242, 220, .08);
+    box-shadow: inset 0 0 120px rgba(255, 138, 30, .10);
+  }
+  .ring::after {
+    content: ""; position: absolute; inset: 70px; border-radius: 999px;
+    border: 2px dashed rgba(247, 183, 51, .16);
+  }
+  .orbs { position: relative; display: flex; align-items: flex-start; gap: 20px; z-index: 2; }
+  .orbs .orb { width: 56px; height: 56px; flex: none; }
+  .orbs .orb:nth-child(1)  { margin-top: 40px; }
+  .orbs .orb:nth-child(2)  { margin-top: 24px; }
+  .orbs .orb:nth-child(3)  { margin-top: 12px; }
+  .orbs .orb:nth-child(4)  { margin-top: 4px; }
+  .orbs .orb:nth-child(5)  { margin-top: 0; width: 66px; height: 66px; }
+  .orbs .orb:nth-child(6)  { margin-top: 0; width: 66px; height: 66px; }
+  .orbs .orb:nth-child(7)  { margin-top: 4px; }
+  .orbs .orb:nth-child(8)  { margin-top: 12px; }
+  .orbs .orb:nth-child(9)  { margin-top: 24px; }
+  .orbs .orb:nth-child(10) { margin-top: 40px; }
+  .ten {
+    position: relative; z-index: 2; display: flex; align-items: baseline; gap: 22px;
+    font-weight: 800; letter-spacing: -0.04em;
+  }
+  .ten .n {
+    font-size: 220px; line-height: .9;
+    background: linear-gradient(160deg, var(--accent2) 10%, var(--accent) 78%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 60px rgba(255, 138, 30, .35));
+  }
+  .ten .label {
+    font-size: 44px; letter-spacing: .30em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; padding-bottom: 22px;
+  }
+  .caption { font-size: 90px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sky"></div>
+  <div class="dots"></div>
+  <div class="vignette"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="topline"><div class="fill" id="fill"></div></div>
+
+  <div class="content">
+    <div class="topbar">
+      <span class="pill">Ravan Ke 10 Sar</span>
+      <span class="count">01 / 08</span>
+    </div>
+
+    <div class="art">
+      <div class="ring"></div>
+      <div class="orbs" id="orbs">
+        <span class="orb"></span><span class="orb"></span><span class="orb"></span>
+        <span class="orb"></span><span class="orb"></span><span class="orb"></span>
+        <span class="orb"></span><span class="orb"></span><span class="orb"></span>
+        <span class="orb"></span>
+      </div>
+      <div class="ten" id="ten">
+        <span class="n">10</span>
+        <span class="label">sar</span>
+      </div>
+    </div>
+
+    <div class="copy">
+      <div class="kicker" id="k1">Ramayana film aayi...</div>
+      <div class="caption" id="c1">Kya Ravan ke <span class="gold">10 sar</span> sirf kahani hain?</div>
+    </div>
+  </div>
+</div>
+
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+  const DURATION = 4.64;
+  const tl = gsap.timeline({ paused: true });
+  tl.to("#fill", { width: "100%", duration: DURATION, ease: "none" }, 0)
+    .from("#orbs .orb", { scale: 0, opacity: 0, duration: .34, stagger: .035, ease: "back.out(2)" }, .05)
+    .from("#ten", { y: 54, opacity: 0, scale: .92, duration: .5, ease: "power3.out" }, .12)
+    .from("#k1", { y: 26, opacity: 0, duration: .4, ease: "power2.out" }, .08)
+    .from("#c1", { y: 44, opacity: 0, duration: .55, ease: "power3.out" }, .16);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["ravan-scene-01"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 10 — The Twist</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="10" data-duration="12.28">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 10 • THE TWIST</span>
+    <span class="count"><b>10</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="4 ticks out of 5 scorecard highlighting point 5">
+      <!-- 4 Emerald Ticked Rows -->
+      <g id="s10-r1" class="pop" transform="translate(120, 398)">
+        <rect width="840" height="96" rx="28" fill="#1D2E47" stroke="#10B981" stroke-width="3.5"/>
+        <circle cx="58" cy="48" r="26" fill="#10B981"/>
+        <text x="58" y="58" font-size="30" font-weight="900" fill="#0B1320" text-anchor="middle">✓</text>
+        <text x="116" y="58" font-size="34" font-weight="800" fill="#F8FAFC">1. Alag Indian Tectonic Plate</text>
+      </g>
+      <g id="s10-r2" class="pop" transform="translate(120, 514)">
+        <rect width="840" height="96" rx="28" fill="#1D2E47" stroke="#10B981" stroke-width="3.5"/>
+        <circle cx="58" cy="48" r="26" fill="#10B981"/>
+        <text x="58" y="58" font-size="30" font-weight="900" fill="#0B1320" text-anchor="middle">✓</text>
+        <text x="116" y="58" font-size="34" font-weight="800" fill="#F8FAFC">2. Clear Natural Borders</text>
+      </g>
+      <g id="s10-r3" class="pop" transform="translate(120, 630)">
+        <rect width="840" height="96" rx="28" fill="#1D2E47" stroke="#10B981" stroke-width="3.5"/>
+        <circle cx="58" cy="48" r="26" fill="#10B981"/>
+        <text x="58" y="58" font-size="30" font-weight="900" fill="#0B1320" text-anchor="middle">✓</text>
+        <text x="116" y="58" font-size="34" font-weight="800" fill="#F8FAFC">3. Physical &amp; Climate Diversity</text>
+      </g>
+      <g id="s10-r4" class="pop" transform="translate(120, 746)">
+        <rect width="840" height="96" rx="28" fill="#1D2E47" stroke="#10B981" stroke-width="3.5"/>
+        <circle cx="58" cy="48" r="26" fill="#10B981"/>
+        <text x="58" y="58" font-size="30" font-weight="900" fill="#0B1320" text-anchor="middle">✓</text>
+        <text x="116" y="58" font-size="34" font-weight="800" fill="#F8FAFC">4. Culture &amp; Unique Wildlife</text>
+      </g>
+      <!-- Point 5: Highlighted Twist Card -->
+      <g id="s10-r5" class="pop" transform="translate(96, 886)">
+        <rect width="888" height="156" rx="38" fill="#431407" stroke="#F97316" stroke-width="6"/>
+        <circle cx="82" cy="78" r="42" fill="#F97316"/>
+        <text x="82" y="95" font-size="52" font-weight="900" fill="#0B1320" text-anchor="middle">?</text>
+        <text x="158" y="70" font-size="40" font-weight="900" fill="#F97316">5. Bada, Alag Landmass</text>
+        <text x="158" y="114" font-size="28" font-weight="700" fill="#FDBA74">Yahin aata hai asli TWIST!</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">SCORE: 4 / 5</div>
+    <div class="caption">To phir India <span class="a">poora continent</span> kyun nahi hai?<br>Yahin hai point 5 aur <span class="y">asli twist!</span></div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-10"></b></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("india-scene-10", 12.28, function (tl) {
+    tl.from("#s10-r1, #s10-r2, #s10-r3, #s10-r4", { x: -40, opacity: 0, duration: .38, stagger: .12, ease: "power2.out" }, .1)
+      .from("#s10-r5", { scale: .78, opacity: 0, duration: .56, ease: "back.out(1.9)" }, .95)
+      .to("#s10-r5", { scale: 1.03, duration: .65, yoyo: true, repeat: 2, ease: "sine.inOut" }, 1.7)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .18);
+  });
+</script>
+</body>
+</html>

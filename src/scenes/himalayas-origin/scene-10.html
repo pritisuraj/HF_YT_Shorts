@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 10 — From Seabed to Sky</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="10" data-duration="7.08">
+  <div class="sky"></div>
+  <svg class="contours" viewBox="0 0 1080 1920" fill="none"><path d="M-60 440 Q280 350 540 440 T1140 410" stroke="#7DD3FC" stroke-width="1.3" opacity=".35"/><path d="M-60 1290 Q280 1200 540 1290 T1140 1260" stroke="#06B6D4" stroke-width="1.3" opacity=".42"/></svg>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SEABED TO CLOUDS</span>
+    <span class="count"><b>10</b> / 13</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Comparison between snowy mountain peak today and seabed crores of years ago">
+      <!-- Top Card: Today -->
+      <g id="s10-top" class="pop">
+        <rect x="130" y="130" width="820" height="276" rx="44" fill="#1B314A" stroke="#7DD3FC" stroke-width="4.5"/>
+        <polygon points="210,360 326,184 442,360" fill="#2B4B6B" stroke="#E0F2FE" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M326 184 L286 248 L308 242 L326 264 L346 240 L366 248 Z" fill="#E0F2FE"/>
+        <text x="690" y="238" font-size="30" font-weight="800" fill="#7DD3FC" text-anchor="middle" letter-spacing="2">AAJ (TODAY)</text>
+        <text x="690" y="302" font-size="40" font-weight="900" fill="#F8FAFC" text-anchor="middle">Baadlon Ko Chhooti</text>
+        <text x="690" y="352" font-size="40" font-weight="900" fill="#E0F2FE" text-anchor="middle">Barfili Chattanein!</text>
+      </g>
+      <!-- Vertical Time Arrow -->
+      <g id="s10-mid" class="pop">
+        <line x1="540" y1="428" x2="540" y2="546" stroke="#F59E0B" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 10"/>
+        <polygon points="540,410 518,448 562,448" fill="#F59E0B"/>
+        <rect x="332" y="458" width="416" height="60" rx="30" fill="#0A1624" stroke="#F59E0B" stroke-width="3.5"/>
+        <text x="540" y="497" font-size="25" font-weight="800" fill="#F59E0B" text-anchor="middle" letter-spacing="2">CROREON SAAL PEHLE</text>
+      </g>
+      <!-- Bottom Card: Ancient Seabed -->
+      <g id="s10-bot" class="pop">
+        <rect x="130" y="574" width="820" height="276" rx="44" fill="#0F2536" stroke="#06B6D4" stroke-width="4.5"/>
+        <path d="M180 688 Q260 658 340 688 T500 688 L500 810 L180 810 Z" fill="#06B6D4" opacity=".5"/>
+        <circle cx="332" cy="744" r="46" fill="#0A1624" stroke="#F59E0B" stroke-width="5"/>
+        <path d="M332 722 A22 22 0 1 1 310 744 A14 14 0 1 1 324 758 A7 7 0 1 1 332 751" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <text x="690" y="684" font-size="30" font-weight="800" fill="#06B6D4" text-anchor="middle" letter-spacing="2">ANCIENT SEABED</text>
+        <text x="690" y="748" font-size="40" font-weight="900" fill="#F8FAFC" text-anchor="middle">Tethys Samundar</text>
+        <text x="690" y="798" font-size="40" font-weight="900" fill="#67E8F9" text-anchor="middle">Ke Neeche Dabi Thin!</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">MIND-BLOWING FACT</div>
+    <div class="caption s">Jo barfili chattanein aaj <span class="i">baadlon ko chhooti hain</span>, woh kabhi <span class="o">croreon saal pehle</span> samundar ke neeche thin!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-10"></b></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("himalayas-scene-10", 7.08, function (tl) {
+    tl.from("#s10-bot", { y: 50, opacity: 0, duration: .55, ease: "back.out(1.5)" }, .15)
+      .from("#s10-mid", { scale: .6, opacity: 0, duration: .45, ease: "back.out(1.8)" }, .65)
+      .from("#s10-top", { y: -50, opacity: 0, duration: .55, ease: "back.out(1.5)" }, 1.0)
+      .to("#s10-top", { y: -8, duration: 1.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.0)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .16);
+  });
+</script>
+</body>
+</html>

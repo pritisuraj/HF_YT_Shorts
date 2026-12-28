@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-01-history — Scene 01</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="1" data-duration="5.28" data-hero-mode="image">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#F5B041" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.38"/>
+        <circle cx="540" cy="740" r="375" stroke="#F4F4F5" stroke-width="1.2" opacity="0.22"/>
+        <circle cx="540" cy="740" r="545" stroke="#E05252" stroke-width="1.3" stroke-dasharray="6 18" opacity="0.28"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HISTORY</span>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-img-wrap">
+        <img class="hero-img" src="./assets/1.png" alt="Puri Jagannath Temple" />
+      </div>
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="hero-core" class="pop">
+          <path d="M430 700 C432 500 460 300 512 220 L568 220 C620 300 648 500 650 700 Z" fill="#161B26" stroke="#F5B041" stroke-width="5"/>
+          <rect x="380" y="700" width="320" height="120" rx="12" fill="#161B26" stroke="#E05252" stroke-width="5"/>
+        </g>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M270 290 L425 460" stroke="#E05252" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <path id="ld-right" d="M810 290 L655 460" stroke="#F5B041" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill coral" style="left: 48px; top: 214px;">OPSC PRELIMS TRAP</div>
+      <div id="co-right" class="callout-pill gold" style="right: 48px; top: 214px;">1112 → 1230 CE</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      SIRF <span class="coral">ANANGABHIMA DEVA</span>? — <span class="gold">1 MARK GAYA</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Agar aapko sirf Anangabhima Deva yaad hai, to OPSC Prelims mein 1 mark gaya."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-01-scene-01", 5.28, function (tl, ctx) {
+      tl.from(".hero-img-wrap", { scale: 0.88, opacity: 0, duration: 0.65, ease: "back.out(1.4)" }, 0);
+      tl.from("#co-left", { y: -26, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.25);
+      tl.from("#co-right", { y: -26, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.42);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.3, 0.45);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.48, 0.45);
+      tl.from("#sub-lbl", { y: 18, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.6);
+    }, {
+      heroMode: "image",
+      heroAsset: "./assets/1.png"
+    });
+  </script>
+</body>
+</html>

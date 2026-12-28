@@ -1,0 +1,25 @@
+{
+  "name": "hyperframes-shorts",
+  "version": "1.0.0",
+  "description": "Automated YouTube Shorts / Reels explainer video pipeline (1080x1920 @ 30 fps, Hindi VO + Hinglish captions).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node scripts/preview-scene1.mjs",
+    "audio": "node scripts/audio-sync.mjs",
+    "render": "node scripts/render.mjs",
+    "check": "npx hyperframes check src"
+  },
+  "keywords": [
+    "shorts",
+    "reels",
+    "explainer",
+    "hyperframes"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "gsap": "^3.15.0",
+    "hyperframes": "^0.10.63",
+    "puppeteer": "^26.3.0"
+  }
+}

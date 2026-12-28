@@ -1,0 +1,2370 @@
+#!/usr/bin/env node
+/**
+ * Static Scene 1 color preview PNG generator (1080x1920).
+ *
+ * Reads topics/<topic>.json, paints Scene 1's hook in the topic palette with
+ * the flat-vector explainer look, and saves out/preview_palette_<topic>.png.
+ *
+ * Usage:
+ *   node scripts/preview-scene1.mjs --topic <topic>
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import puppeteer from "puppeteer";
+import {
+  WIDTH, HEIGHT, paths, rel, parseArgs, loadTopic, normalizePalette,
+  ensureDir, escapeHtml,
+} from "./lib.mjs";
+
+const args = parseArgs();
+const topic = typeof args.topic === "string" ? args.topic : null;
+if (!topic) {
+  console.error("Usage: node scripts/preview-scene1.mjs --topic <topic>");
+  process.exit(1);
+}
+
+try {
+  const data = loadTopic(topic);
+  const palette = normalizePalette(data.palette);
+  const light = data.theme === "light";
+  const scenes = Array.isArray(data.scenes) ? data.scenes : [];
+  const scene1 = scenes[0] || {};
+  const title = data.title || topic;
+  const hook = scene1.text_caption || data.text_caption || title;
+  const sceneNo = scene1.index || 1;
+  const totalScenes = scenes.length || "?";
+  const outDir = ensureDir(paths(topic).outDir);
+  const outFile = path.join(outDir, `preview_palette_${topic}.png`);
+
+  const p = data.palette || {};
+  const groundInner = p.groundInner || palette.ground;
+  const surface = p.surface || "#2B2130";
+  const border = p.border || `${palette.ink}28`;
+  const grid = p.grid || `${palette.ink}14`;
+  const active = p.active || "#34D399";
+
+  const ragPreviewHtml = `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 50% 42%, ${groundInner} 0%, ${palette.ground} 78%);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: ${palette.ink};
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    padding: 88px 72px 72px;
+    display: flex; flex-direction: column;
+  }
+  .ambient {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(640px 560px at 50% 44%, ${palette.accent}24 0%, transparent 65%),
+      radial-gradient(560px 520px at 18% 24%, ${palette.accent2}1d 0%, transparent 65%),
+      radial-gradient(520px 500px at 84% 72%, ${active}1a 0%, transparent 65%);
+  }
+  .grid {
+    position: absolute; inset: 0; opacity: 0.42;
+    background-image:
+      radial-gradient(${palette.ink}1f 2px, transparent 2px),
+      linear-gradient(to right, ${grid}55 1px, transparent 1px),
+      linear-gradient(to bottom, ${grid}55 1px, transparent 1px);
+    background-size: 64px 64px, 128px 128px, 128px 128px;
+  }
+  .content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; height: 100%;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .top-pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 16px 30px; border-radius: 999px;
+    background: ${surface}ee;
+    border: 2px solid ${border};
+    box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    font-size: 28px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: ${palette.accent};
+  }
+  .dot-live {
+    width: 14px; height: 14px; border-radius: 999px;
+    background: ${active};
+    box-shadow: 0 0 18px ${active};
+  }
+  .scene-tag {
+    padding: 16px 28px; border-radius: 999px;
+    font-size: 26px; font-weight: 800; letter-spacing: 0.08em;
+    color: ${palette.ground};
+    background: ${palette.accent};
+    box-shadow: 0 0 42px ${palette.accent}66;
+  }
+
+  .hero-wrap {
+    position: relative; flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    margin: 20px 0 10px;
+  }
+  .hero-card {
+    position: relative;
+    width: 936px; height: 936px;
+    border-radius: 64px;
+    background: linear-gradient(160deg, ${surface}e6 0%, #1C1520f2 100%);
+    border: 2.5px solid ${border};
+    box-shadow:
+      0 32px 84px rgba(0,0,0,0.55),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-svg {
+    width: 820px; height: 820px;
+    filter: drop-shadow(0 24px 48px rgba(0,0,0,0.45));
+  }
+
+  .callout {
+    position: absolute;
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 16px 26px; border-radius: 999px;
+    background: ${surface};
+    border: 2px solid ${border};
+    font-size: 26px; font-weight: 700;
+    color: ${palette.ink};
+    box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+  }
+  .c-left {
+    top: 86px; left: 38px;
+    border-color: ${palette.accent2}88;
+    color: ${palette.accent2};
+    transform: rotate(-3deg);
+  }
+  .c-right {
+    top: 112px; right: 36px;
+    border-color: ${active}88;
+    color: ${active};
+    transform: rotate(3deg);
+  }
+  .c-bottom {
+    bottom: 58px; left: 50%; transform: translateX(-50%);
+    border-color: ${palette.accent}99;
+    background: #231A27;
+    color: ${palette.accent};
+    letter-spacing: 0.08em;
+    font-size: 24px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .caption-zone {
+    display: flex; flex-direction: column; gap: 32px;
+    padding-top: 12px;
+  }
+  .caption-box {
+    background: ${surface}f0;
+    border: 2px solid ${border};
+    border-radius: 40px;
+    padding: 40px 44px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    text-align: center;
+  }
+  .caption-kicker {
+    font-size: 24px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: ${palette.accent2};
+    margin-bottom: 18px;
+  }
+  .caption-text {
+    font-size: 70px; line-height: 1.15; font-weight: 800;
+    letter-spacing: -0.02em; color: ${palette.ink};
+  }
+  .caption-text .hl {
+    color: ${palette.accent};
+    text-shadow: 0 0 36px ${palette.accent}66;
+  }
+  .swatches {
+    display: flex; gap: 14px;
+  }
+  .sw {
+    flex: 1; height: 64px; border-radius: 18px;
+    border: 2px solid rgba(255,255,255,0.14);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; font-family: Consolas, monospace;
+    letter-spacing: 0.03em;
+  }
+  .progress-track {
+    width: 100%; height: 14px; border-radius: 999px;
+    background: ${surface};
+    border: 1.5px solid ${border};
+    overflow: hidden;
+  }
+  .progress-fill {
+    width: 14%; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, ${palette.accent}, ${palette.accent2}, ${active});
+    box-shadow: 0 0 20px ${palette.accent}aa;
+  }
+  .footer {
+    display: flex; justify-content: space-between;
+    font-size: 24px; font-weight: 600; color: ${palette.muted};
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="ambient"></div>
+    <div class="grid"></div>
+    <div class="content">
+      <div class="top">
+        <div class="top-pill"><span class="dot-live"></span>RAG Explained · Open-Book AI</div>
+        <div class="scene-tag">SCENE ${sceneNo} / ${totalScenes}</div>
+      </div>
+
+      <div class="hero-wrap">
+        <div class="hero-card">
+          <svg class="hero-svg" viewBox="0 0 820 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="beamGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="${palette.accent}" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="${palette.accent}" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="searchBeam" x1="410" y1="260" x2="410" y2="540" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="${palette.accent2}" stop-opacity="0.58" />
+                <stop offset="60%" stop-color="${palette.accent}" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="${palette.accent}" stop-opacity="0.06" />
+              </linearGradient>
+              <linearGradient id="pageLeft" x1="170" y1="470" x2="405" y2="620" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFBEB" />
+                <stop offset="100%" stop-color="#FDE68A" />
+              </linearGradient>
+              <linearGradient id="pageRight" x1="415" y1="470" x2="650" y2="620" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDE68A" />
+                <stop offset="100%" stop-color="#FEF3C7" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft concentric rings -->
+            <circle cx="410" cy="390" r="300" fill="url(#beamGlow)" />
+            <circle cx="410" cy="390" r="245" stroke="${border}" stroke-width="2" stroke-dasharray="10 14" />
+            <circle cx="410" cy="390" r="185" stroke="${palette.accent2}33" stroke-width="2" />
+
+            <!-- Search beam from AI orb down to Open Book -->
+            <polygon points="348,270 472,270 618,520 202,520" fill="url(#searchBeam)" />
+            <line x1="410" y1="280" x2="410" y2="505" stroke="${palette.accent}" stroke-width="3" stroke-dasharray="12 10" />
+
+            <!-- Floating chunk cards pulled up by the beam -->
+            <g>
+              <rect x="235" y="346" width="120" height="44" rx="14" fill="${surface}" stroke="${palette.accent2}" stroke-width="3" />
+              <rect x="253" y="362" width="54" height="6" rx="3" fill="${palette.accent2}" />
+              <rect x="253" y="374" width="84" height="5" rx="2.5" fill="${palette.ink}66" />
+            </g>
+            <g>
+              <rect x="466" y="368" width="126" height="44" rx="14" fill="${surface}" stroke="${active}" stroke-width="3" />
+              <rect x="484" y="384" width="66" height="6" rx="3" fill="${active}" />
+              <rect x="484" y="396" width="88" height="5" rx="2.5" fill="${palette.ink}66" />
+            </g>
+
+            <!-- AI Bot / Core Node -->
+            <g>
+              <rect x="316" y="138" width="188" height="148" rx="46" fill="#231A27" stroke="${palette.accent}" stroke-width="5" />
+              <!-- Antenna -->
+              <line x1="410" y1="138" x2="410" y2="104" stroke="${palette.accent}" stroke-width="5" stroke-linecap="round" />
+              <circle cx="410" cy="96" r="14" fill="${palette.accent}" />
+              <!-- Side ears -->
+              <rect x="294" y="186" width="22" height="52" rx="11" fill="${palette.accent2}" />
+              <rect x="504" y="186" width="22" height="52" rx="11" fill="${palette.accent2}" />
+              <!-- Eyes -->
+              <circle cx="372" cy="206" r="18" fill="${palette.accent2}" />
+              <circle cx="372" cy="206" r="7" fill="${palette.ground}" />
+              <circle cx="448" cy="206" r="18" fill="${palette.accent2}" />
+              <circle cx="448" cy="206" r="7" fill="${palette.ground}" />
+              <!-- Confident grounded smile -->
+              <path d="M378 246 C394 260, 426 260, 442 246" stroke="${active}" stroke-width="6" stroke-linecap="round" />
+            </g>
+
+            <!-- Open Book Base Cover -->
+            <path d="M138 518 Q280 480 410 538 Q540 480 682 518 L660 666 Q532 630 410 676 Q288 630 160 666 Z"
+                  fill="#4A2E14" stroke="${palette.accent}" stroke-width="4" stroke-linejoin="round" />
+
+            <!-- Left Page -->
+            <path d="M168 504 Q292 468 408 524 L408 648 Q292 602 184 636 Z"
+                  fill="url(#pageLeft)" stroke="${palette.accent}" stroke-width="3" stroke-linejoin="round" />
+            <!-- Right Page -->
+            <path d="M652 504 Q528 468 412 524 L412 648 Q528 602 636 636 Z"
+                  fill="url(#pageRight)" stroke="${palette.accent}" stroke-width="3" stroke-linejoin="round" />
+
+            <!-- Book page text lines -->
+            <g opacity="0.85">
+              <rect x="214" y="528" width="144" height="10" rx="5" fill="#78350F" opacity="0.45" />
+              <rect x="218" y="552" width="132" height="10" rx="5" fill="#78350F" opacity="0.35" />
+              <rect x="224" y="576" width="118" height="12" rx="6" fill="${palette.accent2}" />
+              <rect x="228" y="600" width="96" height="10" rx="5" fill="#78350F" opacity="0.3" />
+            </g>
+            <g opacity="0.9">
+              <rect x="462" y="528" width="140" height="12" rx="6" fill="${active}" />
+              <rect x="460" y="554" width="134" height="10" rx="5" fill="#78350F" opacity="0.4" />
+              <rect x="458" y="578" width="120" height="10" rx="5" fill="#78350F" opacity="0.35" />
+              <rect x="462" y="602" width="102" height="10" rx="5" fill="#78350F" opacity="0.3" />
+            </g>
+
+            <!-- Golden sparkle stars -->
+            <path d="M188 292 L195 314 L217 321 L195 328 L188 350 L181 328 L159 321 L181 314 Z" fill="${palette.accent}" />
+            <path d="M626 248 L631 264 L647 269 L631 274 L626 290 L621 274 L605 269 L621 264 Z" fill="${palette.accent2}" />
+            <path d="M664 434 L668 446 L680 450 L668 454 L664 466 L660 454 L648 450 L660 446 Z" fill="${active}" />
+
+            <!-- Verified badge circle on bottom-right of book -->
+            <circle cx="642" cy="634" r="36" fill="${palette.ground}" stroke="${active}" stroke-width="5" />
+            <path d="M626 634 L637 646 L660 622" stroke="${active}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Center Spine -->
+            <line x1="410" y1="522" x2="410" y2="670" stroke="#92400E" stroke-width="6" stroke-linecap="round" />
+          </svg>
+
+          <div class="callout c-left">● Matched Facts</div>
+          <div class="callout c-right">✓ Verified Source</div>
+          <div class="callout c-bottom">Retrieval · Augmented · Generation</div>
+        </div>
+      </div>
+
+      <div class="caption-zone">
+        <div class="caption-box">
+          <div class="caption-kicker">Open-Book AI Explainer</div>
+          <div class="caption-text">Kya aapka AI <span class="hl">galat jawab</span> deta hai?</div>
+        </div>
+
+        <div class="swatches">
+          <div class="sw" style="background:${palette.ground};color:${palette.ink}">${palette.ground}</div>
+          <div class="sw" style="background:${surface};color:${palette.ink}">${surface}</div>
+          <div class="sw" style="background:${palette.accent};color:${palette.ground}">${palette.accent}</div>
+          <div class="sw" style="background:${palette.accent2};color:${palette.ground}">${palette.accent2}</div>
+          <div class="sw" style="background:${active};color:${palette.ground}">${active}</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="footer">
+          <span>HyperFrames-Shorts</span>
+          <span>1080×1920 · 30 fps · ${escapeHtml(topic)}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const indiaMiniContinentHtml = `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 50% 42%, ${groundInner} 0%, ${palette.ground} 80%);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: ${palette.ink};
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    padding: 88px 72px 72px;
+    display: flex; flex-direction: column;
+  }
+  .ambient {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(640px 560px at 50% 42%, ${palette.accent}24 0%, transparent 66%),
+      radial-gradient(560px 520px at 18% 72%, ${palette.accent2}20 0%, transparent 65%),
+      radial-gradient(500px 460px at 84% 28%, ${active}1a 0%, transparent 65%);
+  }
+  /* Subtle latitude / longitude atlas grid */
+  .atlas-grid {
+    position: absolute; inset: 0; opacity: 0.45;
+    background-image:
+      linear-gradient(to right, ${grid}88 1px, transparent 1px),
+      linear-gradient(to bottom, ${grid}88 1px, transparent 1px);
+    background-size: 108px 108px;
+  }
+  .atlas-curves {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22;
+    pointer-events: none;
+  }
+  .content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; height: 100%;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .top-pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 16px 30px; border-radius: 999px;
+    background: ${surface}ee;
+    border: 2px solid ${border};
+    box-shadow: 0 12px 36px rgba(0,0,0,0.4);
+    font-size: 26px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: ${palette.accent};
+  }
+  .dot-live {
+    width: 14px; height: 14px; border-radius: 999px;
+    background: ${active};
+    box-shadow: 0 0 18px ${active};
+  }
+  .scene-tag {
+    padding: 16px 28px; border-radius: 999px;
+    font-size: 26px; font-weight: 800; letter-spacing: 0.08em;
+    color: ${palette.ground};
+    background: ${palette.accent};
+    box-shadow: 0 0 40px ${palette.accent}66;
+  }
+
+  .hero-wrap {
+    position: relative; flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    margin: 20px 0 10px;
+  }
+  .hero-card {
+    position: relative;
+    width: 936px; height: 936px;
+    border-radius: 64px;
+    background: linear-gradient(165deg, ${surface}e8 0%, #0F1A2Bf2 100%);
+    border: 2.5px solid ${border};
+    box-shadow:
+      0 32px 84px rgba(0,0,0,0.58),
+      inset 0 1px 0 rgba(255,255,255,0.09);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-svg {
+    width: 840px; height: 840px;
+    filter: drop-shadow(0 24px 48px rgba(0,0,0,0.48));
+  }
+
+  .callout {
+    position: absolute;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 24px; border-radius: 999px;
+    background: ${surface}f5;
+    border: 2px solid ${border};
+    font-size: 24px; font-weight: 700;
+    color: ${palette.ink};
+    box-shadow: 0 16px 36px rgba(0,0,0,0.48);
+  }
+  .c-north {
+    top: 66px; left: 44px;
+    border-color: ${palette.ink}55;
+    color: ${palette.ink};
+    transform: rotate(-2.5deg);
+  }
+  .c-east {
+    top: 96px; right: 38px;
+    border-color: ${palette.accent2}99;
+    color: ${palette.accent2};
+    transform: rotate(2.5deg);
+  }
+  .c-west {
+    bottom: 180px; left: 38px;
+    border-color: ${palette.accent}99;
+    color: ${palette.accent};
+    transform: rotate(-2deg);
+  }
+  .c-south {
+    bottom: 150px; right: 42px;
+    border-color: ${active}99;
+    color: ${active};
+    transform: rotate(2deg);
+  }
+  .c-bottom {
+    bottom: 48px; left: 50%; transform: translateX(-50%);
+    border-color: ${palette.accent}aa;
+    background: #132033;
+    color: ${palette.accent};
+    letter-spacing: 0.1em;
+    font-size: 23px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .caption-zone {
+    display: flex; flex-direction: column; gap: 28px;
+    padding-top: 8px;
+  }
+  .caption-box {
+    background: ${surface}f2;
+    border: 2px solid ${border};
+    border-radius: 40px;
+    padding: 38px 42px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.48);
+    text-align: center;
+  }
+  .caption-kicker {
+    font-size: 23px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: ${palette.accent2};
+    margin-bottom: 16px;
+  }
+  .caption-text {
+    font-size: 56px; line-height: 1.18; font-weight: 800;
+    letter-spacing: -0.02em; color: ${palette.ink};
+  }
+  .caption-text .hl {
+    color: ${palette.accent};
+    text-shadow: 0 0 34px ${palette.accent}66;
+  }
+  .swatches {
+    display: flex; gap: 14px;
+  }
+  .sw {
+    flex: 1; height: 62px; border-radius: 18px;
+    border: 2px solid rgba(255,255,255,0.14);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; font-family: Consolas, monospace;
+    letter-spacing: 0.03em;
+  }
+  .progress-track {
+    width: 100%; height: 14px; border-radius: 999px;
+    background: ${surface};
+    border: 1.5px solid ${border};
+    overflow: hidden;
+  }
+  .progress-fill {
+    width: 10%; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, ${palette.accent}, ${palette.accent2}, ${active});
+    box-shadow: 0 0 20px ${palette.accent}aa;
+  }
+  .footer {
+    display: flex; justify-content: space-between;
+    font-size: 23px; font-weight: 600; color: ${palette.muted};
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="ambient"></div>
+    <div class="atlas-grid"></div>
+    <svg class="atlas-curves" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="540" cy="860" r="680" stroke="${palette.accent2}" stroke-width="1.5" stroke-dasharray="10 14" />
+      <circle cx="540" cy="860" r="490" stroke="${palette.ink}" stroke-width="1" />
+      <path d="M0 960 Q540 840 1080 960" stroke="${palette.accent2}" stroke-width="1.5" stroke-dasharray="8 12" />
+      <path d="M0 520 Q540 420 1080 520" stroke="${palette.ink}" stroke-width="1" />
+      <path d="M0 1380 Q540 1280 1080 1380" stroke="${palette.ink}" stroke-width="1" />
+    </svg>
+
+    <div class="content">
+      <div class="top">
+        <div class="top-pill"><span class="dot-live"></span>Atlas Explainer · Geography</div>
+        <div class="scene-tag">SCENE ${sceneNo} / ${totalScenes}</div>
+      </div>
+
+      <div class="hero-wrap">
+        <div class="hero-card">
+          <svg class="hero-svg" viewBox="0 0 840 840" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="indiaGlow" cx="50%" cy="48%" r="48%">
+                <stop offset="0%" stop-color="${palette.accent}" stop-opacity="0.34" />
+                <stop offset="62%" stop-color="${palette.accent2}" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="${palette.ground}" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="indiaFill" x1="280" y1="150" x2="520" y2="700" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FB923C" />
+                <stop offset="48%" stop-color="${palette.accent}" />
+                <stop offset="100%" stop-color="#EA580C" />
+              </linearGradient>
+              <linearGradient id="northCap" x1="360" y1="130" x2="470" y2="250" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F8FAFC" />
+                <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.85" />
+              </linearGradient>
+              <linearGradient id="plainWash" x1="350" y1="270" x2="560" y2="390" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="${active}" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#059669" stop-opacity="0.55" />
+              </linearGradient>
+              <clipPath id="indiaClip">
+                <path d="M396 146
+                         L426 150 L446 174 L442 204 L468 228 L496 248 L534 268
+                         L566 276 L588 264 L622 254 L636 272 L620 296 L608 326
+                         L584 328 L570 304 L552 318 L538 352 L548 378 L528 408
+                         L494 446 L464 494 L444 548 L430 606 L416 654 L404 656
+                         L388 614 L366 562 L352 508 L338 456 L326 420 L292 414
+                         L266 388 L280 364 L310 356 L300 326 L326 292 L358 264
+                         L378 232 L364 196 L378 164 Z" />
+              </clipPath>
+            </defs>
+
+            <!-- Concentric compass rings -->
+            <circle cx="420" cy="420" r="340" fill="url(#indiaGlow)" />
+            <circle cx="420" cy="420" r="286" stroke="${border}" stroke-width="2" stroke-dasharray="10 14" />
+            <circle cx="420" cy="420" r="218" stroke="${palette.accent2}33" stroke-width="2" />
+
+            <!-- Compass crosshair ticks -->
+            <line x1="420" y1="90" x2="420" y2="122" stroke="${palette.accent2}" stroke-width="3" stroke-linecap="round" />
+            <line x1="420" y1="718" x2="420" y2="750" stroke="${palette.accent2}" stroke-width="3" stroke-linecap="round" />
+            <line x1="90" y1="420" x2="122" y2="420" stroke="${palette.accent2}" stroke-width="3" stroke-linecap="round" />
+            <line x1="718" y1="420" x2="750" y2="420" stroke="${palette.accent2}" stroke-width="3" stroke-linecap="round" />
+
+            <!-- Stylized Flat-Vector India Map Silhouette -->
+            <g>
+              <g clip-path="url(#indiaClip)">
+                <rect x="240" y="130" width="420" height="540" fill="url(#indiaFill)" />
+                <!-- Himalayas snow zone -->
+                <path d="M350 140 L480 140 L470 228 L424 240 L352 224 Z"
+                      fill="url(#northCap)" opacity="0.94" />
+                <!-- Northern Plains emerald strip -->
+                <path d="M342 268 L452 248 L544 282 L552 332 L466 350 L358 336 L332 298 Z"
+                      fill="url(#plainWash)" opacity="0.9" />
+                <!-- Southern peninsula contour line -->
+                <path d="M346 436 Q416 420 476 468 L430 604 L408 656 L364 552 Z"
+                      fill="#C2410C" opacity="0.38" />
+              </g>
+              <path d="M396 146
+                       L426 150 L446 174 L442 204 L468 228 L496 248 L534 268
+                       L566 276 L588 264 L622 254 L636 272 L620 296 L608 326
+                       L584 328 L570 304 L552 318 L538 352 L548 378 L528 408
+                       L494 446 L464 494 L444 548 L430 606 L416 654 L404 656
+                       L388 614 L366 562 L352 508 L338 456 L326 420 L292 414
+                       L266 388 L280 364 L310 356 L300 326 L326 292 L358 264
+                       L378 232 L364 196 L378 164 Z"
+                    fill="none"
+                    stroke="${palette.ink}"
+                    stroke-width="6"
+                    stroke-linejoin="round" />
+
+              <!-- Island groups: Lakshadweep & Andaman-Nicobar -->
+              <circle cx="318" cy="596" r="7" fill="${palette.accent}" stroke="${palette.ink}" stroke-width="2" />
+              <circle cx="308" cy="614" r="5" fill="${palette.accent}" stroke="${palette.ink}" stroke-width="2" />
+              <circle cx="322" cy="630" r="6" fill="${palette.accent}" stroke="${palette.ink}" stroke-width="2" />
+
+              <ellipse cx="556" cy="522" rx="7" ry="18" transform="rotate(-12 556 522)" fill="${active}" stroke="${palette.ink}" stroke-width="2" />
+              <ellipse cx="564" cy="566" rx="6" ry="14" transform="rotate(-8 564 566)" fill="${active}" stroke="${palette.ink}" stroke-width="2" />
+              <circle cx="572" cy="602" r="7" fill="${active}" stroke="${palette.ink}" stroke-width="2" />
+
+              <!-- Sri Lanka reference dot (muted dashed outline) -->
+              <ellipse cx="456" cy="662" rx="14" ry="21" fill="none" stroke="${palette.muted}" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.65" />
+            </g>
+
+            <!-- Connecting dashed rays from map to 4 biome badges -->
+            <line x1="364" y1="208" x2="238" y2="210" stroke="${palette.ink}55" stroke-width="2.5" stroke-dasharray="6 8" />
+            <line x1="618" y1="256" x2="668" y2="230" stroke="${palette.accent2}88" stroke-width="2.5" stroke-dasharray="6 8" />
+            <line x1="306" y1="354" x2="220" y2="432" stroke="${palette.accent}88" stroke-width="2.5" stroke-dasharray="6 8" />
+            <line x1="468" y1="540" x2="634" y2="520" stroke="${palette.accent2}88" stroke-width="2.5" stroke-dasharray="6 8" />
+
+            <!-- Badge 1: Snow Mountains (Top Left) -->
+            <g transform="translate(132, 160)">
+              <rect x="0" y="0" width="112" height="112" rx="30" fill="${surface}" stroke="${palette.ink}" stroke-width="3.5" />
+              <path d="M20 82 L48 34 L72 74 L84 54 L94 82 Z" fill="${palette.muted}" />
+              <path d="M48 34 L36 54 L46 50 L54 58 L60 52 Z" fill="${palette.ink}" />
+              <path d="M84 54 L76 67 L88 67 Z" fill="${palette.ink}" />
+            </g>
+
+            <!-- Badge 2: Monsoon Raincloud (Top Right) -->
+            <g transform="translate(658, 174)">
+              <rect x="0" y="0" width="112" height="112" rx="30" fill="${surface}" stroke="${palette.accent2}" stroke-width="3.5" />
+              <path d="M32 62 C22 62 18 52 24 44 C26 32 38 26 50 30 C56 20 74 22 78 36 C88 38 92 48 86 58 C82 62 76 62 70 62 Z" fill="${palette.accent2}" />
+              <line x1="40" y1="72" x2="34" y2="86" stroke="${palette.ink}" stroke-width="4" stroke-linecap="round" />
+              <line x1="58" y1="72" x2="52" y2="86" stroke="${palette.ink}" stroke-width="4" stroke-linecap="round" />
+              <line x1="76" y1="72" x2="70" y2="86" stroke="${palette.ink}" stroke-width="4" stroke-linecap="round" />
+            </g>
+
+            <!-- Badge 3: Thar Desert Sun & Dunes (Mid Left) -->
+            <g transform="translate(106, 392)">
+              <rect x="0" y="0" width="112" height="112" rx="30" fill="${surface}" stroke="${palette.accent}" stroke-width="3.5" />
+              <circle cx="56" cy="44" r="18" fill="#FBBF24" />
+              <path d="M16 78 Q38 56 62 74 Q82 62 96 78 L96 92 L16 92 Z" fill="${palette.accent}" />
+              <path d="M16 86 Q50 68 96 86 L96 94 L16 94 Z" fill="#C2410C" opacity="0.7" />
+            </g>
+
+            <!-- Badge 4: Ocean Waves (Bottom Right) -->
+            <g transform="translate(632, 466)">
+              <rect x="0" y="0" width="112" height="112" rx="30" fill="${surface}" stroke="${palette.accent2}" stroke-width="3.5" />
+              <path d="M18 46 Q34 32 50 46 T82 46 T96 46" stroke="${palette.accent2}" stroke-width="6" stroke-linecap="round" fill="none" />
+              <path d="M18 66 Q34 52 50 66 T82 66 T96 66" stroke="${palette.ink}" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.9" />
+              <path d="M18 84 Q34 72 50 84 T82 84 T96 84" stroke="${active}" stroke-width="5" stroke-linecap="round" fill="none" />
+            </g>
+          </svg>
+
+          <div class="callout c-north">▲ Barfile Pahad</div>
+          <div class="callout c-east">● Mawsynram Rain</div>
+          <div class="callout c-west">☀ Thar Registan</div>
+          <div class="callout c-south">✓ 3 Oceans</div>
+          <div class="callout c-bottom">Subcontinent · Mini Continent</div>
+        </div>
+      </div>
+
+      <div class="caption-zone">
+        <div class="caption-box">
+          <div class="caption-kicker">Class 10 Geography Atlas</div>
+          <div class="caption-text">Barf, registan, jungle aur samundar — kya India ek <span class="hl">Mini Continent</span> hai?</div>
+        </div>
+
+        <div class="swatches">
+          <div class="sw" style="background:${palette.ground};color:${palette.ink}">${palette.ground}</div>
+          <div class="sw" style="background:${surface};color:${palette.ink}">${surface}</div>
+          <div class="sw" style="background:${palette.accent};color:${palette.ground}">${palette.accent}</div>
+          <div class="sw" style="background:${palette.accent2};color:${palette.ground}">${palette.accent2}</div>
+          <div class="sw" style="background:${active};color:${palette.ground}">${active}</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="footer">
+          <span>HyperFrames-Shorts</span>
+          <span>1080×1920 · 30 fps · ${escapeHtml(topic)}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const pangaeaStoryHtml = `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 50% 42%, ${groundInner} 0%, ${palette.ground} 82%);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: ${palette.ink};
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    padding: 88px 72px 72px;
+    display: flex; flex-direction: column;
+  }
+  .ambient {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(660px 580px at 50% 43%, ${palette.accent}24 0%, transparent 66%),
+      radial-gradient(620px 560px at 20% 28%, ${palette.accent2}1e 0%, transparent 65%),
+      radial-gradient(560px 520px at 84% 72%, ${active}14 0%, transparent 65%);
+  }
+  /* Subtle bathymetric ocean contour lines */
+  .bathy {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.28;
+    pointer-events: none;
+  }
+  .content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; height: 100%;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .top-pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 16px 30px; border-radius: 999px;
+    background: ${surface}ee;
+    border: 2px solid ${border};
+    box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+    font-size: 25px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: ${palette.accent};
+  }
+  .dot-live {
+    width: 14px; height: 14px; border-radius: 999px;
+    background: ${active};
+    box-shadow: 0 0 18px ${active};
+  }
+  .scene-tag {
+    padding: 16px 28px; border-radius: 999px;
+    font-size: 26px; font-weight: 800; letter-spacing: 0.08em;
+    color: ${palette.ground};
+    background: ${palette.accent};
+    box-shadow: 0 0 40px ${palette.glow}66;
+  }
+
+  .hero-wrap {
+    position: relative; flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    margin: 20px 0 10px;
+  }
+  .hero-card {
+    position: relative;
+    width: 936px; height: 936px;
+    border-radius: 64px;
+    background: linear-gradient(165deg, ${surface}f0 0%, #111722f5 100%);
+    border: 2.5px solid ${border};
+    box-shadow:
+      0 32px 84px rgba(0,0,0,0.62),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-svg {
+    width: 850px; height: 850px;
+    filter: drop-shadow(0 24px 48px rgba(0,0,0,0.52));
+  }
+
+  .callout {
+    position: absolute;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 24px; border-radius: 999px;
+    background: ${surface}f5;
+    border: 2px solid ${border};
+    font-size: 24px; font-weight: 800; letter-spacing: 0.08em;
+    color: ${palette.ink};
+    box-shadow: 0 16px 36px rgba(0,0,0,0.5);
+  }
+  .c-tl {
+    top: 64px; left: 42px;
+    border-color: ${palette.accent}aa;
+    color: ${palette.accent};
+    transform: rotate(-2.5deg);
+  }
+  .c-tr {
+    top: 90px; right: 38px;
+    border-color: ${palette.accent2}aa;
+    color: ${palette.accent2};
+    transform: rotate(2.5deg);
+  }
+  .c-bl {
+    bottom: 148px; left: 38px;
+    border-color: ${palette.glow}aa;
+    color: #FDBA74;
+    transform: rotate(-2deg);
+  }
+  .c-bottom {
+    bottom: 44px; left: 50%; transform: translateX(-50%);
+    border-color: ${active}aa;
+    background: #171F2C;
+    color: ${active};
+    letter-spacing: 0.12em;
+    font-size: 23px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .caption-zone {
+    display: flex; flex-direction: column; gap: 28px;
+    padding-top: 8px;
+  }
+  .caption-box {
+    background: ${surface}f2;
+    border: 2px solid ${border};
+    border-radius: 40px;
+    padding: 38px 42px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    text-align: center;
+  }
+  .caption-kicker {
+    font-size: 23px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: ${palette.accent2};
+    margin-bottom: 16px;
+  }
+  .caption-text {
+    font-size: 56px; line-height: 1.18; font-weight: 800;
+    letter-spacing: -0.02em; color: ${palette.ink};
+  }
+  .caption-text .hl {
+    color: ${palette.accent};
+    text-shadow: 0 0 34px ${palette.glow}66;
+  }
+  .caption-text .hl-gold {
+    color: ${active};
+    text-shadow: 0 0 28px ${active}55;
+  }
+  .swatches {
+    display: flex; gap: 14px;
+  }
+  .sw {
+    flex: 1; height: 62px; border-radius: 18px;
+    border: 2px solid rgba(255,255,255,0.14);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; font-family: Consolas, monospace;
+    letter-spacing: 0.03em;
+  }
+  .progress-track {
+    width: 100%; height: 14px; border-radius: 999px;
+    background: ${surface};
+    border: 1.5px solid ${border};
+    overflow: hidden;
+  }
+  .progress-fill {
+    width: 8.5%; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, ${palette.accent}, ${palette.glow}, ${palette.accent2}, ${active});
+    box-shadow: 0 0 20px ${palette.glow}aa;
+  }
+  .footer {
+    display: flex; justify-content: space-between;
+    font-size: 23px; font-weight: 600; color: ${palette.muted};
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="ambient"></div>
+    <svg class="bathy" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="540" cy="880" r="760" stroke="${palette.accent2}" stroke-width="1.5" stroke-dasharray="12 16" />
+      <circle cx="540" cy="880" r="610" stroke="${palette.accent2}" stroke-width="1.2" opacity="0.7" />
+      <circle cx="540" cy="880" r="470" stroke="${palette.ink}" stroke-width="1" stroke-dasharray="6 12" opacity="0.6" />
+      <path d="M-40 420 Q280 340 540 420 T1120 400" stroke="${palette.accent2}" stroke-width="1.5" opacity="0.55" />
+      <path d="M-40 1380 Q320 1290 620 1370 T1120 1330" stroke="${palette.accent2}" stroke-width="1.5" opacity="0.55" />
+      <path d="M-40 1560 Q420 1490 740 1570 T1120 1510" stroke="${palette.ink}" stroke-width="1" stroke-dasharray="8 14" opacity="0.4" />
+    </svg>
+
+    <div class="content">
+      <div class="top">
+        <div class="top-pill"><span class="dot-live"></span>Atlas Story · 25 Crore Saal Pehle</div>
+        <div class="scene-tag">SCENE ${sceneNo} / ${totalScenes}</div>
+      </div>
+
+      <div class="hero-wrap">
+        <div class="hero-card">
+          <svg class="hero-svg" viewBox="0 0 850 850" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="oceanGlow" cx="50%" cy="50%" r="48%">
+                <stop offset="0%" stop-color="${palette.accent2}" stop-opacity="0.32" />
+                <stop offset="58%" stop-color="#0F766E" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="${palette.ground}" stop-opacity="0.02" />
+              </radialGradient>
+              <radialGradient id="globeCore" cx="44%" cy="38%" r="58%">
+                <stop offset="0%" stop-color="#1E3A4C" />
+                <stop offset="65%" stop-color="#122130" />
+                <stop offset="100%" stop-color="#0B111A" />
+              </radialGradient>
+              <linearGradient id="landNorth" x1="250" y1="200" x2="590" y2="430" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF9A7A" />
+                <stop offset="55%" stop-color="${palette.accent}" />
+                <stop offset="100%" stop-color="#EA580C" />
+              </linearGradient>
+              <linearGradient id="landSouth" x1="260" y1="420" x2="560" y2="660" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="${palette.accent}" />
+                <stop offset="60%" stop-color="#F97316" />
+                <stop offset="100%" stop-color="#FB7185" />
+              </linearGradient>
+              <filter id="magmaGlow" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="8" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Bathymetric Ocean Glow & Rings -->
+            <circle cx="425" cy="425" r="375" fill="url(#oceanGlow)" />
+            <circle cx="425" cy="425" r="344" stroke="${palette.accent2}" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="10 14" />
+            <circle cx="425" cy="425" r="308" stroke="${palette.accent2}" stroke-opacity="0.45" stroke-width="2.5" />
+
+            <!-- Swirling Panthalassa Ocean Currents -->
+            <g stroke="${palette.accent2}" stroke-linecap="round" fill="none">
+              <path d="M132 326 C168 202, 276 122, 408 118" stroke-width="5" stroke-opacity="0.85" stroke-dasharray="22 14" />
+              <polygon points="418,118 398,107 401,129" fill="${palette.accent2}" />
+              <path d="M720 342 C740 462, 686 604, 566 676" stroke-width="5" stroke-opacity="0.78" stroke-dasharray="18 14" />
+              <polygon points="556,681 577,682 567,662" fill="${palette.accent2}" />
+              <path d="M312 718 C196 676, 118 566, 118 446" stroke-width="4.5" stroke-opacity="0.65" stroke-dasharray="16 14" />
+              <polygon points="118,434 107,454 129,454" fill="${palette.accent2}" />
+            </g>
+
+            <!-- Panthalassa Ocean Globe Disc -->
+            <circle cx="425" cy="425" r="276" fill="url(#globeCore)" stroke="${palette.accent2}" stroke-width="4.5" />
+
+            <!-- Internal Latitude / Bathymetric Contours inside Ocean -->
+            <ellipse cx="425" cy="425" rx="268" ry="96" stroke="${palette.accent2}" stroke-opacity="0.22" stroke-width="2" />
+            <ellipse cx="425" cy="425" rx="268" ry="188" stroke="${palette.accent2}" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="8 10" />
+            <ellipse cx="425" cy="425" rx="138" ry="272" stroke="${palette.accent2}" stroke-opacity="0.16" stroke-width="1.5" />
+
+            <!-- Glowing Shallow Continental Shelf Halo -->
+            <path d="M276 232 C348 186, 488 188, 564 252 C632 308, 636 390, 584 446 C552 480, 536 534, 502 586 C458 652, 344 656, 294 590 C252 536, 272 478, 250 424 C224 360, 212 272, 276 232 Z"
+                  fill="${palette.accent2}" fill-opacity="0.16" stroke="${palette.accent2}" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="8 8" />
+
+            <!-- Pangaea Northern Block (Future Laurasia) -->
+            <g>
+              <path d="M292 248
+                       L338 214 L412 204 L498 220 L558 260 L592 318
+                       L574 368 L528 386 L474 374 L434 396 L382 372
+                       L332 394 L276 374 L252 328 L266 280 Z"
+                    fill="url(#landNorth)" stroke="${palette.ink}" stroke-width="5.5" stroke-linejoin="round" />
+              <!-- Subtle mountain ridge ticks -->
+              <path d="M352 292 L372 268 L392 292 L410 272 L430 294" stroke="#7C2D12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+              <path d="M472 288 L490 268 L508 288" stroke="#7C2D12" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" />
+            </g>
+
+            <!-- Glowing Tectonic Rift / Molten Magma Crack between North & South -->
+            <g filter="url(#magmaGlow)">
+              <path d="M236 402 L286 420 L338 430 L388 408 L442 436 L496 416 L546 428 L602 396"
+                    stroke="${palette.glow}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M236 402 L286 420 L338 430 L388 408 L442 436 L496 416 L546 428 L602 396"
+                    stroke="${active}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <!-- Secondary Vertical Crack (Future Atlantic & Gondwana Split) -->
+            <g filter="url(#magmaGlow)">
+              <path d="M388 408 L374 468 L398 518 L378 576 L392 630"
+                    stroke="${palette.glow}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" />
+              <path d="M388 408 L374 468 L398 518 L378 576 L392 630"
+                    stroke="#FEF08A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <!-- Pangaea Southern Block (Future Gondwanaland) -->
+            <g>
+              <path d="M278 446
+                       L338 456 L380 434 L434 462 L494 440 L542 456
+                       L532 518 L496 576 L444 624 L378 634 L318 602
+                       L286 550 L294 494 Z"
+                    fill="url(#landSouth)" stroke="${palette.ink}" stroke-width="5.5" stroke-linejoin="round" />
+              <!-- Subtle fissure ticks & ancient India hint -->
+              <path d="M446 488 L478 526 L448 566" stroke="#7C2D12" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.6" />
+              <circle cx="468" cy="526" r="10" fill="${active}" stroke="${palette.ground}" stroke-width="3" />
+            </g>
+
+            <!-- Molten Spark Dots flying from the Rift -->
+            <circle cx="268" cy="396" r="6" fill="${active}" />
+            <circle cx="576" cy="410" r="7" fill="${active}" />
+            <circle cx="424" cy="422" r="5" fill="#FFFFFF" />
+            <circle cx="358" cy="442" r="5" fill="${palette.accent}" />
+            <circle cx="516" cy="404" r="4" fill="#FEF08A" />
+
+            <!-- Compass North Marker -->
+            <g transform="translate(425, 108)">
+              <polygon points="0,-24 10,6 0,0 -10,6" fill="${active}" stroke="${palette.ground}" stroke-width="2" />
+              <text x="0" y="34" text-anchor="middle" fill="${palette.ink}" font-size="22" font-weight="800" letter-spacing="2">N</text>
+            </g>
+          </svg>
+
+          <div class="callout c-tl">● PANGAEA</div>
+          <div class="callout c-tr">≈ PANTHALASSA</div>
+          <div class="callout c-bl">⚡ TECTONIC RIFT</div>
+          <div class="callout c-bottom">1 Supercontinent · 1 Ocean · 0 Borders</div>
+        </div>
+      </div>
+
+      <div class="caption-zone">
+        <div class="caption-box">
+          <div class="caption-kicker">Prehistoric Earth Atlas</div>
+          <div class="caption-text">25 crore saal pehle <span class="hl-gold">7 continents</span> nahi… sirf <span class="hl">ek giant landmass</span> tha!</div>
+        </div>
+
+        <div class="swatches">
+          <div class="sw" style="background:${palette.ground};color:${palette.ink}">${palette.ground}</div>
+          <div class="sw" style="background:${surface};color:${palette.ink}">${surface}</div>
+          <div class="sw" style="background:${palette.accent};color:${palette.ground}">${palette.accent}</div>
+          <div class="sw" style="background:${palette.accent2};color:${palette.ground}">${palette.accent2}</div>
+          <div class="sw" style="background:${active};color:${palette.ground}">${active}</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="footer">
+          <span>HyperFrames-Shorts</span>
+          <span>1080×1920 · 30 fps · ${escapeHtml(topic)}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const himalayasOriginHtml = `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 50% 40%, ${groundInner} 0%, ${palette.ground} 80%);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: ${palette.ink};
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    padding: 88px 72px 72px;
+    display: flex; flex-direction: column;
+  }
+  .ambient {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(680px 580px at 50% 34%, ${palette.accent}24 0%, transparent 66%),
+      radial-gradient(560px 520px at 18% 72%, ${palette.accent2}20 0%, transparent 65%),
+      radial-gradient(540px 460px at 84% 70%, ${active}18 0%, transparent 65%);
+  }
+  /* Subtle topographic elevation contour lines */
+  .contours {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.28;
+    pointer-events: none;
+  }
+  .content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; height: 100%;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .top-pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 16px 30px; border-radius: 999px;
+    background: ${surface}ee;
+    border: 2px solid ${border};
+    box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+    font-size: 25px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: ${palette.accent};
+  }
+  .dot-live {
+    width: 14px; height: 14px; border-radius: 999px;
+    background: ${active};
+    box-shadow: 0 0 18px ${active};
+  }
+  .scene-tag {
+    padding: 16px 28px; border-radius: 999px;
+    font-size: 26px; font-weight: 800; letter-spacing: 0.08em;
+    color: ${palette.ground};
+    background: ${palette.accent};
+    box-shadow: 0 0 40px ${palette.accent}55;
+  }
+
+  .hero-wrap {
+    position: relative; flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    margin: 20px 0 10px;
+  }
+  .hero-card {
+    position: relative;
+    width: 936px; height: 936px;
+    border-radius: 64px;
+    background: linear-gradient(170deg, #162A42f2 0%, #0C1A2Bf5 100%);
+    border: 2.5px solid ${border};
+    box-shadow:
+      0 32px 84px rgba(0,0,0,0.62),
+      inset 0 1px 0 rgba(224,242,254,0.12);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-svg {
+    width: 860px; height: 860px;
+    filter: drop-shadow(0 24px 48px rgba(0,0,0,0.48));
+  }
+
+  .callout {
+    position: absolute;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px; border-radius: 999px;
+    background: ${surface}f5;
+    border: 2px solid ${border};
+    font-size: 23px; font-weight: 800; letter-spacing: 0.09em;
+    color: ${palette.ink};
+    box-shadow: 0 16px 36px rgba(0,0,0,0.48);
+    text-transform: uppercase;
+  }
+  .c-tethys {
+    top: 66px; left: 50%; transform: translateX(-50%);
+    border-color: ${palette.accent2}cc;
+    color: #67E8F9;
+    background: #0F2536f5;
+  }
+  .c-india {
+    bottom: 138px; left: 36px;
+    border-color: ${active}cc;
+    color: #FCD34D;
+    transform: rotate(-2deg);
+  }
+  .c-eurasia {
+    bottom: 138px; right: 36px;
+    border-color: ${palette.accent}bb;
+    color: ${palette.glow};
+    transform: rotate(2deg);
+  }
+  .c-bottom {
+    bottom: 40px; left: 50%; transform: translateX(-50%);
+    border-color: ${palette.accent}88;
+    background: #102033;
+    color: ${palette.accent};
+    letter-spacing: 0.12em;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+
+  .caption-zone {
+    display: flex; flex-direction: column; gap: 28px;
+    padding-top: 8px;
+  }
+  .caption-box {
+    background: ${surface}f2;
+    border: 2px solid ${border};
+    border-radius: 40px;
+    padding: 38px 42px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    text-align: center;
+  }
+  .caption-kicker {
+    font-size: 23px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: ${palette.accent2};
+    margin-bottom: 16px;
+  }
+  .caption-text {
+    font-size: 56px; line-height: 1.18; font-weight: 800;
+    letter-spacing: -0.02em; color: ${palette.ink};
+  }
+  .caption-text .hl-ice {
+    color: ${palette.accent};
+    text-shadow: 0 0 32px ${palette.accent}66;
+  }
+  .caption-text .hl-ochre {
+    color: ${active};
+    text-shadow: 0 0 30px ${active}55;
+  }
+  .swatches {
+    display: flex; gap: 14px;
+  }
+  .sw {
+    flex: 1; height: 62px; border-radius: 18px;
+    border: 2px solid rgba(255,255,255,0.14);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; font-family: Consolas, monospace;
+    letter-spacing: 0.03em;
+  }
+  .progress-track {
+    width: 100%; height: 14px; border-radius: 999px;
+    background: ${surface};
+    border: 1.5px solid ${border};
+    overflow: hidden;
+  }
+  .progress-fill {
+    width: 8%; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, ${palette.accent2}, ${palette.accent}, ${active});
+    box-shadow: 0 0 20px ${palette.accent}99;
+  }
+  .footer {
+    display: flex; justify-content: space-between;
+    font-size: 23px; font-weight: 600; color: ${palette.muted};
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="ambient"></div>
+    <svg class="contours" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-80 280 Q240 180 540 270 T1160 230" stroke="${palette.accent}" stroke-width="1.4" opacity="0.55" />
+      <path d="M-80 390 Q280 290 560 380 T1160 340" stroke="${palette.accent}" stroke-width="1.2" stroke-dasharray="10 14" opacity="0.45" />
+      <path d="M-80 540 Q320 450 620 530 T1160 490" stroke="${palette.accent2}" stroke-width="1.2" opacity="0.45" />
+      <path d="M-80 1320 Q280 1230 560 1310 T1160 1270" stroke="${palette.accent2}" stroke-width="1.4" opacity="0.5" />
+      <path d="M-80 1450 Q340 1360 660 1440 T1160 1400" stroke="${palette.accent}" stroke-width="1.2" stroke-dasharray="8 12" opacity="0.4" />
+      <path d="M-80 1600 Q300 1510 620 1590 T1160 1550" stroke="${palette.ink}" stroke-width="1" opacity="0.3" />
+    </svg>
+
+    <div class="content">
+      <div class="top">
+        <div class="top-pill"><span class="dot-live"></span>Earth Story · 5 Crore Saal Pehle</div>
+        <div class="scene-tag">SCENE ${sceneNo} / ${totalScenes}</div>
+      </div>
+
+      <div class="hero-wrap">
+        <div class="hero-card">
+          <svg class="hero-svg" viewBox="0 0 860 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="peakAura" cx="50%" cy="38%" r="45%">
+                <stop offset="0%" stop-color="${palette.glow}" stop-opacity="0.34" />
+                <stop offset="55%" stop-color="${palette.accent}" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="${palette.ground}" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="snowCap" x1="430" y1="150" x2="430" y2="390" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="62%" stop-color="${palette.glow}" />
+                <stop offset="100%" stop-color="${palette.accent}" />
+              </linearGradient>
+              <linearGradient id="rockBody" x1="430" y1="220" x2="430" y2="540" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#35587B" />
+                <stop offset="100%" stop-color="#192F47" />
+              </linearGradient>
+              <linearGradient id="rockShade" x1="430" y1="220" x2="430" y2="540" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#223B56" />
+                <stop offset="100%" stop-color="#102033" />
+              </linearGradient>
+              <linearGradient id="seaFill" x1="430" y1="440" x2="430" y2="585" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#0E7490" stop-opacity="0.96" />
+              </linearGradient>
+              <linearGradient id="indiaPlate" x1="70" y1="530" x2="410" y2="680" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D97706" />
+                <stop offset="100%" stop-color="#92400E" />
+              </linearGradient>
+              <linearGradient id="eurasiaPlate" x1="450" y1="530" x2="790" y2="680" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2B4B6B" />
+                <stop offset="100%" stop-color="#172A40" />
+              </linearGradient>
+              <filter id="iceGlow" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="10" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Soft alpine night glow behind peaks -->
+            <circle cx="430" cy="340" r="310" fill="url(#peakAura)" />
+            <circle cx="430" cy="340" r="268" stroke="${palette.accent}" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="10 14" />
+            <circle cx="430" cy="340" r="210" stroke="${palette.accent2}" stroke-opacity="0.22" stroke-width="1.5" />
+
+            <!-- Subtle alpine night stars -->
+            <circle cx="152" cy="186" r="4" fill="${palette.glow}" opacity="0.85" />
+            <circle cx="242" cy="138" r="3" fill="${palette.accent}" opacity="0.7" />
+            <circle cx="634" cy="148" r="3.5" fill="${palette.glow}" opacity="0.8" />
+            <circle cx="716" cy="216" r="4.5" fill="${palette.accent}" opacity="0.65" />
+            <path d="M196 244 L200 256 L212 260 L200 264 L196 276 L192 264 L180 260 L192 256 Z" fill="${palette.accent}" opacity="0.7" />
+            <path d="M666 286 L670 297 L681 301 L670 305 L666 316 L662 305 L651 301 L662 297 Z" fill="${palette.glow}" opacity="0.75" />
+
+            <!-- Ancient Tethys Sea basin waves rising around the base -->
+            <path d="M84 504 Q154 476 226 502 T370 492 T514 494 T658 502 T776 498 L776 574 L84 574 Z"
+                  fill="url(#seaFill)" />
+            <path d="M110 518 Q186 496 262 518 T414 516 T566 518 T748 514"
+                  stroke="#CFFAFE" stroke-width="3.5" stroke-linecap="round" opacity="0.65" fill="none" />
+
+            <!-- Upward tectonic lift arrows behind peaks -->
+            <g stroke="${active}" stroke-width="5" stroke-linecap="round" opacity="0.75">
+              <line x1="430" y1="158" x2="430" y2="114" />
+              <polygon points="430,104 419,122 441,122" fill="${active}" stroke="none" />
+              <line x1="304" y1="224" x2="294" y2="188" />
+              <polygon points="291,178 286,198 307,193" fill="${active}" stroke="none" />
+              <line x1="556" y1="224" x2="566" y2="188" />
+              <polygon points="569,178 553,193 574,198" fill="${active}" stroke="none" />
+            </g>
+
+            <!-- Back Left & Right Secondary Peaks -->
+            <g>
+              <polygon points="158,548 294,258 408,548" fill="url(#rockBody)" stroke="${palette.ink}" stroke-width="3.5" stroke-linejoin="round" />
+              <polygon points="294,258 346,390 408,548 294,548" fill="url(#rockShade)" opacity="0.55" />
+              <path d="M294 258 L250 352 L274 344 L294 366 L316 340 L336 348 Z" fill="url(#snowCap)" />
+            </g>
+            <g>
+              <polygon points="452,548 566,246 704,548" fill="url(#rockBody)" stroke="${palette.ink}" stroke-width="3.5" stroke-linejoin="round" />
+              <polygon points="566,246 626,388 704,548 566,548" fill="url(#rockShade)" opacity="0.55" />
+              <path d="M566 246 L526 342 L550 336 L568 358 L588 334 L608 344 Z" fill="url(#snowCap)" />
+            </g>
+
+            <!-- Center Towering Himalayan Peak (Mt. Everest Hero) -->
+            <g filter="url(#iceGlow)">
+              <polygon points="256,554 430,174 604,554" fill="url(#rockBody)" stroke="${palette.glow}" stroke-width="5" stroke-linejoin="round" />
+            </g>
+            <polygon points="430,174 522,374 604,554 430,554" fill="url(#rockShade)" opacity="0.62" />
+            <!-- Glowing Glacier Snow Cap -->
+            <path d="M430 174 L366 314 L398 302 L426 334 L456 298 L492 312 Z" fill="url(#snowCap)" />
+
+            <!-- Crumpled Sedimentary Rock Strata Curves inside Uplifted Mountains -->
+            <path d="M242 544 Q338 430 430 492 T618 544" stroke="${active}" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.9" />
+            <path d="M286 550 Q360 474 430 520 T576 550" stroke="${palette.accent2}" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.9" />
+
+            <!-- Ammonite Marine Fossil Badge tucked inside the mountain -->
+            <g transform="translate(430, 446)">
+              <circle cx="0" cy="0" r="28" fill="${palette.ground}" stroke="${active}" stroke-width="4" />
+              <path d="M0 -13 A13 13 0 1 1 -13 0 A8.5 8.5 0 1 1 -4.5 8.5 A4.5 4.5 0 1 1 0 4"
+                    stroke="${active}" stroke-width="3.5" stroke-linecap="round" fill="none" />
+            </g>
+
+            <!-- Colliding Tectonic Plate Cross-Section Slabs -->
+            <!-- Left: Indian Plate -->
+            <g>
+              <path d="M74 552 L396 552 L426 606 L402 652 L74 652 Z"
+                    fill="url(#indiaPlate)" stroke="${palette.ink}" stroke-width="4" stroke-linejoin="round" />
+              <!-- Layered crust stripe -->
+              <rect x="74" y="616" width="332" height="36" fill="#78350F" opacity="0.55" />
+              <line x1="74" y1="616" x2="416" y2="616" stroke="#FCD34D" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.75" />
+              <!-- Strong rightward collision arrow -->
+              <line x1="128" y1="586" x2="328" y2="586" stroke="#FEF3C7" stroke-width="10" stroke-linecap="round" />
+              <polygon points="354,586 318,566 318,606" fill="#FEF3C7" />
+            </g>
+
+            <!-- Right: Eurasian Plate -->
+            <g>
+              <path d="M786 552 L464 552 L434 606 L458 652 L786 652 Z"
+                    fill="url(#eurasiaPlate)" stroke="${palette.ink}" stroke-width="4" stroke-linejoin="round" />
+              <rect x="454" y="616" width="332" height="36" fill="#0F1C2C" opacity="0.7" />
+              <line x1="444" y1="616" x2="786" y2="616" stroke="${palette.accent}" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.65" />
+              <!-- Strong leftward collision arrow -->
+              <line x1="732" y1="586" x2="532" y2="586" stroke="${palette.glow}" stroke-width="10" stroke-linecap="round" />
+              <polygon points="506,586 542,566 542,606" fill="${palette.glow}" />
+            </g>
+
+            <!-- Impact Spark Diamond at Plate Boundary -->
+            <path d="M430 562 L441 592 L466 602 L441 612 L430 642 L419 612 L394 602 L419 592 Z"
+                  fill="${active}" stroke="#FEF3C7" stroke-width="2.5" />
+          </svg>
+
+          <div class="callout c-tethys">≈ TETHYS SEA</div>
+          <div class="callout c-india">▶ INDIAN PLATE</div>
+          <div class="callout c-eurasia">EURASIAN PLATE ◀</div>
+          <div class="callout c-bottom">Fold Mountains · Marine Fossils · Still Rising</div>
+        </div>
+      </div>
+
+      <div class="caption-zone">
+        <div class="caption-box">
+          <div class="caption-kicker">Alpine Earth Explainer</div>
+          <div class="caption-text">Duniya ke sabse oonche pahad — <span class="hl-ice">Himalayas</span> — kabhi ek <span class="hl-ochre">gahre samundar</span> ke neeche chhupe the!</div>
+        </div>
+
+        <div class="swatches">
+          <div class="sw" style="background:${palette.ground};color:${palette.ink}">${palette.ground}</div>
+          <div class="sw" style="background:${surface};color:${palette.ink}">${surface}</div>
+          <div class="sw" style="background:${palette.accent};color:${palette.ground}">${palette.accent}</div>
+          <div class="sw" style="background:${palette.accent2};color:${palette.ground}">${palette.accent2}</div>
+          <div class="sw" style="background:${active};color:${palette.ground}">${active}</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="footer">
+          <span>HyperFrames-Shorts</span>
+          <span>1080×1920 · 30 fps · ${escapeHtml(topic)}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const indianMonsoonHtml = `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 50% 42%, ${groundInner} 0%, ${palette.ground} 82%);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: ${palette.ink};
+  }
+  .stage {
+    position: relative; width: 100%; height: 100%;
+    padding: 88px 72px 72px;
+    display: flex; flex-direction: column;
+  }
+  .ambient {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(680px 600px at 52% 42%, ${palette.accent}24 0%, transparent 66%),
+      radial-gradient(540px 480px at 26% 24%, ${palette.accent2}1a 0%, transparent 64%),
+      radial-gradient(520px 500px at 80% 70%, ${active}16 0%, transparent 64%);
+  }
+  /* Subtle raindrop + isobar contour lines */
+  .isobars {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.28;
+    pointer-events: none;
+  }
+  .content {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; height: 100%;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .top-pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 16px 30px; border-radius: 999px;
+    background: ${surface}ee;
+    border: 2px solid ${border};
+    box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+    font-size: 25px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: ${palette.accent};
+    white-space: nowrap;
+  }
+  .dot-live {
+    width: 14px; height: 14px; border-radius: 999px;
+    background: ${active};
+    box-shadow: 0 0 18px ${active};
+    flex: none;
+  }
+  .scene-tag {
+    padding: 16px 28px; border-radius: 999px;
+    font-size: 26px; font-weight: 800; letter-spacing: 0.08em;
+    color: ${palette.ground};
+    background: ${palette.accent};
+    box-shadow: 0 0 40px ${palette.accent}66;
+    white-space: nowrap;
+  }
+
+  .hero-wrap {
+    position: relative; flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    margin: 20px 0 10px;
+  }
+  .hero-card {
+    position: relative;
+    width: 936px; height: 936px;
+    border-radius: 64px;
+    background: linear-gradient(165deg, ${surface}ee 0%, #0D1C20f5 100%);
+    border: 2.5px solid ${border};
+    box-shadow:
+      0 32px 84px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-svg {
+    width: 850px; height: 850px;
+    filter: drop-shadow(0 24px 48px rgba(0,0,0,0.46));
+  }
+
+  .callout {
+    position: absolute;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 24px; border-radius: 999px;
+    background: ${surface}f5;
+    border: 2px solid ${border};
+    font-size: 23px; font-weight: 800; letter-spacing: 0.05em;
+    color: ${palette.ink};
+    box-shadow: 0 16px 36px rgba(0,0,0,0.48);
+  }
+  .c-low {
+    top: 84px; left: 42px;
+    border-color: ${palette.accent2}aa;
+    color: ${palette.accent2};
+    transform: rotate(-2.5deg);
+  }
+  .c-himalaya {
+    top: 76px; right: 38px;
+    border-color: ${active}aa;
+    color: ${active};
+    transform: rotate(2.5deg);
+  }
+  .c-sw {
+    bottom: 118px; left: 36px;
+    border-color: ${palette.accent}bb;
+    color: ${palette.accent};
+    transform: rotate(-2deg);
+  }
+  .c-rain {
+    bottom: 170px; right: 40px;
+    border-color: ${palette.accent}88;
+    color: ${palette.ink};
+    transform: rotate(2deg);
+  }
+  .c-bottom {
+    bottom: 46px; left: 50%; transform: translateX(-50%);
+    border-color: ${palette.accent}99;
+    background: #102429;
+    color: ${palette.accent};
+    letter-spacing: 0.1em;
+    font-size: 22px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .caption-zone {
+    display: flex; flex-direction: column; gap: 28px;
+    padding-top: 8px;
+  }
+  .caption-box {
+    background: ${surface}f2;
+    border: 2px solid ${border};
+    border-radius: 40px;
+    padding: 36px 42px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.48);
+    text-align: center;
+  }
+  .caption-kicker {
+    font-size: 23px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: ${palette.accent2};
+    margin-bottom: 16px;
+  }
+  .caption-text {
+    font-size: 52px; line-height: 1.2; font-weight: 800;
+    letter-spacing: -0.02em; color: ${palette.ink};
+  }
+  .caption-text .hl-blue {
+    color: ${palette.accent};
+    text-shadow: 0 0 32px ${palette.accent}66;
+  }
+  .caption-text .hl-amber {
+    color: ${palette.accent2};
+    text-shadow: 0 0 28px ${palette.accent2}55;
+  }
+  .swatches {
+    display: flex; gap: 14px;
+  }
+  .sw {
+    flex: 1; height: 62px; border-radius: 18px;
+    border: 2px solid rgba(255,255,255,0.14);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; font-family: Consolas, monospace;
+    letter-spacing: 0.03em;
+  }
+  .progress-track {
+    width: 100%; height: 14px; border-radius: 999px;
+    background: ${surface};
+    border: 1.5px solid ${border};
+    overflow: hidden;
+  }
+  .progress-fill {
+    width: 8.5%; height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, ${palette.accent}, ${active}, ${palette.accent2});
+    box-shadow: 0 0 20px ${palette.accent}aa;
+  }
+  .footer {
+    display: flex; justify-content: space-between;
+    font-size: 23px; font-weight: 600; color: ${palette.muted};
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="ambient"></div>
+    <svg class="isobars" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Subtle weather isobar contour rings -->
+      <ellipse cx="520" cy="790" rx="460" ry="340" stroke="${palette.accent}" stroke-width="1.5" stroke-dasharray="10 14" />
+      <ellipse cx="520" cy="790" rx="640" ry="500" stroke="${palette.ink}" stroke-width="1" stroke-dasharray="6 16" />
+      <ellipse cx="520" cy="790" rx="820" ry="670" stroke="${active}" stroke-width="1.2" opacity="0.7" />
+      <!-- Subtle background slanted raindrop lines -->
+      <g stroke="${palette.accent}" stroke-width="2" stroke-linecap="round" opacity="0.5">
+        <line x1="140" y1="260" x2="112" y2="330" />
+        <line x1="250" y1="190" x2="226" y2="250" />
+        <line x1="890" y1="290" x2="862" y2="360" />
+        <line x1="940" y1="420" x2="914" y2="482" />
+        <line x1="110" y1="1180" x2="86" y2="1240" />
+        <line x1="960" y1="1120" x2="932" y2="1190" />
+        <line x1="190" y1="1440" x2="168" y2="1496" />
+        <line x1="850" y1="1460" x2="824" y2="1526" />
+      </g>
+    </svg>
+
+    <div class="content">
+      <div class="top">
+        <div class="top-pill"><span class="dot-live"></span>Storm Science · Monsoon</div>
+        <div class="scene-tag">SCENE ${sceneNo} / ${totalScenes}</div>
+      </div>
+
+      <div class="hero-wrap">
+        <div class="hero-card">
+          <svg class="hero-svg" viewBox="0 0 850 850" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="lowPressGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="${palette.accent2}" stop-opacity="0.52" />
+                <stop offset="60%" stop-color="${palette.accent2}" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="${palette.accent2}" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="oceanGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="${palette.accent}" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="${palette.accent}" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="indiaLand" x1="310" y1="170" x2="530" y2="640" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22454D" />
+                <stop offset="48%" stop-color="#1E4B49" />
+                <stop offset="100%" stop-color="#163E3A" />
+              </linearGradient>
+              <linearGradient id="windArrow" x1="150" y1="730" x2="480" y2="380" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.55" />
+                <stop offset="60%" stop-color="${palette.accent}" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#93C5FD" />
+              </linearGradient>
+              <linearGradient id="cloudBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#1E293B" />
+              </linearGradient>
+              <marker id="arrowBlue" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1 L 11 6 L 1 11 z" fill="${palette.accent}" />
+              </marker>
+              <marker id="arrowIce" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 11 6 L 1 11 z" fill="#93C5FD" />
+              </marker>
+              <clipPath id="indiaMonsoonClip">
+                <path d="M402 152
+                         L432 156 L452 180 L448 210 L474 234 L502 254 L540 274
+                         L572 282 L594 270 L628 260 L642 278 L626 302 L614 332
+                         L590 334 L576 310 L558 324 L544 358 L554 384 L534 414
+                         L500 452 L470 500 L450 554 L436 612 L422 658 L410 660
+                         L394 618 L372 566 L358 512 L344 460 L332 424 L298 418
+                         L272 392 L286 368 L316 360 L306 330 L332 296 L364 268
+                         L384 236 L370 200 L384 168 Z" />
+              </clipPath>
+            </defs>
+
+            <!-- Soft ambient ocean & heat rings -->
+            <circle cx="425" cy="435" r="355" fill="url(#oceanGlow)" />
+            <circle cx="425" cy="420" r="292" stroke="${border}" stroke-width="2" stroke-dasharray="10 14" />
+            <circle cx="425" cy="420" r="228" stroke="${palette.accent}33" stroke-width="2" />
+
+            <!-- Stylized India Silhouette -->
+            <g>
+              <g clip-path="url(#indiaMonsoonClip)">
+                <rect x="240" y="140" width="440" height="540" fill="url(#indiaLand)" />
+                <!-- Warm summer Low-Pressure glow over Northern India -->
+                <circle cx="410" cy="318" r="126" fill="url(#lowPressGlow)" />
+                <!-- Wet emerald coastal & NE wash -->
+                <path d="M332 440 L376 470 L402 600 L414 662 L352 570 Z" fill="${active}" opacity="0.45" />
+                <path d="M530 264 L646 254 L636 338 L552 332 Z" fill="${active}" opacity="0.42" />
+              </g>
+              <!-- Crisp India outline -->
+              <path d="M402 152
+                       L432 156 L452 180 L448 210 L474 234 L502 254 L540 274
+                       L572 282 L594 270 L628 260 L642 278 L626 302 L614 332
+                       L590 334 L576 310 L558 324 L544 358 L554 384 L534 414
+                       L500 452 L470 500 L450 554 L436 612 L422 658 L410 660
+                       L394 618 L372 566 L358 512 L344 460 L332 424 L298 418
+                       L272 392 L286 368 L316 360 L306 330 L332 296 L364 268
+                       L384 236 L370 200 L384 168 Z"
+                    fill="none"
+                    stroke="${palette.ink}"
+                    stroke-width="5.5"
+                    stroke-linejoin="round" />
+
+              <!-- Low Pressure Concentric Symbol (L) over Northern India -->
+              <circle cx="408" cy="316" r="46" stroke="${palette.accent2}" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.85" />
+              <circle cx="408" cy="316" r="28" fill="${palette.accent2}22" stroke="${palette.accent2}" stroke-width="3" />
+              <text x="408" y="328" text-anchor="middle" fill="${palette.accent2}" font-size="36" font-weight="900">L</text>
+
+              <!-- Himalayan Barrier Ridge along Northern arc -->
+              <g>
+                <path d="M352 214 L388 164 L416 202 L448 158 L482 210 L518 176 L556 232 L594 200 L628 242"
+                      stroke="${active}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.95" />
+                <path d="M372 186 L388 164 L402 186" stroke="${palette.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <path d="M432 182 L448 158 L464 182" stroke="${palette.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <path d="M502 194 L518 176 L534 198" stroke="${palette.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              </g>
+
+              <!-- Western Ghats subtle emerald ridge -->
+              <path d="M342 438 Q364 510 388 586" stroke="${active}" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+            </g>
+
+            <!-- Glowing South-West Monsoon Wind Flow Arrows (Arabian Sea Branch) -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M138 690 Q218 620 318 538" stroke="url(#windArrow)" stroke-width="11" marker-end="url(#arrowBlue)" />
+              <path d="M170 732 Q256 672 346 588" stroke="url(#windArrow)" stroke-width="8" opacity="0.85" marker-end="url(#arrowBlue)" />
+              <path d="M126 606 Q200 546 286 476" stroke="${palette.accent}" stroke-width="7" stroke-dasharray="16 14" opacity="0.8" marker-end="url(#arrowIce)" />
+            </g>
+
+            <!-- Bay of Bengal Branch Wind Flow Arrows -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M456 710 Q568 656 604 514 Q620 442 608 366" stroke="url(#windArrow)" stroke-width="10" marker-end="url(#arrowBlue)" />
+              <path d="M510 734 Q634 676 668 516 Q682 438 666 364" stroke="${palette.accent}" stroke-width="6.5" stroke-dasharray="16 14" opacity="0.82" marker-end="url(#arrowIce)" />
+              <!-- Deflection curve westward along Himalayas -->
+              <path d="M582 288 Q514 252 458 282" stroke="#93C5FD" stroke-width="6.5" stroke-dasharray="12 10" marker-end="url(#arrowIce)" />
+            </g>
+
+            <!-- Dark Storm Rain Cloud 1 (Arabian Sea / Western Ghats) -->
+            <g transform="translate(208, 366)">
+              <path d="M36 62 C18 62 12 44 26 34 C30 16 54 10 70 22 C82 6 112 12 118 32 C136 34 142 54 128 62 Z"
+                    fill="url(#cloudBody)" stroke="${palette.accent}" stroke-width="3.5" />
+              <!-- Electric blue slanted rain -->
+              <line x1="46" y1="74" x2="36" y2="96" stroke="${palette.accent}" stroke-width="5" stroke-linecap="round" />
+              <line x1="74" y1="74" x2="64" y2="96" stroke="${palette.ink}" stroke-width="4.5" stroke-linecap="round" />
+              <line x1="102" y1="74" x2="92" y2="96" stroke="${palette.accent}" stroke-width="5" stroke-linecap="round" />
+            </g>
+
+            <!-- Dark Storm Rain Cloud 2 (North-East / Mawsynram) -->
+            <g transform="translate(556, 266)">
+              <path d="M34 60 C16 60 10 42 24 32 C28 14 52 8 68 20 C80 4 110 10 116 30 C134 32 140 52 126 60 Z"
+                    fill="url(#cloudBody)" stroke="${active}" stroke-width="3.5" />
+              <!-- Rain + tiny lightning spark -->
+              <line x1="46" y1="72" x2="36" y2="94" stroke="${palette.accent}" stroke-width="5" stroke-linecap="round" />
+              <line x1="72" y1="72" x2="62" y2="94" stroke="${active}" stroke-width="5" stroke-linecap="round" />
+              <line x1="98" y1="72" x2="88" y2="94" stroke="${palette.accent}" stroke-width="5" stroke-linecap="round" />
+              <path d="M74 22 L64 42 L78 42 L68 62" stroke="${palette.accent2}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </g>
+
+            <!-- Indian Ocean wave arcs along bottom -->
+            <g stroke="${palette.accent}" stroke-width="4" stroke-linecap="round" opacity="0.55" fill="none">
+              <path d="M276 742 Q296 728 316 742 T356 742" />
+              <path d="M346 772 Q366 758 386 772 T426 772" />
+              <path d="M446 756 Q466 742 486 756 T526 756" />
+            </g>
+
+            <!-- Crisp Sun indicator (Top Left) -->
+            <g transform="translate(154, 212)">
+              <circle cx="0" cy="0" r="24" fill="${palette.accent2}" />
+              <g stroke="${palette.accent2}" stroke-width="4" stroke-linecap="round">
+                <line x1="0" y1="-38" x2="0" y2="-32" />
+                <line x1="0" y1="32" x2="0" y2="38" />
+                <line x1="-38" y1="0" x2="-32" y2="0" />
+                <line x1="32" y1="0" x2="38" y2="0" />
+                <line x1="-27" y1="-27" x2="-22" y2="-22" />
+                <line x1="22" y1="22" x2="27" y2="27" />
+                <line x1="-27" y1="27" x2="-22" y2="22" />
+                <line x1="22" y1="-22" x2="27" y2="-27" />
+              </g>
+            </g>
+
+            <!-- Sri Lanka reference dashed outline -->
+            <ellipse cx="464" cy="666" rx="14" ry="20" fill="none" stroke="${palette.muted}" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.7" />
+          </svg>
+
+          <div class="callout c-low">● LOW PRESSURE</div>
+          <div class="callout c-himalaya">▲ HIMALAYAS WALL</div>
+          <div class="callout c-sw">↗ SW WINDS</div>
+          <div class="callout c-rain">🌧 Heavy Rain</div>
+          <div class="callout c-bottom">Arabian Sea · Bay of Bengal</div>
+        </div>
+      </div>
+
+      <div class="caption-zone">
+        <div class="caption-box">
+          <div class="caption-kicker">Indian Monsoon Mechanism</div>
+          <div class="caption-text">Itna <span class="hl-blue">paani</span> kahan se aata hai? Ye jaadu nahi, <span class="hl-amber">pure science</span> hai!</div>
+        </div>
+
+        <div class="swatches">
+          <div class="sw" style="background:${palette.ground};color:${palette.ink}">${palette.ground}</div>
+          <div class="sw" style="background:${surface};color:${palette.ink}">${surface}</div>
+          <div class="sw" style="background:${palette.accent};color:${palette.ground}">${palette.accent}</div>
+          <div class="sw" style="background:${palette.accent2};color:${palette.ground}">${palette.accent2}</div>
+          <div class="sw" style="background:${active};color:${palette.ground}">${active}</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="footer">
+          <span>HyperFrames-Shorts</span>
+          <span>1080×1920 · 30 fps · ${escapeHtml(topic)}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const v2BaseCss = fs.readFileSync(path.resolve("src/templates/v2/base.css"), "utf8");
+
+  // Deterministic seeded particle field (zero Math.random() / Date.now())
+  const buildSeededStars = (seed, count = 42) => {
+    let s = seed >>> 0;
+    const rand = () => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+    let out = "";
+    for (let i = 0; i < count; i++) {
+      const x = (rand() * 100).toFixed(2);
+      const y = (rand() * 100).toFixed(2);
+      const size = (1.8 + rand() * 3.8).toFixed(1);
+      const op = (0.18 + rand() * 0.58).toFixed(2);
+      const color = i % 5 === 0 ? "#F5B041" : i % 7 === 0 ? "#E05252" : "#F4F4F5";
+      out += `<div class="star-dot" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;opacity:${op};background:${color};box-shadow:0 0 ${(size * 2.5).toFixed(1)}px ${color};"></div>`;
+    }
+    return out;
+  };
+
+  // Build dotted progress bar HTML
+  const buildDotProgress = (totalDots = 27, doneDots = 3, activeIdx = 3) => {
+    let out = "";
+    for (let i = 0; i < totalDots; i++) {
+      const cls = i < doneDots ? "dot done" : i === activeIdx ? "dot active" : "dot upcoming";
+      out += `<span class="${cls}"></span>`;
+    }
+    return out;
+  };
+
+  const puri01HistoryHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=${WIDTH}, height=${HEIGHT}" />
+  <title>v2 Preview — ${escapeHtml(topic)}</title>
+  <style>
+${v2BaseCss}
+  </style>
+  <style>
+    /* Override ONLY :root palette tokens for puri-01-history */
+    :root {
+      --ground: ${p.bg || "#0D0F14"};
+      --ground-inner: #151923;
+      --surface: ${p.surface || "#161B26"};
+      --surface-hi: #1F2636;
+      --border: rgba(245, 176, 65, 0.34);
+
+      --ink: ${p.text || "#F4F4F5"};
+      --muted: ${p.muted || "#9CA3AF"};
+      --deep-ink: #0A0C10;
+
+      --cyan: #38BDF8;
+      --coral: ${p.secondary || "#E05252"};
+      --gold: ${p.primary || "#F5B041"};
+      --mint: #34D399;
+      --glow-warm: rgba(245, 176, 65, 0.22);
+      --glow-warm-soft: rgba(245, 176, 65, 0.10);
+      --glow-cool: rgba(224, 82, 82, 0.16);
+    }
+
+    /* Scene 1 preview layout adjustments on top of v2 base.css */
+    .topic-pill {
+      background: rgba(22, 27, 38, 0.92);
+      border-color: rgba(245, 176, 65, 0.62);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.48), 0 0 28px rgba(245,176,65,0.16);
+      color: var(--ink);
+    }
+    .topic-pill::before {
+      background: var(--gold);
+      box-shadow: 0 0 18px rgba(245, 176, 65, 0.9);
+    }
+    .hero-stage {
+      top: 170px;
+      height: 820px;
+    }
+    .hero-svg-fallback {
+      display: block !important;
+      width: 100%;
+      height: 100%;
+    }
+    .compare-grid.preview-strip {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      top: 1080px;
+      bottom: auto;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .compare-card.preview-card {
+      background: rgba(22, 27, 38, 0.94);
+      padding: 22px 24px;
+      min-height: 0;
+      height: auto;
+      border-radius: 26px;
+      border-width: 2.5px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      align-items: flex-start;
+      text-align: left;
+    }
+    .compare-card.left { border-color: rgba(245, 176, 65, 0.65); }
+    .compare-card.right { border-color: rgba(224, 82, 82, 0.65); }
+    .compare-card.left .compare-badge { background: rgba(245, 176, 65, 0.16); color: var(--gold); }
+    .compare-card.right .compare-badge { background: rgba(224, 82, 82, 0.16); color: var(--coral); }
+    .compare-title { font-size: 31px; margin-top: 12px; color: var(--ink); line-height: 1.15; }
+    .compare-desc { font-size: 22px; margin-top: 8px; color: var(--muted); line-height: 1.3; }
+    .dot-progress-wrap {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 430px;
+      top: auto;
+      display: flex;
+      justify-content: center;
+      padding: 16px 26px;
+      background: rgba(22, 27, 38, 0.72);
+      border: 1.5px solid rgba(245, 176, 65, 0.28);
+      border-radius: 999px;
+      width: fit-content;
+      margin: 0 auto;
+    }
+    .dot-progress .dot.done { background: var(--gold); box-shadow: 0 0 10px rgba(245,176,65,0.6); }
+    .dot-progress .dot.active { background: var(--gold); box-shadow: 0 0 16px rgba(245,176,65,0.95); transform: scale(1.25); }
+    .dot-progress .dot.upcoming { background: rgba(224, 82, 82, 0.38); }
+    .caption-zone {
+      position: absolute;
+      left: 60px;
+      right: 60px;
+      bottom: 205px;
+      width: auto;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+    }
+    .caption-v2 {
+      font-size: 42px;
+      line-height: 1.32;
+      font-weight: 800;
+      text-align: center;
+      max-width: 960px;
+    }
+    .caption-v2 .word.active { color: var(--gold); text-shadow: 0 0 24px rgba(245,176,65,0.65); }
+    .palette-bar {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      bottom: 62px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .sw-chip {
+      flex: 1;
+      height: 68px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(244,244,245,0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      color: var(--ink);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+    }
+    .sw-chip span.lbl {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+    }
+    .sw-chip.light-txt { color: #0D0F14; text-shadow: none; }
+    .hook-headline {
+      position: absolute;
+      z-index: 6;
+      left: 60px;
+      right: 60px;
+      top: 970px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+    .hook-headline .hl-coral { color: var(--coral); }
+    .hook-headline .hl-gold { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="stage" data-scene="1" data-hero-mode="svg">
+    <!-- 1. Ambient Background Layer -->
+    <div class="sky"></div>
+    <div class="starfield">${buildSeededStars(1112, 46)}</div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="600" r="390" stroke="#F5B041" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.34"/>
+        <circle cx="540" cy="600" r="310" stroke="#F4F4F5" stroke-width="1.2" opacity="0.18"/>
+        <circle cx="540" cy="600" r="475" stroke="#E05252" stroke-width="1.2" stroke-dasharray="6 18" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <!-- 2. Clean Top Topic Pill (NO "SCENE X •" prefix) -->
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HISTORY</span>
+    </div>
+
+    <!-- 3. Dual-Mode Hero Stage (heroMode: "svg") -->
+    <div class="hero-stage">
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="stage2Grad" x1="540" y1="120" x2="540" y2="540" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F5B041" stop-opacity="0.95"/>
+            <stop offset="65%" stop-color="#D97706" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#161B26" stop-opacity="0.95"/>
+          </linearGradient>
+          <linearGradient id="stage1Grad" x1="540" y1="530" x2="540" y2="710" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E05252" stop-opacity="0.88"/>
+            <stop offset="100%" stop-color="#161B26" stop-opacity="0.98"/>
+          </linearGradient>
+          <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="10" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Vertical Timeline Spine (Left Axis) -->
+        <line x1="176" y1="168" x2="176" y2="684" stroke="#9CA3AF" stroke-width="4" stroke-dasharray="10 10" opacity="0.55"/>
+        <line x1="176" y1="168" x2="176" y2="430" stroke="#F5B041" stroke-width="5" opacity="0.9"/>
+
+        <!-- Timeline Node: 1230 CE (Stage 2 Completion) -->
+        <circle cx="176" cy="210" r="20" fill="#0D0F14" stroke="#F5B041" stroke-width="5" filter="url(#goldGlow)"/>
+        <circle cx="176" cy="210" r="7" fill="#F5B041"/>
+        <text x="142" y="206" text-anchor="end" fill="#F5B041" font-family="Consolas, monospace" font-size="24" font-weight="700">~1230 CE</text>
+        <text x="142" y="232" text-anchor="end" fill="#9CA3AF" font-size="17" font-weight="600">COMPLETED</text>
+
+        <!-- Timeline Node: 1112 CE (Stage 1 Start) -->
+        <circle cx="176" cy="608" r="20" fill="#0D0F14" stroke="#E05252" stroke-width="5"/>
+        <circle cx="176" cy="608" r="7" fill="#E05252"/>
+        <text x="142" y="604" text-anchor="end" fill="#E05252" font-family="Consolas, monospace" font-size="24" font-weight="700">~1112 CE</text>
+        <text x="142" y="630" text-anchor="end" fill="#9CA3AF" font-size="17" font-weight="600">STARTED</text>
+
+        <!-- Subtle Span Badge -->
+        <rect x="86" y="388" width="110" height="40" rx="20" fill="#161B26" stroke="#F5B041" stroke-width="2" opacity="0.92"/>
+        <text x="141" y="414" text-anchor="middle" fill="#F4F4F5" font-family="Consolas, monospace" font-size="18" font-weight="700">~118 YRS</text>
+
+        <!-- Ground Horizon Line -->
+        <line x1="250" y1="704" x2="880" y2="704" stroke="#F5B041" stroke-width="3" opacity="0.45"/>
+
+        <!-- 2-Stage Kalinga Deula Silhouette Build-up -->
+        <!-- Stage 2: Rekha Deula Shikhara (Curvilinear Tower) + Amalaka + Kalasha + Nilachakra -->
+        <g id="kalinga-stage-2" filter="url(#goldGlow)">
+          <!-- Patitapabana Flag (Dhwaja) -->
+          <path d="M562 96 Q618 112 652 94 L636 122 Q598 128 562 124 Z" fill="#E05252" opacity="0.95"/>
+          <!-- Mast & Nilachakra -->
+          <line x1="560" y1="84" x2="560" y2="152" stroke="#F5B041" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="560" cy="126" r="18" fill="none" stroke="#F5B041" stroke-width="4"/>
+          <circle cx="560" cy="126" r="6" fill="#F5B041"/>
+          <!-- Kalasha & Amalaka -->
+          <path d="M542 162 Q560 136 578 162 Z" fill="#F5B041"/>
+          <rect x="526" y="164" width="68" height="16" rx="8" fill="#F5B041"/>
+          <!-- Beki -->
+          <rect x="514" y="180" width="92" height="18" rx="4" fill="#161B26" stroke="#F5B041" stroke-width="3"/>
+          <!-- Curvilinear Rekha Deula Shikhara (Gandi) -->
+          <path d="M446 530 C448 390, 468 250, 514 198 L606 198 C652 250, 672 390, 674 530 Z"
+                fill="url(#stage2Grad)" stroke="#F5B041" stroke-width="4"/>
+          <!-- Vertical Ratha Ribs -->
+          <path d="M484 530 C486 392, 502 254, 536 198" stroke="#0D0F14" stroke-width="3" opacity="0.55"/>
+          <path d="M636 530 C634 392, 618 254, 584 198" stroke="#0D0F14" stroke-width="3" opacity="0.55"/>
+          <path d="M522 530 C524 392, 532 254, 550 198" stroke="#F4F4F5" stroke-width="2" opacity="0.35"/>
+          <path d="M598 530 C596 392, 588 254, 570 198" stroke="#F4F4F5" stroke-width="2" opacity="0.35"/>
+          <!-- Horizontal Bhumi Divisions -->
+          <line x1="468" y1="360" x2="652" y2="360" stroke="#0D0F14" stroke-width="3" opacity="0.45"/>
+          <line x1="484" y1="286" x2="636" y2="286" stroke="#0D0F14" stroke-width="3" opacity="0.45"/>
+          <line x1="454" y1="444" x2="666" y2="444" stroke="#0D0F14" stroke-width="3" opacity="0.45"/>
+          <!-- Pidha Deula (Jagamohana) Companion Roof -->
+          <path d="M686 530 L728 430 L798 430 L840 530 Z" fill="#161B26" stroke="#F5B041" stroke-width="3" opacity="0.9"/>
+          <line x1="700" y1="496" x2="826" y2="496" stroke="#F5B041" stroke-width="2.5" opacity="0.55"/>
+          <line x1="714" y1="464" x2="812" y2="464" stroke="#F5B041" stroke-width="2.5" opacity="0.55"/>
+          <circle cx="763" cy="416" r="9" fill="#F5B041"/>
+        </g>
+
+        <!-- Dashed Stage Separator Line -->
+        <line x1="250" y1="530" x2="1032" y2="530" stroke="#F5B041" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.72"/>
+        <rect x="854" y="492" width="178" height="28" rx="14" fill="#0D0F14" stroke="#F5B041" stroke-width="1.5" opacity="0.92"/>
+        <text x="943" y="511" text-anchor="middle" fill="#F5B041" font-family="Consolas, monospace" font-size="14" font-weight="700">STAGE 2 • SHIKHARA</text>
+        <rect x="854" y="540" width="178" height="28" rx="14" fill="#0D0F14" stroke="#E05252" stroke-width="1.5" opacity="0.92"/>
+        <text x="943" y="559" text-anchor="middle" fill="#E05252" font-family="Consolas, monospace" font-size="14" font-weight="700">STAGE 1 • BASE</text>
+
+        <!-- Stage 1: Pista / Bada Base Platform & Sanctum Door -->
+        <g id="kalinga-stage-1">
+          <rect x="424" y="530" width="272" height="122" rx="6" fill="url(#stage1Grad)" stroke="#E05252" stroke-width="4"/>
+          <rect x="682" y="530" width="164" height="122" rx="6" fill="#161B26" stroke="#E05252" stroke-width="3.5" opacity="0.9"/>
+          <!-- Plinth Base -->
+          <rect x="380" y="652" width="490" height="52" rx="8" fill="#161B26" stroke="#E05252" stroke-width="4"/>
+          <rect x="396" y="666" width="458" height="24" rx="4" fill="#0D0F14" stroke="#F5B041" stroke-width="1.5" opacity="0.55"/>
+          <!-- Sanctum Archway -->
+          <path d="M532 652 L532 586 Q560 554 588 586 L588 652 Z" fill="#0D0F14" stroke="#F5B041" stroke-width="3"/>
+          <!-- Jagamohana Archway -->
+          <path d="M744 652 L744 598 Q764 574 784 598 L784 652 Z" fill="#0D0F14" stroke="#E05252" stroke-width="2.5"/>
+        </g>
+
+        <!-- Right-side Subtle Ruler / Blueprint Tick -->
+        <text x="560" y="758" text-anchor="middle" fill="#9CA3AF" font-family="Consolas, monospace" font-size="20" letter-spacing="0.16em">KALINGA DEULA • TWO-STAGE BUILD</text>
+      </svg>
+    </div>
+
+    <!-- 4. Dashed Leader Lines & Callout Pills -->
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M270 288 L430 430" stroke="#E05252" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle cx="430" cy="430" r="8" fill="#E05252"/>
+      <path d="M815 288 L646 392" stroke="#F5B041" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle cx="646" cy="392" r="8" fill="#F5B041"/>
+    </svg>
+    <div class="callout-layer">
+      <div class="callout-pill coral" style="left: 48px; top: 214px; background: rgba(22,27,38,0.92);">OPSC PRELIMS TRAP</div>
+      <div class="callout-pill gold" style="right: 48px; top: 214px; background: rgba(22,27,38,0.92);">1112 → 1230 CE</div>
+    </div>
+
+    <!-- Hook Headline -->
+    <div class="hook-headline">
+      Sirf <span class="hl-coral">Anangabhima Deva</span> yaad hai?<br/>To Prelims mein <span class="hl-gold">1 mark gaya!</span>
+    </div>
+
+    <!-- 5. Side-by-Side Comparison Card Preview -->
+    <div class="compare-grid preview-strip">
+      <div class="compare-card preview-card left">
+        <span class="compare-badge">WHO STARTED • ~1112 CE</span>
+        <div class="compare-title">Chodaganga Deva</div>
+        <div class="compare-desc">Eastern Ganga dynasty foundation</div>
+      </div>
+      <div class="compare-card preview-card right">
+        <span class="compare-badge">WHO COMPLETED • ~1230 CE</span>
+        <div class="compare-title">Anangabhima Deva III</div>
+        <div class="compare-desc">Finished, consecrated &amp; Rauta</div>
+      </div>
+    </div>
+
+    <!-- 6. Dotted Progress Bar -->
+    <div class="dot-progress-wrap">
+      <div class="dot-progress">${buildDotProgress(27, 2, 2)}</div>
+    </div>
+
+    <!-- 7. Roman Hinglish Bottom Captions -->
+    <div class="caption-zone">
+      <div class="caption-v2">
+        <span class="word done">Agar</span>
+        <span class="word done">aapko</span>
+        <span class="word done">sirf</span>
+        <span class="word active">Anangabhima</span>
+        <span class="word">Deva</span>
+        <span class="word">yaad</span>
+        <span class="word">hai,</span>
+        <span class="word">to</span>
+        <span class="word">OPSC</span>
+        <span class="word">Prelims</span>
+        <span class="word">mein</span>
+        <span class="word">1</span>
+        <span class="word">mark</span>
+        <span class="word">gaya.</span>
+      </div>
+    </div>
+
+    <!-- Palette Swatch Strip (Step A Review Only) -->
+    <div class="palette-bar">
+      <div class="sw-chip" style="background:${p.bg || "#0D0F14"}"><span class="lbl">bg</span>${p.bg || "#0D0F14"}</div>
+      <div class="sw-chip" style="background:${p.surface || "#161B26"}"><span class="lbl">surface</span>${p.surface || "#161B26"}</div>
+      <div class="sw-chip light-txt" style="background:${p.primary || "#F5B041"}"><span class="lbl">primary</span>${p.primary || "#F5B041"}</div>
+      <div class="sw-chip" style="background:${p.secondary || "#E05252"}"><span class="lbl">secondary</span>${p.secondary || "#E05252"}</div>
+      <div class="sw-chip light-txt" style="background:${p.text || "#F4F4F5"}"><span class="lbl">text</span>${p.text || "#F4F4F5"}</div>
+      <div class="sw-chip light-txt" style="background:${p.muted || "#9CA3AF"}"><span class="lbl">muted</span>${p.muted || "#9CA3AF"}</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const html = topic === "indian-monsoon"
+    ? indianMonsoonHtml
+    : topic === "himalayas-origin"
+      ? himalayasOriginHtml
+    : topic === "pangaea-story"
+      ? pangaeaStoryHtml
+      : topic === "india-mini-continent"
+        ? indiaMiniContinentHtml
+        : topic === "rag-explained"
+          ? ragPreviewHtml
+          : topic === "puri-01-history"
+            ? puri01HistoryHtml
+            : `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
+  body {
+    background: ${palette.ground};
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: ${palette.ink};
+  }
+  .stage { position: relative; width: 100%; height: 100%; padding: 96px 84px; display: flex; flex-direction: column; }
+  .sky {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(900px 700px at 82% 10%, ${palette.accent}55 0%, transparent 62%),
+      radial-gradient(1000px 900px at 8% 88%, ${palette.accent2}44 0%, transparent 60%),
+      radial-gradient(600px 500px at 15% 18%, ${palette.glow}22 0%, transparent 65%),
+      radial-gradient(1400px 1200px at 50% 55%, #ffffff08 0%, transparent 70%);
+  }
+  .dots {
+    position: absolute; inset: 0; opacity: .35;
+    background-image: radial-gradient(${palette.ink}14 2px, transparent 2px);
+    background-size: 56px 56px;
+  }
+  .blob { position: absolute; border-radius: 999px; filter: blur(2px); }
+  .b1 { width: 420px; height: 420px; right: -120px; top: 300px;
+        background: linear-gradient(145deg, ${palette.accent}, ${palette.accent2});
+        opacity: .22; box-shadow: 0 0 160px 40px ${palette.glow}55; }
+  .b2 { width: 260px; height: 260px; left: -90px; top: 1080px;
+        background: ${palette.accent2}; opacity: .16; box-shadow: 0 0 120px 30px ${palette.accent2}44; }
+  .b3 { width: 140px; height: 140px; right: 120px; bottom: 420px; border-radius: 44px;
+        background: ${palette.accent}; opacity: .3; box-shadow: 0 0 90px 20px ${palette.glow}66;
+        transform: rotate(18deg); }
+  .content { position: relative; display: flex; flex-direction: column; height: 100%; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .pill {
+    display: inline-block; padding: 18px 30px; border-radius: 999px;
+    border: 2px solid ${palette.ink}22; background: ${palette.ink}0d;
+    font-size: 30px; letter-spacing: .14em; text-transform: uppercase; color: ${palette.muted};
+  }
+  .scene-tag {
+    padding: 18px 28px; border-radius: 999px; font-size: 30px; font-weight: 700;
+    color: ${palette.ground}; background: linear-gradient(120deg, ${palette.accent}, ${palette.accent2});
+    box-shadow: 0 0 60px ${palette.glow}66;
+  }
+  .middle { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 60px; }
+  .kicker { display: flex; align-items: center; gap: 24px; font-size: 32px; letter-spacing: .2em;
+            text-transform: uppercase; color: ${palette.accent2}; font-weight: 700; }
+  .kicker::before { content: ""; width: 74px; height: 6px; border-radius: 3px;
+                    background: linear-gradient(90deg, ${palette.accent}, ${palette.accent2}); }
+  .hook {
+    font-size: 118px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em;
+    text-wrap: balance;
+    text-shadow: 0 0 70px ${palette.glow}44;
+  }
+  .hook .accent { color: ${palette.accent2}; }
+  .card {
+    border-radius: 44px; border: 2px solid ${palette.ink}1f;
+    background: ${palette.ink}08; backdrop-filter: blur(6px);
+    padding: 44px 48px; display: flex; align-items: center; gap: 36px;
+  }
+  .icon {
+    width: 96px; height: 96px; border-radius: 28px; flex: none;
+    background: radial-gradient(circle at 30% 30%, ${palette.accent2}, ${palette.accent});
+    box-shadow: 0 0 60px ${palette.glow}88;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; font-weight: 800; color: ${palette.ground};
+  }
+  .card-text { font-size: 36px; line-height: 1.35; color: ${palette.muted}; }
+  .card-text b { color: ${palette.ink}; }
+  .bottom { display: flex; flex-direction: column; gap: 30px; }
+  .swatches { display: flex; gap: 18px; }
+  .sw { flex: 1; height: 84px; border-radius: 22px; border: 2px solid ${palette.ink}1a;
+        display: flex; align-items: flex-end; padding: 12px 16px;
+        font-size: 24px; font-family: Consolas, monospace; color: ${palette.ink}cc; }
+  .footer { display: flex; justify-content: space-between; font-size: 28px; color: ${palette.muted};
+            letter-spacing: .08em; text-transform: uppercase; }
+  ${light ? `
+  .sky, .blob { display: none; }
+  .dots { opacity: 1; background-image: radial-gradient(#E2E8F0 2px, transparent 2px); }
+  .scene-tag, .icon { background: ${palette.accent}; box-shadow: none; }
+  .kicker { color: ${palette.ink}; }
+  .kicker::before { background: ${palette.accent2}; }
+  .hook { text-shadow: none; }
+  .card { background: #F8FAFC; border-color: ${palette.ink}; }
+  .equation { display: flex; align-items: center; justify-content: space-around; width: 100%; font-size: 46px; font-weight: 700; }
+  .tile { display: grid; place-items: center; padding: 28px; border: 4px solid ${palette.ink}; border-radius: 30px; }
+  .sw:nth-child(2), .sw:last-child { color: white; }
+  ` : ""}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="sky"></div>
+    <div class="dots"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="content">
+      <div class="top">
+        <span class="pill">${escapeHtml(title)}</span>
+        <span class="scene-tag">Scene ${sceneNo} / ${totalScenes}</span>
+      </div>
+      <div class="middle">
+        <div class="kicker">Palette preview</div>
+        <div class="hook">${escapeHtml(hook)}</div>
+        <div class="card">
+          ${light ? `<div class="equation"><span class="tile" style="background:${palette.accent};color:white">AI</span> + <span class="tile" style="background:${palette.accent2}">Plugin</span> = <span class="tile" style="background:${palette.glow}">Upgrade</span></div>` : `<div class="icon">▶</div>
+          <div class="card-text"><b>1080 × 1920</b> · 30 fps · flat-vector explainer<br />dark atmosphere · rounded shapes · glowing accents</div>`}
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="swatches">
+          <div class="sw" style="background:${palette.ground}">ground</div>
+          <div class="sw" style="background:${palette.accent}">accent</div>
+          <div class="sw" style="background:${palette.accent2}">accent2</div>
+          ${light ? `<div class="sw" style="background:${palette.glow}">emerald</div>` : ""}
+          <div class="sw" style="background:${palette.ink}">ink</div>
+        </div>
+        <div class="footer"><span>HyperFrames-Shorts</span><span>${escapeHtml(topic)}</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const browser = await puppeteer.launch({ headless: true });
+  try {
+    const page = await browser.newPage();
+    await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 1 });
+    await page.setContent(html, { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    await page.screenshot({ path: outFile, type: "png" });
+  } finally {
+    await browser.close();
+  }
+
+  console.log(`✓ Scene 1 preview: ${rel(outFile)}  (${WIDTH}x${HEIGHT})`);
+} catch (err) {
+  console.error(`\n✗ ${err.message}`);
+  process.exit(1);
+}

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>RAG Explained — Thumbnail</title>
+<style>
+  :root {
+    --ground: #141016;
+    --ground-inner: #231A27;
+    --surface: #2B2130;
+    --border: #4A3A4E;
+    --ink: #F8FAFC;
+    --muted: #C8BDD0;
+    --amber: #FBBF24;
+    --cyan: #38BDF8;
+    --mint: #34D399;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 50% 40%, var(--ground-inner) 0%, var(--ground) 78%);
+    font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif;
+    color: var(--ink);
+  }
+  .stage {
+    position: relative; width: 1080px; height: 1920px;
+    padding: 88px 72px 76px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .glow-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(760px 640px at 50% 45%, rgba(251, 191, 36, .22) 0%, transparent 65%),
+      radial-gradient(600px 560px at 14% 22%, rgba(56, 189, 248, .18) 0%, transparent 64%),
+      radial-gradient(560px 520px at 86% 78%, rgba(52, 211, 153, .16) 0%, transparent 64%);
+  }
+  .grid {
+    position: absolute; inset: 0; opacity: .45; pointer-events: none;
+    background-image:
+      radial-gradient(rgba(248, 250, 252, .16) 2px, transparent 2px),
+      linear-gradient(to right, rgba(251, 191, 36, .06) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, rgba(251, 191, 36, .06) 1.5px, transparent 1.5px);
+    background-size: 64px 64px, 128px 128px, 128px 128px;
+  }
+  .content {
+    position: relative; z-index: 2;
+    height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 34px; border-radius: 999px;
+    background: var(--surface);
+    border: 3px solid rgba(251, 191, 36, .75);
+    font-size: 30px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--amber);
+    box-shadow: 0 0 42px rgba(251, 191, 36, .28);
+  }
+  .badge-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--mint); box-shadow: 0 0 16px var(--mint);
+  }
+  .time-pill {
+    padding: 18px 30px; border-radius: 999px;
+    background: var(--amber); color: var(--ground);
+    font-size: 28px; font-weight: 900; letter-spacing: .08em;
+    box-shadow: 0 0 38px rgba(251, 191, 36, .45);
+  }
+
+  .hero-title-block {
+    text-align: center; margin-top: 28px;
+  }
+  .eyebrow {
+    font-size: 34px; font-weight: 800; letter-spacing: .22em;
+    text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 162px; line-height: 0.94; font-weight: 900;
+    letter-spacing: -0.04em; color: var(--amber);
+    text-shadow: 0 10px 0 #451A03, 0 0 70px rgba(251, 191, 36, .42);
+  }
+  .subtitle {
+    margin-top: 18px;
+    font-size: 62px; line-height: 1.08; font-weight: 800;
+    color: var(--ink); letter-spacing: -0.02em;
+  }
+  .subtitle .m { color: var(--mint); }
+
+  .art-box {
+    position: relative;
+    margin: 28px auto;
+    width: 936px; height: 780px;
+    border-radius: 60px;
+    background: linear-gradient(160deg, rgba(43, 33, 48, .92) 0%, rgba(28, 21, 32, .96) 100%);
+    border: 3px solid var(--border);
+    box-shadow: 0 34px 90px rgba(0, 0, 0, .58);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .float-pill {
+    position: absolute;
+    padding: 16px 28px; border-radius: 999px;
+    background: var(--ground-inner);
+    font-size: 28px; font-weight: 800;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .48);
+  }
+  .fp1 { top: 46px; left: 40px; border: 3px solid var(--cyan); color: var(--cyan); transform: rotate(-4deg); }
+  .fp2 { top: 58px; right: 40px; border: 3px solid var(--mint); color: var(--mint); transform: rotate(4deg); }
+
+  .bottom-row {
+    display: flex; gap: 20px; align-items: stretch;
+  }
+  .step-card {
+    flex: 1; padding: 28px 20px; border-radius: 30px;
+    background: var(--surface); border: 2.5px solid var(--border);
+    text-align: center;
+  }
+  .step-num {
+    font-size: 24px; font-weight: 800; letter-spacing: .16em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .step-name { font-size: 36px; font-weight: 900; color: var(--ink); }
+  .s1 { border-color: var(--amber); } .s1 .step-num { color: var(--amber); }
+  .s2 { border-color: var(--cyan); } .s2 .step-num { color: var(--cyan); }
+  .s3 { border-color: var(--mint); } .s3 .step-num { color: var(--mint); }
+
+  .footer-line {
+    text-align: center;
+    font-size: 30px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-top: 24px;
+  }
+  .footer-line b { color: var(--amber); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="glow-bg"></div>
+    <div class="grid"></div>
+    <div class="content">
+      <div class="top">
+        <div class="badge"><span class="badge-dot"></span>AI Explained Simple</div>
+        <div class="time-pill">~2 MIN SHORT</div>
+      </div>
+
+      <div class="hero-title-block">
+        <div class="eyebrow">Open-Book AI ka Raaz</div>
+        <h1>RAG</h1>
+        <div class="subtitle">AI ab <span class="m">tukka</span> nahi maarega!</div>
+      </div>
+
+      <div class="art-box">
+        <div class="float-pill fp1">PDF Search</div>
+        <div class="float-pill fp2">✓ Exact Facts</div>
+        <svg viewBox="0 0 820 680" width="820" height="680" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="tg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="tbeam" x1="410" y1="220" x2="410" y2="480" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.58"/>
+              <stop offset="65%" stop-color="#FBBF24" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.06"/>
+            </linearGradient>
+            <linearGradient id="tpl" x1="150" y1="430" x2="406" y2="590" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFBEB"/>
+              <stop offset="100%" stop-color="#FDE68A"/>
+            </linearGradient>
+            <linearGradient id="tpr" x1="414" y1="430" x2="670" y2="590" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="100%" stop-color="#FEF3C7"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="410" cy="340" r="280" fill="url(#tg)"/>
+          <circle cx="410" cy="340" r="228" stroke="#4A3A4E" stroke-width="2.5" stroke-dasharray="10 14"/>
+
+          <polygon points="340,224 480,224 640,468 180,468" fill="url(#tbeam)"/>
+          <line x1="410" y1="236" x2="410" y2="452" stroke="#FBBF24" stroke-width="4" stroke-dasharray="12 10"/>
+
+          <!-- Floating matched chunks -->
+          <rect x="200" y="294" width="142" height="50" rx="16" fill="#2B2130" stroke="#38BDF8" stroke-width="3.5"/>
+          <rect x="220" y="311" width="66" height="7" rx="3.5" fill="#38BDF8"/>
+          <rect x="220" y="325" width="98" height="6" rx="3" fill="#F8FAFC" opacity="0.65"/>
+
+          <rect x="478" y="318" width="146" height="50" rx="16" fill="#2B2130" stroke="#34D399" stroke-width="3.5"/>
+          <rect x="498" y="335" width="76" height="7" rx="3.5" fill="#34D399"/>
+          <rect x="498" y="349" width="102" height="6" rx="3" fill="#F8FAFC" opacity="0.65"/>
+
+          <!-- AI Core Bot -->
+          <line x1="410" y1="90" x2="410" y2="54" stroke="#FBBF24" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="410" cy="44" r="15" fill="#FBBF24"/>
+          <rect x="304" y="88" width="212" height="156" rx="48" fill="#231A27" stroke="#FBBF24" stroke-width="6"/>
+          <rect x="280" y="138" width="24" height="56" rx="12" fill="#38BDF8"/>
+          <rect x="516" y="138" width="24" height="56" rx="12" fill="#38BDF8"/>
+          <circle cx="368" cy="160" r="20" fill="#38BDF8"/>
+          <circle cx="368" cy="160" r="8" fill="#141016"/>
+          <circle cx="452" cy="160" r="20" fill="#38BDF8"/>
+          <circle cx="452" cy="160" r="8" fill="#141016"/>
+          <path d="M372 204 C392 222, 428 222, 448 204" stroke="#34D399" stroke-width="7" stroke-linecap="round"/>
+
+          <!-- Open Book -->
+          <path d="M114 468 Q270 426 410 490 Q550 426 706 468 L682 624 Q544 584 410 634 Q276 584 138 624 Z" fill="#4A2E14" stroke="#FBBF24" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M148 452 Q284 414 408 474 L408 606 Q284 556 166 592 Z" fill="url(#tpl)" stroke="#FBBF24" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M672 452 Q536 414 412 474 L412 606 Q536 556 654 592 Z" fill="url(#tpr)" stroke="#FBBF24" stroke-width="3.5" stroke-linejoin="round"/>
+
+          <rect x="198" y="482" width="156" height="12" rx="6" fill="#78350F" opacity="0.4"/>
+          <rect x="204" y="510" width="140" height="12" rx="6" fill="#78350F" opacity="0.32"/>
+          <rect x="210" y="538" width="128" height="14" rx="7" fill="#38BDF8"/>
+          <rect x="216" y="566" width="102" height="10" rx="5" fill="#78350F" opacity="0.3"/>
+
+          <rect x="466" y="482" width="152" height="14" rx="7" fill="#34D399"/>
+          <rect x="462" y="512" width="144" height="12" rx="6" fill="#78350F" opacity="0.38"/>
+          <rect x="460" y="540" width="128" height="12" rx="6" fill="#78350F" opacity="0.32"/>
+          <rect x="466" y="568" width="108" height="10" rx="5" fill="#78350F" opacity="0.3"/>
+
+          <line x1="410" y1="472" x2="410" y2="628" stroke="#92400E" stroke-width="7" stroke-linecap="round"/>
+
+          <!-- Verified Badge -->
+          <circle cx="672" cy="596" r="44" fill="#141016" stroke="#34D399" stroke-width="6"/>
+          <path d="M652 596 L666 610 L694 580" stroke="#34D399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div>
+        <div class="bottom-row">
+          <div class="step-card s1">
+            <div class="step-num">Step 1</div>
+            <div class="step-name">Retrieval</div>
+          </div>
+          <div class="step-card s2">
+            <div class="step-num">Step 2</div>
+            <div class="step-name">Augmented</div>
+          </div>
+          <div class="step-card s3">
+            <div class="step-num">Step 3</div>
+            <div class="step-name">Generation</div>
+          </div>
+        </div>
+        <div class="footer-line">AI Memory + <b>Verified Book</b> = Grounded Answer</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

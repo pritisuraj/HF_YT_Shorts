@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 02 — RAG Explained</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="2" data-duration="5.02">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 2 • THE SECRET</span>
+    <span class="count"><b>02</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Confident wrong answer vs RAG shield">
+      <defs>
+        <radialGradient id="s2g"><stop stop-color="#FBBF24" stop-opacity=".28"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="540" cy="760" r="420" fill="url(#s2g)"/>
+      <!-- Left: Confident Wrong Bubble -->
+      <g id="s2-wrong" class="pop">
+        <rect x="82" y="500" width="380" height="290" rx="44" fill="#2B2130" stroke="#FB7185" stroke-width="5"/>
+        <circle cx="272" cy="604" r="56" fill="#FB7185" opacity=".18"/>
+        <path d="M244 576 L300 632 M300 576 L244 632" stroke="#FB7185" stroke-width="14" stroke-linecap="round"/>
+        <text x="272" y="718" font-size="34" font-weight="800" fill="#FB7185" text-anchor="middle">Confident Guess</text>
+        <text x="272" y="758" font-size="24" font-weight="600" fill="#C8BDD0" text-anchor="middle">100% sure, 0% proof</text>
+      </g>
+      <!-- Arrow -->
+      <g id="s2-arrow" class="pop">
+        <path d="M486 645 L588 645" stroke="#FBBF24" stroke-width="12" stroke-linecap="round"/>
+        <path d="M562 612 L600 645 L562 678" fill="none" stroke="#FBBF24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Right: Golden RAG Shield -->
+      <g id="s2-shield" class="pop">
+        <path d="M808 446 L964 508 V662 C964 786 882 868 808 914 C734 868 652 786 652 662 V508 Z" fill="#231A27" stroke="#FBBF24" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M808 482 L928 530 V654 C928 756 864 824 808 864 C752 824 688 756 688 654 V530 Z" fill="#2B2130" stroke="#34D399" stroke-width="3"/>
+        <text x="808" y="654" font-size="96" font-weight="900" fill="#FBBF24" text-anchor="middle">RAG</text>
+        <rect x="716" y="694" width="184" height="50" rx="25" fill="#34D399"/>
+        <text x="808" y="728" font-size="26" font-weight="800" fill="#141016" text-anchor="middle">✓ Grounded</text>
+      </g>
+      <!-- Bottom floating badge -->
+      <g id="s2-pill" class="pop">
+        <rect x="260" y="968" width="560" height="86" rx="43" fill="#2B2130" stroke="#FBBF24" stroke-width="3"/>
+        <text x="540" y="1022" font-size="34" font-weight="800" fill="#F8FAFC" text-anchor="middle">Fix = Retrieval + Real Facts</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">STOP HALLUCINATIONS</div>
+    <div class="caption">Wo bhi poore <span class="r">confidence</span> ke saath!<br>Ise rokne ka raaz hai — <span class="a">RAG.</span></div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i><b id="bar-02"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("rag-scene-02", 5.02, function (tl) {
+    tl.from("#s2-wrong", { x: -60, opacity: 0, duration: .55, ease: "back.out(1.5)" }, .1)
+      .from("#s2-arrow", { scale: 0, opacity: 0, duration: .4, ease: "back.out(2)" }, 1.1)
+      .from("#s2-shield", { x: 60, scale: .82, opacity: 0, duration: .65, ease: "back.out(1.7)" }, 1.45)
+      .from("#s2-pill", { y: 40, opacity: 0, duration: .5, ease: "power3.out" }, 2.2)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .18)
+      .to("#s2-shield", { y: -12, duration: .85, yoyo: true, repeat: 2, ease: "sine.inOut" }, 2.3);
+  });
+</script>
+</body>
+</html>

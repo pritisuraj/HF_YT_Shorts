@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 06 — Two Monsoon Branches</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="6" data-duration="6.20">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">STEP 3 • 2 BRANCHES</span>
+    <span class="count"><b>06</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ab6" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#60A5FA"/></marker>
+        <marker id="ae6" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#34D399"/></marker>
+      </defs>
+      <!-- India outline -->
+      <path id="s6-map" d="M510 110 L548 115 L574 146 L568 184 L602 214 L638 240 L686 266 L726 276 L754 260 L796 248 L814 270 L794 300 L778 338 L748 340 L730 310 L708 328 L690 370 L702 402 L678 440 L634 488 L596 548 L572 616 L554 688 L536 748 L522 750 L502 698 L474 632 L456 564 L438 500 L424 454 L382 446 L350 414 L366 384 L404 374 L392 336 L424 294 L464 258 L488 218 L470 172 L488 132 Z" fill="#193238" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+      <!-- Split point pulse -->
+      <g id="s6-tip" class="pop" transform="translate(529, 756)">
+        <circle r="34" fill="#FBBF2433" stroke="#FBBF24" stroke-width="4"/>
+        <circle r="12" fill="#FBBF24"/>
+      </g>
+      <!-- Main incoming SW trunk -->
+      <path id="s6-trunk" d="M529 910 L529 790" fill="none" stroke="#93C5FD" stroke-width="18" stroke-linecap="round"/>
+      <!-- Branch 1: Arabian Sea -->
+      <path id="s6-b1" d="M510 748 Q350 690 326 480" fill="none" stroke="#60A5FA" stroke-width="15" stroke-linecap="round" marker-end="url(#ab6)"/>
+      <!-- Branch 2: Bay of Bengal -->
+      <path id="s6-b2" d="M548 748 Q750 680 760 400" fill="none" stroke="#34D399" stroke-width="15" stroke-linecap="round" marker-end="url(#ae6)"/>
+      <!-- Callout 1 -->
+      <g id="s6-l1" class="pop" transform="translate(76, 540)">
+        <rect width="268" height="106" rx="28" fill="#193238" stroke="#60A5FA" stroke-width="4"/>
+        <text x="134" y="44" text-anchor="middle" font-size="22" font-weight="800" fill="#60A5FA">BRANCH 1</text>
+        <text x="134" y="80" text-anchor="middle" font-size="28" font-weight="900" fill="#F8FAFC">ARABIAN SEA</text>
+      </g>
+      <!-- Callout 2 -->
+      <g id="s6-l2" class="pop" transform="translate(744, 540)">
+        <rect width="268" height="106" rx="28" fill="#193238" stroke="#34D399" stroke-width="4"/>
+        <text x="134" y="44" text-anchor="middle" font-size="22" font-weight="800" fill="#34D399">BRANCH 2</text>
+        <text x="134" y="80" text-anchor="middle" font-size="26" font-weight="900" fill="#F8FAFC">BAY OF BENGAL</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">PENINSULA SPLIT • TWO PATHS</div>
+    <div class="caption">South tip se takrate hi hawayein <span class="b">Arabian Sea</span> aur <span class="m">Bay of Bengal</span> branches mein bant jati hain!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-06"></b></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("monsoon-scene-06", 6.20, function (tl) {
+    tl.from("#s6-map", { scale: .9, opacity: 0, duration: .55, ease: "power3.out" }, 0)
+      .from("#s6-trunk", { scaleY: 0, transformOrigin: "bottom center", duration: .5, ease: "power2.out" }, .4)
+      .from("#s6-tip", { scale: .2, opacity: 0, duration: .45, ease: "back.out(2.2)" }, .9)
+      .from("#s6-b1", { opacity: 0, x: 30, y: 30, duration: .7, ease: "power2.out" }, 1.4)
+      .from("#s6-l1", { x: -40, opacity: 0, duration: .45, ease: "back.out(1.8)" }, 1.9)
+      .from("#s6-b2", { opacity: 0, x: -30, y: 30, duration: .7, ease: "power2.out" }, 2.3)
+      .from("#s6-l2", { x: 40, opacity: 0, duration: .45, ease: "back.out(1.8)" }, 2.8)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .1)
+      .from(".caption", { y: 30, opacity: 0, duration: .45 }, .2)
+      .to("#s6-tip", { scale: 1.2, duration: .9, yoyo: true, repeat: 2, ease: "sine.inOut" }, 3.1);
+  });
+</script>
+</body>
+</html>

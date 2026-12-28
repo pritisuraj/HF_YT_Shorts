@@ -1,0 +1,99 @@
+{
+  "topic": "pangaea-story",
+  "title": "Pangaea: One Supercontinent",
+  "language": "hi-IN",
+  "target_duration_sec": [
+    110,
+    130
+  ],
+  "theme": "prehistoric-basalt-abyssal",
+  "palette": {
+    "ground": "#0E1117",
+    "groundInner": "#19202B",
+    "surface": "#212936",
+    "border": "#323E50",
+    "grid": "#283344",
+    "ink": "#F8FAFC",
+    "accent": "#FF7A59",
+    "accent2": "#2DD4BF",
+    "glow": "#F97316",
+    "active": "#FACC15",
+    "muted": "#94A3B8"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "text_devanagari": "आज से लगभग पच्चीस करोड़ साल पहले, दुनिया पर सात कॉन्टिनेंट्स नहीं… सिर्फ़ एक ही जायंट लैंडमास था!",
+      "text_caption": "Aaj se lagbhag 25 crore saal pehle, duniya par 7 continents nahi... sirf ek hi giant landmass tha!",
+      "visual": "Glowing Pangaea supercontinent silhouette cracking apart with molten coral-amber rifts surrounded by swirling abyssal teal Panthalassa ocean currents."
+    },
+    {
+      "index": 2,
+      "text_devanagari": "इस जायंट सुपरकॉन्टिनेंट का नाम था पैंजिया — मतलब पूरी धरती! आज के सारे देश तब एक साथ चिपके हुए थे।",
+      "text_caption": "Is giant supercontinent ka naam tha Pangaea - matlab poori dharti! Aaj ke saare desh tab ek saath chipke hue the.",
+      "visual": "Flat-vector atlas globe showing all continent puzzle pieces fused cleanly into one landmass labeled PANGAEA."
+    },
+    {
+      "index": 3,
+      "text_devanagari": "और पैंजिया के चारों तरफ़ फैला था एक अकेला, विशाल समंदर — पैंथालासा! यानी सचमुच सारा समंदर एक ही जगह!",
+      "text_caption": "Aur Pangaea ke chaaron taraf faila tha ek akela, vishal samundar - Panthalassa! Yaani sachmuch saara samundar ek hi jagah!",
+      "visual": "Bathymetric contour rings and swirling teal ocean current arrows circling the central Pangaea landmass labeled PANTHALASSA."
+    },
+    {
+      "index": 4,
+      "text_devanagari": "पर ये टूट कैसे गया? क्योंकि धरती की ऊपरी सतह सॉलिड नहीं, बल्कि बड़े-बड़े पज़ल टुकड़ों — टेक्टोनिक प्लेट्स — से बनी है!",
+      "text_caption": "Par ye toot kaise gaya? Kyunki dharti ki upari satah solid nahi, balki bade-bade puzzle tukdon - tectonic plates - se bani hai!",
+      "visual": "Earth cutaway circle highlighting interlocking jigsaw crust plates with crisp outlines and subtle fault cracks."
+    },
+    {
+      "index": 5,
+      "text_devanagari": "ये प्लेट्स नीचे गर्म और पिघले मेंटल के ऊपर धीरे-धीरे फ़्लोट करती हैं, ठीक जैसे गरम पानी पर बर्फ़ के टुकड़े!",
+      "text_caption": "Ye plates neeche garam aur pighle mantle ke upar dheere-dheere float karti hain, theek jaise garam paani par barf ke tukde!",
+      "visual": "Cross-section diagram showing basalt tectonic slabs floating over glowing molten coral-orange convection currents."
+    },
+    {
+      "index": 6,
+      "text_devanagari": "लगभग बीस करोड़ साल पहले, अंदर की गर्मी और गहरे क्रैक्स ने पैंजिया को बीच से तोड़ना शुरू किया!",
+      "text_caption": "Lagbhag 20 crore saal pehle, andar ki garmi aur gehre cracks ne Pangaea ko beech se todna shuru kiya!",
+      "visual": "Timeline badge '20 CRORE SAAL PEHLE' above Pangaea splitting across a bright glowing magma rift line."
+    },
+    {
+      "index": 7,
+      "text_devanagari": "दो बड़े हिस्से बने — नॉर्थ में लॉरेशिया, और साउथ में गोंडवानालैंड! और दोनों के बीच आ गया टेथिस समंदर!",
+      "text_caption": "Do bade hisse bane - North mein Laurasia, aur South mein Gondwanaland! Aur dono ke beech aa gaya Tethys Sea!",
+      "visual": "Two diverging super-blocks labeled LAURASIA and GONDWANALAND separated by a teal channel labeled TETHYS SEA."
+    },
+    {
+      "index": 8,
+      "text_devanagari": "लाखों सालों में लॉरेशिया से बने नॉर्थ अमेरिका, यूरोप और एशिया! गोंडवानालैंड से बने साउथ अमेरिका, अफ़्रीका, अंटार्कटिका, ऑस्ट्रेलिया — और इंडिया!",
+      "text_caption": "Laakhon saalon mein Laurasia se bane North America, Europe aur Asia! Gondwanaland se bane South America, Africa, Antarctica, Australia - aur India!",
+      "visual": "Branching atlas split showing Laurasia yielding 3 pieces and Gondwanaland yielding 5 pieces including a highlighted India."
+    },
+    {
+      "index": 9,
+      "text_devanagari": "यहाँ है असली ट्विस्ट! इंडिया का टुकड़ा अफ़्रीका और अंटार्कटिका से अलग होकर नॉर्थ बढ़ा, यूरेशिया से टकराया, और हिमालय खड़े हुए!",
+      "text_caption": "Yahan hai asli twist! India ka tukda Africa aur Antarctica se alag hokar north badha, Eurasia se takraya, aur Himalayas khade hue!",
+      "visual": "Dashed northward drift trail of the coral-amber Indian plate colliding with Eurasia to push up crisp mountain peaks."
+    },
+    {
+      "index": 10,
+      "text_devanagari": "पर हमें ये पता कैसे चला? वैज्ञानिक अल्फ़्रेड वेगनर ने दो सबूत दिए! पहला — साउथ अमेरिका और अफ़्रीका का जिगसॉ पज़ल फ़िट!",
+      "text_caption": "Par humein ye pata kaise chala? Vaigyanik Alfred Wegener ne do saboot diye! Pehla - South America aur Africa ka jigsaw puzzle fit!",
+      "visual": "Side-by-side coastlines of South America and Africa snapping together with glowing dashed alignment ticks."
+    },
+    {
+      "index": 11,
+      "text_devanagari": "दूसरा — फ़ॉसिल्स! एक ही प्राचीन रेप्टाइल्स और पौधों के फ़ॉसिल्स समंदर पार अलग कॉन्टिनेंट्स पर मिले, जो तैरकर नहीं जा सकते थे!",
+      "text_caption": "Doosra - fossils! Ek hi prachin reptiles aur paudhon ke fossils samundar paar alag continents par mile, jo tairkar nahi ja sakte the!",
+      "visual": "Warm fossil gold pins with reptile and fern icons linked by glowing bands across South America, Africa, Antarctica, and India."
+    },
+    {
+      "index": 12,
+      "text_devanagari": "और ये सफ़र अभी रुका नहीं है! आज भी कॉन्टिनेंट्स हर साल हमारे नाखून बढ़ने की स्पीड से मूव कर रहे हैं। क्या करोड़ों साल बाद फिर एक सुपरकॉन्टिनेंट बनेगा? फॉलो करें और कमेंट में नेक्स्ट टॉपिक बताएँ!",
+      "text_caption": "Aur ye safar abhi ruka nahi hai! Aaj bhi continents har saal hamare naakhun badhne ki speed se move kar rahe hain. Kya croreon saal baad phir ek supercontinent banega? Follow karein aur comment mein next topic batayein!",
+      "visual": "Slow drift arrow showing a few cm per year ruler badge, future supercontinent silhouette, and follow plus comment callout pills."
+    }
+  ],
+  "text_devanagari": "आज से लगभग पच्चीस करोड़ साल पहले, दुनिया पर सात कॉन्टिनेंट्स नहीं… सिर्फ़ एक ही जायंट लैंडमास था! इस जायंट सुपरकॉन्टिनेंट का नाम था पैंजिया — मतलब पूरी धरती! आज के सारे देश तब एक साथ चिपके हुए थे। और पैंजिया के चारों तरफ़ फैला था एक अकेला, विशाल समंदर — पैंथालासा! यानी सचमुच सारा समंदर एक ही जगह! पर ये टूट कैसे गया? क्योंकि धरती की ऊपरी सतह सॉलिड नहीं, बल्कि बड़े-बड़े पज़ल टुकड़ों — टेक्टोनिक प्लेट्स — से बनी है! ये प्लेट्स नीचे गर्म और पिघले मेंटल के ऊपर धीरे-धीरे फ़्लोट करती हैं, ठीक जैसे गरम पानी पर बर्फ़ के टुकड़े! लगभग बीस करोड़ साल पहले, अंदर की गर्मी और गहरे क्रैक्स ने पैंजिया को बीच से तोड़ना शुरू किया! दो बड़े हिस्से बने — नॉर्थ में लॉरेशिया, और साउथ में गोंडवानालैंड! और दोनों के बीच आ गया टेथिस समंदर! लाखों सालों में लॉरेशिया से बने नॉर्थ अमेरिका, यूरोप और एशिया! गोंडवानालैंड से बने साउथ अमेरिका, अफ़्रीका, अंटार्कटिका, ऑस्ट्रेलिया — और इंडिया! यहाँ है असली ट्विस्ट! इंडिया का टुकड़ा अफ़्रीका और अंटार्कटिका से अलग होकर नॉर्थ बढ़ा, यूरेशिया से टकराया, और हिमालय खड़े हुए! पर हमें ये पता कैसे चला? वैज्ञानिक अल्फ़्रेड वेगनर ने दो सबूत दिए! पहला — साउथ अमेरिका और अफ़्रीका का जिगसॉ पज़ल फ़िट! दूसरा — फ़ॉसिल्स! एक ही प्राचीन रेप्टाइल्स और पौधों के फ़ॉसिल्स समंदर पार अलग कॉन्टिनेंट्स पर मिले, जो तैरकर नहीं जा सकते थे! और ये सफ़र अभी रुका नहीं है! आज भी कॉन्टिनेंट्स हर साल हमारे नाखून बढ़ने की स्पीड से मूव कर रहे हैं। क्या करोड़ों साल बाद फिर एक सुपरकॉन्टिनेंट बनेगा? फॉलो करें और कमेंट में नेक्स्ट टॉपिक बताएँ!",
+  "text_caption": "Aaj se lagbhag 25 crore saal pehle, duniya par 7 continents nahi... sirf ek hi giant landmass tha! Is giant supercontinent ka naam tha Pangaea - matlab poori dharti! Aaj ke saare desh tab ek saath chipke hue the. Aur Pangaea ke chaaron taraf faila tha ek akela, vishal samundar - Panthalassa! Yaani sachmuch saara samundar ek hi jagah! Par ye toot kaise gaya? Kyunki dharti ki upari satah solid nahi, balki bade-bade puzzle tukdon - tectonic plates - se bani hai! Ye plates neeche garam aur pighle mantle ke upar dheere-dheere float karti hain, theek jaise garam paani par barf ke tukde! Lagbhag 20 crore saal pehle, andar ki garmi aur gehre cracks ne Pangaea ko beech se todna shuru kiya! Do bade hisse bane - North mein Laurasia, aur South mein Gondwanaland! Aur dono ke beech aa gaya Tethys Sea! Laakhon saalon mein Laurasia se bane North America, Europe aur Asia! Gondwanaland se bane South America, Africa, Antarctica, Australia - aur India! Yahan hai asli twist! India ka tukda Africa aur Antarctica se alag hokar north badha, Eurasia se takraya, aur Himalayas khade hue! Par humein ye pata kaise chala? Vaigyanik Alfred Wegener ne do saboot diye! Pehla - South America aur Africa ka jigsaw puzzle fit! Doosra - fossils! Ek hi prachin reptiles aur paudhon ke fossils samundar paar alag continents par mile, jo tairkar nahi ja sakte the! Aur ye safar abhi ruka nahi hai! Aaj bhi continents har saal hamare naakhun badhne ki speed se move kar rahe hain. Kya croreon saal baad phir ek supercontinent banega? Follow karein aur comment mein next topic batayein!"
+}

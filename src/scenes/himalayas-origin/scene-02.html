@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 02 — India Leaves Gondwanaland</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="2" data-duration="8.16">
+  <div class="sky"></div>
+  <svg class="contours" viewBox="0 0 1080 1920" fill="none"><circle cx="540" cy="700" r="560" stroke="#7DD3FC" stroke-width="1.3" stroke-dasharray="12 16" opacity=".4"/><circle cx="540" cy="700" r="410" stroke="#06B6D4" stroke-width="1.2" opacity=".4"/></svg>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">5–6 CRORE SAAL PEHLE</span>
+    <span class="count"><b>02</b> / 13</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="India moving north from Gondwanaland">
+      <defs>
+        <radialGradient id="s2Globe" cx="42%" cy="36%" r="58%"><stop stop-color="#1E3F5E"/><stop offset=".68" stop-color="#11263B"/><stop offset="1" stop-color="#0A1624"/></radialGradient>
+      </defs>
+      <circle id="s2-disc" cx="540" cy="480" r="370" fill="url(#s2Globe)" stroke="#06B6D4" stroke-width="4.5"/>
+      <g id="s2-lat" stroke="#7DD3FC" stroke-opacity=".2" stroke-width="2" fill="none">
+        <ellipse cx="540" cy="480" rx="362" ry="122"/>
+        <ellipse cx="540" cy="480" rx="362" ry="250" stroke-dasharray="8 10"/>
+        <ellipse cx="540" cy="480" rx="185" ry="366"/>
+      </g>
+      <!-- Eurasia at Top -->
+      <g id="s2-eurasia" class="pop">
+        <path d="M292 260 L372 206 L510 194 L668 214 L768 264 L782 320 L708 354 L592 332 L478 352 L352 334 L276 296 Z" fill="#2B4B6B" stroke="#E0F2FE" stroke-width="4.5" stroke-linejoin="round"/>
+        <text x="536" y="286" font-size="30" font-weight="900" fill="#E0F2FE" text-anchor="middle" letter-spacing="3">EURASIA</text>
+      </g>
+      <!-- Gondwanaland at Bottom -->
+      <g id="s2-gond" class="pop">
+        <path d="M286 672 L378 640 L488 666 L618 642 L742 678 L718 756 L614 804 L468 812 L348 776 Z" fill="#1B314A" stroke="#94A3B8" stroke-width="4" stroke-linejoin="round"/>
+        <text x="518" y="742" font-size="27" font-weight="800" fill="#94A3B8" text-anchor="middle" letter-spacing="3">GONDWANALAND</text>
+      </g>
+      <!-- Dashed North Drift Path -->
+      <path id="s2-path" d="M518 640 C482 548 538 468 518 398" fill="none" stroke="#F59E0B" stroke-width="7" stroke-dasharray="14 12" stroke-linecap="round"/>
+      <!-- Northward Motion Arrowhead -->
+      <polygon id="s2-arr" points="518,376 496,416 540,416" fill="#F59E0B"/>
+      <!-- Drifting India Plate -->
+      <g id="s2-india" class="pop">
+        <path d="M472 476 L546 472 L584 522 L542 586 L508 614 L468 564 L452 514 Z" fill="#F59E0B" stroke="#FEF3C7" stroke-width="5" stroke-linejoin="round"/>
+        <text x="516" y="542" font-size="24" font-weight="900" fill="#0A1624" text-anchor="middle">INDIA</text>
+      </g>
+      <!-- Time Pill -->
+      <g id="s2-pill" class="pop">
+        <rect x="300" y="886" width="480" height="72" rx="36" fill="#1B314A" stroke="#F59E0B" stroke-width="3.5"/>
+        <text x="540" y="932" font-size="28" font-weight="800" fill="#F59E0B" text-anchor="middle" letter-spacing="2">NORTHWARD DRIFT ▲</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">TIME TRAVEL</div>
+    <div class="caption">Chaliye chalte hain <span class="o">5 se 6 crore saal</span> peeche.<br>Tab India <span class="i">Gondwanaland</span> se alag hokar north badh raha tha!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i><b id="bar-02"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("himalayas-scene-02", 8.16, function (tl) {
+    tl.from("#s2-disc", { scale: .8, opacity: 0, duration: .6, ease: "power3.out", transformOrigin: "center" }, 0)
+      .from("#s2-lat", { opacity: 0, duration: .6, ease: "power2.out" }, .2)
+      .from("#s2-eurasia", { y: -40, opacity: 0, duration: .55, ease: "back.out(1.5)" }, .35)
+      .from("#s2-gond", { y: 40, opacity: 0, duration: .55, ease: "back.out(1.5)" }, .5)
+      .from("#s2-path", { opacity: 0, duration: .45 }, 1.1)
+      .from("#s2-india", { y: 120, scale: .8, opacity: 0, duration: .85, ease: "power3.out" }, 1.15)
+      .from("#s2-arr", { y: 30, opacity: 0, duration: .45, ease: "back.out(1.8)" }, 1.85)
+      .from("#s2-pill", { y: 34, opacity: 0, duration: .45, ease: "power3.out" }, 2.2)
+      .to("#s2-india", { y: -56, duration: 3.6, ease: "sine.inOut" }, 2.6)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .16);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 11 — RAG Explained</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="11" data-duration="11.10">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 11 • REAL-LIFE USE</span>
+    <span class="count"><b>11</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="NotebookLM with Science PDF and Office Rulebook">
+      <!-- Top two source tiles -->
+      <g id="s11-pdf1" class="pop">
+        <rect x="108" y="420" width="380" height="190" rx="34" fill="#2B2130" stroke="#FBBF24" stroke-width="5"/>
+        <rect x="148" y="460" width="84" height="40" rx="12" fill="#FBBF24"/>
+        <text x="190" y="489" font-size="22" font-weight="900" fill="#141016" text-anchor="middle">PDF</text>
+        <text x="298" y="544" font-size="32" font-weight="900" fill="#F8FAFC" text-anchor="middle">Class 10 Science</text>
+        <text x="298" y="582" font-size="22" font-weight="600" fill="#C8BDD0" text-anchor="middle">Notes & Chapters</text>
+      </g>
+      <g id="s11-pdf2" class="pop">
+        <rect x="592" y="420" width="380" height="190" rx="34" fill="#2B2130" stroke="#38BDF8" stroke-width="5"/>
+        <rect x="632" y="460" width="96" height="40" rx="12" fill="#38BDF8"/>
+        <text x="680" y="489" font-size="22" font-weight="900" fill="#141016" text-anchor="middle">DOC</text>
+        <text x="782" y="544" font-size="32" font-weight="900" fill="#F8FAFC" text-anchor="middle">Office Rulebook</text>
+        <text x="782" y="582" font-size="22" font-weight="600" fill="#C8BDD0" text-anchor="middle">Company / Bank PDF</text>
+      </g>
+      <!-- Converging arrows -->
+      <path id="s11-arr" d="M298 614 V680 L540 680 V726 M782 614 V680 L540 680" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round"/>
+      <!-- NotebookLM / AI Chat Card -->
+      <g id="s11-app" class="pop">
+        <rect x="148" y="736" width="784" height="296" rx="46" fill="#231A27" stroke="#34D399" stroke-width="6"/>
+        <rect x="200" y="778" width="248" height="52" rx="26" fill="#34D399" opacity=".18" stroke="#34D399" stroke-width="2.5"/>
+        <text x="324" y="813" font-size="26" font-weight="900" fill="#34D399" text-anchor="middle">NotebookLM</text>
+        <rect x="698" y="778" width="182" height="52" rx="26" fill="#FBBF24"/>
+        <text x="789" y="813" font-size="24" font-weight="900" fill="#141016" text-anchor="middle">RAG ON</text>
+        <text x="200" y="902" font-size="36" font-weight="800" fill="#F8FAFC">Exact sawal → Exact jawab!</text>
+        <text x="200" y="958" font-size="26" font-weight="600" fill="#C8BDD0">Peeche <tspan fill="#FBBF24" font-weight="800">RAG</tspan> hi kaam karta hai.</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">REAL-LIFE EXAMPLE</div>
+    <div class="caption xs"><span class="m">NotebookLM</span> ya AI chat mein <span class="a">Science PDF</span> ya rulebook upload karo — wahan peeche <span class="c">RAG</span> hi chalta hai.</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-11"></b></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("rag-scene-11", 11.10, function (tl) {
+    tl.from("#s11-pdf1", { x: -45, opacity: 0, duration: .55, ease: "back.out(1.5)" }, .2)
+      .from("#s11-pdf2", { x: 45, opacity: 0, duration: .55, ease: "back.out(1.5)" }, .7)
+      .from("#s11-arr", { opacity: 0, duration: .45, ease: "power2.out" }, 1.8)
+      .from("#s11-app", { y: 46, scale: .9, opacity: 0, duration: .65, ease: "back.out(1.6)" }, 2.2)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .1)
+      .from(".caption", { y: 32, opacity: 0, duration: .5, ease: "power3.out" }, .25)
+      .to("#s11-app", { y: -10, duration: 1.0, yoyo: true, repeat: 2, ease: "sine.inOut" }, 4.2);
+  });
+</script>
+</body>
+</html>

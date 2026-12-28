@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>Thumbnail — puri-01-history</title>
+  <link rel="stylesheet" href="../templates/v2/base.css" />
+  <style>
+    :root {
+      --ground: #0D0F14;
+      --ground-inner: #151923;
+      --surface: #161B26;
+      --ink: #F4F4F5;
+      --muted: #9CA3AF;
+      --gold: #F5B041;
+      --coral: #E05252;
+      --glow-warm: rgba(245, 176, 65, 0.28);
+      --glow-warm-soft: rgba(245, 176, 65, 0.14);
+      --glow-cool: rgba(224, 82, 82, 0.18);
+    }
+    .thumb-stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background:
+        radial-gradient(720px 680px at 50% 42%, rgba(245, 176, 65, 0.28) 0%, transparent 66%),
+        radial-gradient(1100px 1000px at 50% 50%, #151923 0%, #0D0F14 78%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 96px 64px 110px;
+      text-align: center;
+    }
+    .t-pill {
+      padding: 18px 42px;
+      border-radius: 999px;
+      background: rgba(22, 27, 38, 0.94);
+      border: 3px solid var(--gold);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+    }
+    .t-img {
+      max-width: 780px;
+      max-height: 780px;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 64px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 44px rgba(245, 176, 65, 0.3));
+    }
+    .t-headline {
+      font-size: 86px;
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .t-headline span.gold { color: var(--gold); }
+    .t-headline span.coral { color: var(--coral); }
+    .t-sub {
+      padding: 20px 40px;
+      border-radius: 24px;
+      background: var(--coral);
+      color: #F4F4F5;
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <div class="thumb-stage">
+    <div class="t-pill">• OPSC HISTORY</div>
+    <img class="t-img" src="../scenes/puri-01-history/assets/1.png" alt="Puri Jagannath Temple" />
+    <div class="t-headline">
+      <span class="gold">PURI</span> TEMPLE<br/>
+      KISNE <span class="coral">BANAYA?</span>
+    </div>
+    <div class="t-sub">1112 CE vs 1230 CE TRAP</div>
+  </div>
+</body>
+</html>

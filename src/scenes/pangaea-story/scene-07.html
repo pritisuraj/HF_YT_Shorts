@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 07 — Laurasia, Gondwanaland & Tethys Sea</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="7" data-duration="7.44">
+  <div class="sky"></div>
+  <svg class="bathy" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-40 760 Q280 710 540 760 T1120 750" stroke="#2DD4BF" stroke-width="2" opacity=".7"/>
+    <path d="M-40 820 Q300 770 560 820 T1120 800" stroke="#2DD4BF" stroke-width="1.4" stroke-dasharray="10 14"/>
+  </svg>
+  <div class="dots"></div>
+  <div class="blob b2"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 7 • DO HISSE &amp; TETHYS SEA</span>
+    <span class="count"><b>07</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Ocean Backdrop Circle -->
+      <circle cx="540" cy="495" r="350" fill="#102533" stroke="#2DD4BF" stroke-width="4.5"/>
+
+      <!-- Glowing Tethys Sea Channel in Center -->
+      <g id="s7-tethys">
+        <path d="M180 426 Q380 400 540 428 T900 416 L900 578 Q700 600 540 572 T180 584 Z"
+              fill="#0D9488" fill-opacity=".68" stroke="#2DD4BF" stroke-width="4"/>
+        <path d="M240 472 Q390 452 540 476 T840 468" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" stroke-dasharray="18 14"/>
+        <path d="M260 526 Q410 544 560 520 T820 530" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 14"/>
+        <rect x="330" y="458" width="420" height="72" rx="36" fill="#0E1117" stroke="#2DD4BF" stroke-width="3.5"/>
+        <text x="540" y="505" font-size="30" font-weight="900" text-anchor="middle" fill="#2DD4BF" letter-spacing="2.2">≈ TETHYS SEA</text>
+      </g>
+
+      <!-- North: Laurasia -->
+      <g id="s7-north" class="pop">
+        <path d="M276 238 L382 184 L548 172 L706 196 L790 264 L770 356 L678 388 L544 372 L408 394 L302 356 L264 294 Z"
+              fill="#FF7A59" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+        <text x="536" y="294" font-size="40" font-weight="900" text-anchor="middle" fill="#0E1117" letter-spacing="2.5">LAURASIA</text>
+        <text x="536" y="336" font-size="22" font-weight="800" text-anchor="middle" fill="#7C2D12" letter-spacing="2">NORTH ▲</text>
+      </g>
+
+      <!-- South: Gondwanaland -->
+      <g id="s7-south" class="pop">
+        <path d="M294 618 L434 598 L560 622 L704 600 L772 652 L732 746 L632 802 L506 818 L392 784 L310 714 Z"
+              fill="#F97316" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+        <text x="536" y="712" font-size="36" font-weight="900" text-anchor="middle" fill="#0E1117" letter-spacing="2">GONDWANALAND</text>
+        <text x="536" y="754" font-size="22" font-weight="800" text-anchor="middle" fill="#7C2D12" letter-spacing="2">SOUTH ▼</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">DO BADE SUPER-BLOCKS</div>
+    <div class="caption">Do bade hisse bane — North mein <span class="a">Laurasia</span>, aur South mein <span class="g">Gondwanaland</span>! Aur dono ke beech aa gaya <span class="t">Tethys Sea</span>!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-07"></b></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("pangaea-scene-07", 7.44, function (tl) {
+    tl.from("#s7-north", { y: 40, opacity: 0, duration: .6, ease: "back.out(1.6)" }, .15)
+      .from("#s7-south", { y: -40, opacity: 0, duration: .6, ease: "back.out(1.6)" }, .25)
+      .from("#s7-tethys", { scaleX: .2, opacity: 0, duration: .65, ease: "back.out(1.5)", transformOrigin: "center" }, 1.1)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .1)
+      .from(".caption", { y: 30, opacity: 0, duration: .45, ease: "power3.out" }, .18)
+      .to("#s7-north", { y: -16, duration: 2.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.2)
+      .to("#s7-south", { y: 16, duration: 2.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.2);
+  });
+</script>
+</body>
+</html>

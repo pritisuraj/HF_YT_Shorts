@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ravan Ke 10 Sar - Scene 3</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  .art-title { font-size: 34px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; }
+  .art-title b { color: var(--accent2); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 100%; }
+  .vritti { display: flex; align-items: center; gap: 26px; height: 118px; padding: 0 34px;
+    border-radius: 30px; border: 2px solid rgba(255, 242, 220, .12);
+    background: linear-gradient(140deg, rgba(27, 16, 48, .78), rgba(18, 10, 30, .55));
+    box-shadow: inset 0 0 40px rgba(255, 138, 30, .05); }
+  .vritti .no { font-size: 30px; font-weight: 800; color: var(--accent2); width: 46px; flex: none;
+    letter-spacing: .04em; }
+  .vritti .name { font-size: 42px; font-weight: 800; letter-spacing: -0.01em; }
+  .vritti .dot { margin-left: auto; width: 18px; height: 18px; border-radius: 999px; flex: none;
+    background: radial-gradient(circle at 32% 30%, var(--accent2), var(--accent));
+    box-shadow: 0 0 22px rgba(255, 138, 30, .6); }
+  .vritti.ego { border-color: rgba(255, 77, 31, .55);
+    background: linear-gradient(140deg, rgba(255, 77, 31, .20), rgba(27, 16, 48, .72)); }
+  .vritti.ego .no { color: var(--accent); }
+  .vritti.ego .dot { background: radial-gradient(circle at 32% 30%, #ffd27a, #e0350f); }
+  .caption { font-size: 56px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sky"></div>
+  <div class="dots"></div>
+  <div class="vignette"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="topline"><div class="fill" id="fill"></div></div>
+
+  <div class="content">
+    <div class="topbar">
+      <span class="pill">Ravan Ke 10 Sar</span>
+      <span class="count">03 / 08</span>
+    </div>
+
+    <div class="art">
+      <div class="art-title">Das sar = <b>das vrittiyan</b></div>
+      <div class="grid" id="grid">
+        <div class="vritti"><span class="no">01</span><span class="name">Kaam</span><span class="dot"></span></div>
+        <div class="vritti"><span class="no">02</span><span class="name">Krodh</span><span class="dot"></span></div>
+        <div class="vritti"><span class="no">03</span><span class="name">Lobh</span><span class="dot"></span></div>
+        <div class="vritti"><span class="no">04</span><span class="name">Moh</span><span class="dot"></span></div>
+        <div class="vritti"><span class="no">05</span><span class="name">Mad</span><span class="dot"></span></div>
+        <div class="vritti"><span class="no">06</span><span class="name">Matsarya</span><span class="dot"></span></div>
+        <div class="vritti"><span class="no">07</span><span class="name">Man</span><span class="dot"></span></div>
+        <div class="vritti"><span class="no">08</span><span class="name">Buddhi</span><span class="dot"></span></div>
+        <div class="vritti"><span class="no">09</span><span class="name">Chitta</span><span class="dot"></span></div>
+        <div class="vritti ego" id="ego"><span class="no">10</span><span class="name">Ahankar</span><span class="dot"></span></div>
+      </div>
+    </div>
+
+    <div class="copy">
+      <div class="kicker" id="k1">Har sar ka matlab</div>
+      <div class="caption" id="c1">Har sar ek <span class="gold">bhavna</span>, ek <span class="hot">kamzori</span>.</div>
+    </div>
+  </div>
+</div>
+
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+  const DURATION = 12.06;
+  const tl = gsap.timeline({ paused: true });
+  tl.to("#fill", { width: "100%", duration: DURATION, ease: "none" }, 0)
+    .from(".art-title", { y: 24, opacity: 0, duration: .45, ease: "power2.out" }, .1)
+    .from(".vritti", { y: 34, scale: .86, opacity: 0, duration: .42, stagger: .38, ease: "back.out(1.6)" }, .5)
+    .from("#k1", { y: 24, opacity: 0, duration: .4, ease: "power2.out" }, .15)
+    .from("#c1", { y: 36, opacity: 0, duration: .5, ease: "power2.out" }, .25)
+    .to("#ego", { boxShadow: "0 0 70px rgba(255, 77, 31, .55)", duration: 1.1, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.2);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["ravan-scene-03"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

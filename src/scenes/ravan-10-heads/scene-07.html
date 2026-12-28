@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ravan Ke 10 Sar - Scene 7</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  .mirror-wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .mirror { position: relative; width: 520px; height: 620px; border-radius: 120px 120px 96px 96px;
+    padding: 16px; background: linear-gradient(160deg, var(--accent2), var(--accent) 70%);
+    box-shadow: 0 0 120px rgba(255, 138, 30, .35); }
+  .glass { position: relative; width: 100%; height: 100%; border-radius: 106px 106px 84px 84px;
+    overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+    background:
+      radial-gradient(420px 380px at 50% 22%, rgba(255, 77, 31, .28) 0%, transparent 62%),
+      radial-gradient(460px 460px at 50% 100%, rgba(247, 183, 51, .20) 0%, transparent 60%),
+      #0d0716; }
+  .shimmer { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 242, 220, .10) 46%, transparent 60%);
+    transform: translateX(-60%); }
+  .glass .rows { display: flex; flex-direction: column; gap: 26px; align-items: center; }
+  .glass .row { display: flex; gap: 18px; }
+  .glass .orb { width: 52px; height: 52px; }
+  .glass .q { font-size: 130px; font-weight: 800; line-height: 1;
+    background: linear-gradient(160deg, var(--accent2), var(--accent));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 40px rgba(255, 138, 30, .45)); }
+  .glass .tag { font-size: 26px; letter-spacing: .30em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; }
+  .base { width: 200px; height: 44px; margin-top: -14px; border-radius: 0 0 26px 26px;
+    background: linear-gradient(180deg, var(--accent2), var(--accent));
+    box-shadow: 0 0 60px rgba(255, 138, 30, .35); }
+  .kicker2 { font-size: 34px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; }
+  .kicker2 b { color: var(--accent2); }
+  .caption { font-size: 58px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sky"></div>
+  <div class="dots"></div>
+  <div class="vignette"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="topline"><div class="fill" id="fill"></div></div>
+
+  <div class="content">
+    <div class="topbar">
+      <span class="pill">Ravan Ke 10 Sar</span>
+      <span class="count">07 / 08</span>
+    </div>
+
+    <div class="art">
+      <div class="kicker2">Ramayan = <b>aaina</b></div>
+      <div class="mirror-wrap">
+        <div class="mirror" id="mirror">
+          <div class="glass" id="glass">
+            <span class="shimmer" id="shimmer"></span>
+            <div class="rows">
+              <div class="row"><span class="orb"></span><span class="orb"></span><span class="orb"></span><span class="orb"></span><span class="orb"></span></div>
+              <div class="row"><span class="orb"></span><span class="orb"></span><span class="orb"></span><span class="orb"></span><span class="orb"></span></div>
+            </div>
+            <div class="q">?</div>
+            <div class="tag">andar ka Ravan</div>
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+    </div>
+
+    <div class="copy">
+      <div class="kicker" id="k1">Closing thought</div>
+      <div class="caption" id="c1">Ramayan sirf itihas nahi...</div>
+      <div class="caption" id="c2">...apne andar ke Ravan ko samajhne ka <span class="gold">aaina</span> hai.</div>
+    </div>
+  </div>
+</div>
+
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+  const DURATION = 4.91;
+  const tl = gsap.timeline({ paused: true });
+  tl.to("#fill", { width: "100%", duration: DURATION, ease: "none" }, 0)
+    .from(".kicker2", { y: 24, opacity: 0, duration: .45, ease: "power2.out" }, .05)
+    .from("#mirror", { scale: .78, opacity: 0, duration: .6, ease: "power3.out" }, .2)
+    .from(".base", { y: -20, opacity: 0, duration: .4, ease: "power2.out" }, .5)
+    .from(".glass .orb", { scale: 0, opacity: 0, duration: .35, stagger: .05, ease: "back.out(2)" }, .8)
+    .from(".glass .q", { scale: .6, opacity: 0, duration: .45, ease: "back.out(1.8)" }, 1.2)
+    .from(".glass .tag", { y: 20, opacity: 0, duration: .4, ease: "power2.out" }, 1.5)
+    .from("#k1", { y: 24, opacity: 0, duration: .4, ease: "power2.out" }, .1)
+    .from("#c1", { y: 34, opacity: 0, duration: .5, ease: "power2.out" }, .18)
+    .from("#c2", { y: 34, opacity: 0, duration: .5, ease: "power2.out" }, 2.7)
+    .to("#shimmer", { x: "60%", duration: 2.4, ease: "power1.inOut" }, 1.6);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["ravan-scene-07"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

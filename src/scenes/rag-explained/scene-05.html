@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 05 — RAG Explained</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="5" data-duration="8.18">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 5 • FULL FORM</span>
+    <span class="count"><b>05</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="RAG full form stacked glowing cards">
+      <!-- R -->
+      <g id="s5-r" class="pop">
+        <rect x="116" y="420" width="848" height="170" rx="44" fill="#2B2130" stroke="#FBBF24" stroke-width="5"/>
+        <circle cx="220" cy="505" r="56" fill="#FBBF24"/>
+        <text x="220" y="528" font-size="72" font-weight="900" fill="#141016" text-anchor="middle">R</text>
+        <text x="314" y="498" font-size="58" font-weight="900" fill="#F8FAFC">Retrieval</text>
+        <text x="314" y="544" font-size="28" font-weight="700" fill="#FBBF24">Sahi page dhoondhna</text>
+      </g>
+      <!-- A -->
+      <g id="s5-a" class="pop">
+        <rect x="116" y="640" width="848" height="170" rx="44" fill="#2B2130" stroke="#38BDF8" stroke-width="5"/>
+        <circle cx="220" cy="725" r="56" fill="#38BDF8"/>
+        <text x="220" y="748" font-size="72" font-weight="900" fill="#141016" text-anchor="middle">A</text>
+        <text x="314" y="718" font-size="58" font-weight="900" fill="#F8FAFC">Augmented</text>
+        <text x="314" y="764" font-size="28" font-weight="700" fill="#38BDF8">Sawal ke saath jodna</text>
+      </g>
+      <!-- G -->
+      <g id="s5-g" class="pop">
+        <rect x="116" y="860" width="848" height="170" rx="44" fill="#2B2130" stroke="#34D399" stroke-width="5"/>
+        <circle cx="220" cy="945" r="56" fill="#34D399"/>
+        <text x="220" y="968" font-size="72" font-weight="900" fill="#141016" text-anchor="middle">G</text>
+        <text x="314" y="938" font-size="58" font-weight="900" fill="#F8FAFC">Generation</text>
+        <text x="314" y="984" font-size="28" font-weight="700" fill="#34D399">Exact jawab banana</text>
+      </g>
+      <!-- Connector lines -->
+      <line x1="220" y1="590" x2="220" y2="640" stroke="#4A3A4E" stroke-width="6" stroke-dasharray="10 8"/>
+      <line x1="220" y1="810" x2="220" y2="860" stroke="#4A3A4E" stroke-width="6" stroke-dasharray="10 8"/>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">RAG FULL FORM</div>
+    <div class="caption s"><span class="a">Retrieval</span> · <span class="c">Augmented</span> · <span class="m">Generation</span><br>Naam bhaari hai, par kaam bilkul aasaan hai.</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-05"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("rag-scene-05", 8.18, function (tl) {
+    tl.from("#s5-r", { x: -60, opacity: 0, duration: .55, ease: "back.out(1.6)" }, .6)
+      .from("#s5-a", { x: -60, opacity: 0, duration: .55, ease: "back.out(1.6)" }, 1.9)
+      .from("#s5-g", { x: -60, opacity: 0, duration: .55, ease: "back.out(1.6)" }, 3.2)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .1)
+      .from(".caption", { y: 32, opacity: 0, duration: .5, ease: "power3.out" }, .25)
+      .to("#s5-r", { x: 10, duration: .5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.6)
+      .to("#s5-a", { x: 10, duration: .5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.4)
+      .to("#s5-g", { x: 10, duration: .5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 6.2);
+  });
+</script>
+</body>
+</html>

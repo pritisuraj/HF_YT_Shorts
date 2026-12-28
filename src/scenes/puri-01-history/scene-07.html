@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-01-history — Scene 07</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+  <style>
+    .hero-stage { top: 205px; height: 780px; }
+    .hero-img { max-height: 700px; max-width: 700px; }
+    .rauta-box {
+      position: absolute;
+      z-index: 6;
+      left: 110px;
+      right: 110px;
+      top: 1055px;
+      background: rgba(22, 27, 38, 0.94);
+      border: 2.5px solid rgba(245, 176, 65, 0.65);
+      border-radius: 30px;
+      padding: 26px 34px;
+      text-align: center;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+    }
+    .rauta-box .r-title {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+    .rauta-box .r-sub {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+    .rauta-box .r-desc {
+      font-size: 28px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.3;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" data-scene="7" data-duration="10.28" data-hero-mode="image">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="640" r="420" stroke="#F5B041" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.38"/>
+        <circle cx="540" cy="640" r="335" stroke="#38BDF8" stroke-width="1.2" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HISTORY</span>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-img-wrap">
+        <img class="hero-img" src="./assets/3.png" alt="Lord Jagannath" />
+      </div>
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="540" cy="490" r="240" fill="#161B26" stroke="#F5B041" stroke-width="6"/>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M255 290 L385 450" stroke="#F5B041" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <path id="ld-right" d="M825 290 L695 450" stroke="#38BDF8" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <line id="authority-line" x1="540" y1="930" x2="540" y2="1055" stroke="#F5B041" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
+      <circle cx="540" cy="1050" r="10" fill="#F5B041"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 48px; top: 214px;">RAUTA CONCEPT</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 48px; top: 214px;">DEITY'S DEPUTY</div>
+    </div>
+
+    <div id="rauta-box" class="rauta-box">
+      <div class="r-title">RAUTA PARAMPARA</div>
+      <div class="r-sub">King = Deputy of Lord Jagannath</div>
+      <div class="r-desc">Anangabhima Deva III declared himself Jagannath's representative</div>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Yahin se ek bada rajneetik siddhant juda, Rauta parampara. Anangabhima Deva III ne khud ko samrat nahi, balki Bhagwan Jagannath ka Rauta, yani pratinidhi ghoshit kiya."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-01-scene-07", 10.28, function (tl, ctx) {
+      tl.from(".hero-img-wrap", { scale: 0.82, opacity: 0, duration: 0.75, ease: "back.out(1.4)" }, 0);
+      ctx.ambient.drawLine(tl, document.getElementById("authority-line"), 0.75, 0.55);
+      tl.from("#rauta-box", { y: 36, opacity: 0, duration: 0.65, ease: "back.out(1.4)" }, 0.95);
+      ctx.ambient.float(tl, "#rauta-box", 10.28, -6, 3.8);
+      tl.from("#co-left", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.3);
+      tl.from("#co-right", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.5);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.35, 0.45);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.55, 0.45);
+    }, {
+      heroMode: "image",
+      heroAsset: "./assets/3.png"
+    });
+  </script>
+</body>
+</html>

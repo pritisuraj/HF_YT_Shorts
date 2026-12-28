@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 08 — Bay of Bengal & Mawsynram</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="8" data-duration="7.66">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">BRANCH 2 • NORTH-EAST</span>
+    <span class="count"><b>08</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ae8" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#34D399"/></marker>
+      </defs>
+      <!-- Funneling hills representing Meghalaya / Khasi hills -->
+      <g id="s8-hills" class="pop">
+        <path d="M120 790 L360 490 L520 620 L740 430 L960 790 Z" fill="#193238" stroke="#34D399" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M360 490 L432 548 L360 568 L298 568 Z" fill="#34D399" opacity=".32"/>
+        <path d="M740 430 L820 558 L740 538 L660 564 Z" fill="#34D399" opacity=".32"/>
+      </g>
+      <!-- Incoming Bay of Bengal moist wind -->
+      <path id="s8-wind" d="M220 880 Q440 760 520 520" fill="none" stroke="#34D399" stroke-width="15" stroke-linecap="round" marker-end="url(#ae8)"/>
+      <!-- Super Storm Cloud -->
+      <g id="s8-cloud" class="pop" transform="translate(300, 120)">
+        <path d="M84 150 C34 150 20 104 58 80 C68 34 128 18 172 48 C202 10 278 24 294 74 C338 80 352 132 316 150 Z" fill="#1E293B" stroke="#60A5FA" stroke-width="5"/>
+        <path d="M188 46 L160 98 L198 98 L170 144" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </g>
+      <!-- Intense raindrop bars -->
+      <g id="s8-rain" stroke="#60A5FA" stroke-width="8" stroke-linecap="round">
+        <line x1="386" y1="292" x2="352" y2="410"/>
+        <line x1="448" y1="292" x2="414" y2="430" stroke="#34D399"/>
+        <line x1="510" y1="292" x2="476" y2="450"/>
+        <line x1="572" y1="292" x2="538" y2="430" stroke="#F8FAFC"/>
+        <line x1="634" y1="292" x2="600" y2="410" stroke="#34D399"/>
+      </g>
+      <!-- Location record badge -->
+      <g id="s8-rec" class="pop" transform="translate(174, 700)">
+        <rect width="732" height="122" rx="34" fill="#0A1417ee" stroke="#FBBF24" stroke-width="4"/>
+        <text x="366" y="54" text-anchor="middle" font-size="34" font-weight="900" fill="#FBBF24">MAWSYNRAM &amp; CHERRAPUNJI</text>
+        <text x="366" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#34D399">🏆 WORLD'S HIGHEST RAINFALL ZONE</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">WORLD RECORD RAINFALL • MEGHALAYA</div>
+    <div class="caption s"><span class="m">Bay of Bengal branch</span> North-East mein <span class="y">Mawsynram &amp; Cherrapunji</span> par duniya ki sabse zyada barish laati hai!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-08"></b></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("monsoon-scene-08", 7.66, function (tl) {
+    tl.from("#s8-hills", { y: 60, opacity: 0, duration: .6, ease: "power3.out" }, 0)
+      .from("#s8-cloud", { scale: .6, opacity: 0, duration: .55, ease: "back.out(1.7)" }, .5)
+      .from("#s8-wind", { opacity: 0, y: 40, duration: .65, ease: "power2.out" }, 1.0)
+      .from("#s8-rain line", { opacity: 0, y: -30, stagger: .12, duration: .45 }, 1.6)
+      .from("#s8-rec", { scale: .8, y: 30, opacity: 0, duration: .55, ease: "back.out(1.8)" }, 2.6)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .1)
+      .from(".caption", { y: 30, opacity: 0, duration: .45 }, .2)
+      .to("#s8-rain", { y: 24, duration: .6, yoyo: true, repeat: 5, ease: "sine.inOut" }, 2.8);
+  });
+</script>
+</body>
+</html>

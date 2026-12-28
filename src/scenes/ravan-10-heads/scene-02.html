@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ravan Ke 10 Sar - Scene 2</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  .figure { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .crown { position: relative; z-index: 3; margin-bottom: -26px; filter: drop-shadow(0 0 30px rgba(247, 183, 51, .5)); }
+  .heads { display: flex; flex-wrap: wrap; width: 652px; gap: 18px; justify-content: center; z-index: 2; }
+  .head { position: relative; width: 116px; height: 116px; border-radius: 999px; flex: none;
+    background: radial-gradient(circle at 32% 28%, var(--accent2), var(--accent) 72%);
+    box-shadow: 0 0 40px rgba(255, 138, 30, .45), inset 0 -10px 24px rgba(18, 10, 30, .35); }
+  .head::before, .head::after { content: ""; position: absolute; top: 44px; width: 14px; height: 20px;
+    border-radius: 999px; background: var(--ground); opacity: .85; }
+  .head::before { left: 34px; }
+  .head::after { right: 34px; }
+  .head:nth-child(3n) { background: radial-gradient(circle at 32% 28%, #ffd27a, var(--ember) 74%); }
+  .head:nth-child(3n+1) { background: radial-gradient(circle at 32% 28%, #ffb26b, #e0350f 76%); }
+  .torso { position: relative; z-index: 1; width: 380px; height: 292px; margin-top: -34px;
+    border-radius: 160px 160px 64px 64px;
+    background: linear-gradient(180deg, var(--obsidian) 0%, #150b24 100%);
+    border: 3px solid rgba(255, 138, 30, .35);
+    box-shadow: 0 0 90px rgba(255, 77, 31, .22), inset 0 0 70px rgba(255, 138, 30, .10); }
+  .torso::before { content: ""; position: absolute; left: 50%; top: 54px; width: 130px; height: 130px;
+    transform: translateX(-50%); border-radius: 999px;
+    border: 3px solid rgba(247, 183, 51, .45);
+    box-shadow: 0 0 44px rgba(247, 183, 51, .25), inset 0 0 30px rgba(247, 183, 51, .12); }
+  .torso::after { content: ""; position: absolute; left: 50%; bottom: 40px; width: 8px; height: 120px;
+    transform: translateX(-50%); border-radius: 999px;
+    background: linear-gradient(180deg, rgba(247, 183, 51, .7), rgba(255, 77, 31, 0)); }
+
+  .lines { display: flex; flex-direction: column; gap: 26px; }
+  .line { font-size: 50px; line-height: 1.24; font-weight: 800; letter-spacing: -0.01em;
+    text-wrap: balance; text-shadow: 0 0 50px rgba(255, 138, 30, .2); }
+  .line .gold { color: var(--accent2); }
+  .line .hot { color: var(--accent); }
+  .line .dim { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sky"></div>
+  <div class="dots"></div>
+  <div class="vignette"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="topline"><div class="fill" id="fill"></div></div>
+
+  <div class="content">
+    <div class="topbar">
+      <span class="pill">Ravan Ke 10 Sar</span>
+      <span class="count">02 / 08</span>
+    </div>
+
+    <div class="art">
+      <div class="figure" id="figure">
+        <svg class="crown" id="crown" width="150" height="84" viewBox="0 0 150 84" fill="none">
+          <path d="M10 74 L22 26 L52 52 L75 12 L98 52 L128 26 L140 74 Z" fill="#f7b733" />
+          <rect x="10" y="66" width="130" height="14" rx="7" fill="#ff8a1e" />
+          <circle cx="75" cy="34" r="7" fill="#fff2dc" />
+          <circle cx="32" cy="42" r="6" fill="#ff4d1f" />
+          <circle cx="118" cy="42" r="6" fill="#ff4d1f" />
+        </svg>
+        <div class="heads">
+          <span class="head"></span><span class="head"></span><span class="head"></span>
+          <span class="head"></span><span class="head"></span><span class="head"></span>
+          <span class="head"></span><span class="head"></span><span class="head"></span>
+          <span class="head"></span>
+        </div>
+        <div class="torso" id="torso"></div>
+      </div>
+    </div>
+
+    <div class="copy lines">
+      <div class="line" id="l1">Dashanan = <span class="gold">10 siron</span> wala Ravan</div>
+      <div class="line" id="l2">Shastra: ye 10 sar <span class="hot">10 andar ki vrittiyon</span> ke prateek</div>
+      <div class="line" id="l3">10 sir, ek sharir = <span class="gold">10 awaazein, ek hi man</span></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+  const DURATION = 15.12;
+  const tl = gsap.timeline({ paused: true });
+  tl.to("#fill", { width: "100%", duration: DURATION, ease: "none" }, 0)
+    .from("#torso", { y: 70, opacity: 0, duration: .7, ease: "power3.out" }, .15)
+    .from(".heads .head", { scale: 0, opacity: 0, duration: .42, stagger: .09, ease: "back.out(1.8)" }, .35)
+    .from("#crown", { y: -60, opacity: 0, duration: .6, ease: "bounce.out" }, 1.35)
+    .to("#figure", { y: -16, duration: 5.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.1)
+    .from("#l1", { y: 34, opacity: 0, duration: .5, ease: "power2.out" }, .3)
+    .from("#l2", { y: 34, opacity: 0, duration: .5, ease: "power2.out" }, 4.6)
+    .from("#l3", { y: 34, opacity: 0, duration: .5, ease: "power2.out" }, 9.5)
+    .to(".heads .head", { boxShadow: "0 0 60px rgba(255, 138, 30, .75), inset 0 -10px 24px rgba(18, 10, 30, .35)", duration: 1.2, stagger: .05, yoyo: true, repeat: 1, ease: "sine.inOut" }, 6);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["ravan-scene-02"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>

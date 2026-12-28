@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>India: Mini Continent? — Thumbnail</title>
+<style>
+  :root {
+    --ground: #0B1320;
+    --ground-inner: #162338;
+    --surface: #1D2E47;
+    --border: #314869;
+    --ink: #F8FAFC;
+    --muted: #94A3B8;
+    --saffron: #F97316;
+    --cyan: #38BDF8;
+    --emerald: #10B981;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 50% 42%, var(--ground-inner) 0%, var(--ground) 78%);
+    font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif;
+    color: var(--ink);
+  }
+  .stage {
+    position: relative; width: 1080px; height: 1920px;
+    padding: 88px 72px 76px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .glow-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(760px 640px at 50% 46%, rgba(249, 115, 22, .22) 0%, transparent 66%),
+      radial-gradient(600px 560px at 14% 24%, rgba(56, 189, 248, .18) 0%, transparent 64%),
+      radial-gradient(560px 520px at 86% 78%, rgba(16, 185, 129, .16) 0%, transparent 64%);
+  }
+  .grid {
+    position: absolute; inset: 0; opacity: .48; pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, .08) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, rgba(56, 189, 248, .08) 1.5px, transparent 1.5px);
+    background-size: 108px 108px;
+  }
+  .content {
+    position: relative; z-index: 2;
+    height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 34px; border-radius: 999px;
+    background: var(--surface);
+    border: 3px solid rgba(249, 115, 22, .75);
+    font-size: 28px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--saffron);
+    box-shadow: 0 0 40px rgba(249, 115, 22, .25);
+  }
+  .badge-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--emerald); box-shadow: 0 0 16px var(--emerald);
+  }
+  .time-pill {
+    padding: 18px 30px; border-radius: 999px;
+    background: var(--saffron); color: var(--ground);
+    font-size: 28px; font-weight: 900; letter-spacing: .08em;
+    box-shadow: 0 0 36px rgba(249, 115, 22, .45);
+  }
+  .hero-title-block { text-align: center; margin-top: 22px; }
+  .eyebrow {
+    font-size: 32px; font-weight: 800; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 138px; line-height: 0.96; font-weight: 900;
+    letter-spacing: -0.04em; color: var(--saffron);
+    text-shadow: 0 10px 0 #431407, 0 0 70px rgba(249, 115, 22, .4);
+  }
+  .subtitle {
+    margin-top: 16px;
+    font-size: 60px; line-height: 1.08; font-weight: 800;
+    color: var(--ink); letter-spacing: -0.02em;
+  }
+  .subtitle .m { color: var(--emerald); }
+  .art-box {
+    position: relative; margin: 22px auto;
+    width: 936px; height: 780px; border-radius: 60px;
+    background: linear-gradient(165deg, rgba(29, 46, 71, .94) 0%, rgba(15, 26, 43, .96) 100%);
+    border: 3px solid var(--border);
+    box-shadow: 0 34px 90px rgba(0, 0, 0, .6);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .float-pill {
+    position: absolute; padding: 16px 28px; border-radius: 999px;
+    background: var(--ground-inner); font-size: 27px; font-weight: 800;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .48);
+  }
+  .fp1 { top: 44px; left: 38px; border: 3px solid var(--cyan); color: var(--cyan); transform: rotate(-3deg); }
+  .fp2 { top: 52px; right: 38px; border: 3px solid var(--emerald); color: var(--emerald); transform: rotate(3deg); }
+  .bottom-row { display: flex; gap: 20px; align-items: stretch; }
+  .step-card {
+    flex: 1; padding: 26px 18px; border-radius: 30px;
+    background: var(--surface); border: 2.5px solid var(--border);
+    text-align: center;
+  }
+  .step-num {
+    font-size: 24px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .step-name { font-size: 36px; font-weight: 900; color: var(--ink); }
+  .s1 { border-color: var(--emerald); } .s1 .step-num { color: var(--emerald); }
+  .s2 { border-color: var(--cyan); } .s2 .step-num { color: var(--cyan); }
+  .s3 { border-color: var(--saffron); } .s3 .step-num { color: var(--saffron); }
+  .footer-line {
+    text-align: center; font-size: 29px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin-top: 22px;
+  }
+  .footer-line b { color: var(--saffron); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="glow-bg"></div>
+    <div class="grid"></div>
+    <div class="content">
+      <div class="top">
+        <div class="badge"><span class="badge-dot"></span>Class 10 Geography Atlas</div>
+        <div class="time-pill">~2 MIN SHORT</div>
+      </div>
+
+      <div class="hero-title-block">
+        <div class="eyebrow">Subcontinent Ka Raaz</div>
+        <h1>INDIA</h1>
+        <div class="subtitle">Mini <span class="m">Continent</span> Kyun Hai?</div>
+      </div>
+
+      <div class="art-box">
+        <div class="float-pill fp1">✓ 4 / 5 Criteria</div>
+        <div class="float-pill fp2">Indian Plate</div>
+        <svg viewBox="0 0 840 700" width="840" height="700" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="tg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F97316" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="tFill" x1="280" y1="80" x2="520" y2="630" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FB923C"/>
+              <stop offset="50%" stop-color="#F97316"/>
+              <stop offset="100%" stop-color="#EA580C"/>
+            </linearGradient>
+            <clipPath id="tClip">
+              <path d="M396 86 L426 90 L446 114 L442 144 L468 168 L496 188 L534 208 L566 216 L588 204 L622 194 L636 212 L620 236 L608 266 L584 268 L570 244 L552 258 L538 292 L548 318 L528 348 L494 386 L464 434 L444 488 L430 546 L416 594 L404 596 L388 554 L366 502 L352 448 L338 396 L326 360 L292 354 L266 328 L280 304 L310 296 L300 266 L326 232 L358 204 L378 172 L364 136 L378 104 Z"/>
+            </clipPath>
+          </defs>
+          <circle cx="420" cy="350" r="290" fill="url(#tg)"/>
+          <circle cx="420" cy="350" r="245" stroke="#314869" stroke-width="2.5" stroke-dasharray="10 14"/>
+          <circle cx="420" cy="350" r="185" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="2"/>
+
+          <g clip-path="url(#tClip)">
+            <rect x="240" y="70" width="420" height="540" fill="url(#tFill)"/>
+            <path d="M350 80 L480 80 L470 168 L424 180 L352 164 Z" fill="#F8FAFC" opacity="0.92"/>
+            <path d="M342 208 L452 188 L544 222 L552 272 L466 290 L358 276 L332 238 Z" fill="#10B981" opacity="0.9"/>
+            <path d="M346 376 Q416 360 476 408 L430 544 L408 596 L364 492 Z" fill="#C2410C" opacity="0.38"/>
+          </g>
+          <path d="M396 86 L426 90 L446 114 L442 144 L468 168 L496 188 L534 208 L566 216 L588 204 L622 194 L636 212 L620 236 L608 266 L584 268 L570 244 L552 258 L538 292 L548 318 L528 348 L494 386 L464 434 L444 488 L430 546 L416 594 L404 596 L388 554 L366 502 L352 448 L338 396 L326 360 L292 354 L266 328 L280 304 L310 296 L300 266 L326 232 L358 204 L378 172 L364 136 L378 104 Z" fill="none" stroke="#F8FAFC" stroke-width="6.5" stroke-linejoin="round"/>
+
+          <!-- 4 corner biome mini-badges -->
+          <g transform="translate(124, 138)">
+            <rect width="106" height="106" rx="28" fill="#1D2E47" stroke="#F8FAFC" stroke-width="3.5"/>
+            <path d="M18 78 L46 30 L68 70 L80 50 L90 78 Z" fill="#94A3B8"/>
+            <path d="M46 30 L34 50 L44 46 L52 54 L58 48 Z" fill="#F8FAFC"/>
+          </g>
+          <g transform="translate(652, 136)">
+            <rect width="106" height="106" rx="28" fill="#1D2E47" stroke="#38BDF8" stroke-width="3.5"/>
+            <path d="M28 58 C18 58 14 48 20 40 C22 28 34 22 46 26 C52 16 70 18 74 32 C84 34 88 44 82 54 C78 58 72 58 66 58 Z" fill="#38BDF8"/>
+            <line x1="36" y1="68" x2="30" y2="82" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <line x1="54" y1="68" x2="48" y2="82" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+            <line x1="72" y1="68" x2="66" y2="82" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(106, 366)">
+            <rect width="106" height="106" rx="28" fill="#1D2E47" stroke="#F97316" stroke-width="3.5"/>
+            <circle cx="53" cy="40" r="17" fill="#FBBF24"/>
+            <path d="M14 74 Q36 52 58 70 Q78 58 92 74 L92 88 L14 88 Z" fill="#F97316"/>
+          </g>
+          <g transform="translate(632, 424)">
+            <rect width="106" height="106" rx="28" fill="#1D2E47" stroke="#38BDF8" stroke-width="3.5"/>
+            <path d="M16 42 Q32 28 48 42 T80 42 T92 42" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M16 62 Q32 48 48 62 T80 62 T92 62" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M16 80 Q32 68 48 80 T80 80 T92 80" stroke="#10B981" stroke-width="5" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- Islands -->
+          <circle cx="318" cy="536" r="7" fill="#F97316" stroke="#F8FAFC" stroke-width="2"/>
+          <circle cx="308" cy="554" r="5" fill="#F97316" stroke="#F8FAFC" stroke-width="2"/>
+          <ellipse cx="556" cy="462" rx="7" ry="18" transform="rotate(-12 556 462)" fill="#10B981" stroke="#F8FAFC" stroke-width="2"/>
+          <ellipse cx="564" cy="506" rx="6" ry="14" transform="rotate(-8 564 506)" fill="#10B981" stroke="#F8FAFC" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div>
+        <div class="bottom-row">
+          <div class="step-card s1">
+            <div class="step-num">Point 1-2</div>
+            <div class="step-name">Plate &amp; Borders</div>
+          </div>
+          <div class="step-card s2">
+            <div class="step-num">Point 3-4</div>
+            <div class="step-name">Climate &amp; Life</div>
+          </div>
+          <div class="step-card s3">
+            <div class="step-num">Point 5</div>
+            <div class="step-name">The Twist!</div>
+          </div>
+        </div>
+        <div class="footer-line">Himalayas · Thar · Mawsynram · <b>3 Oceans</b></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

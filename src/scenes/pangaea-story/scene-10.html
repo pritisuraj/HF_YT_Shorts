@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 10 — Proof 1: Puzzle Fit</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="10" data-duration="8.68">
+  <div class="sky"></div>
+  <svg class="bathy" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="540" cy="760" r="760" stroke="#2DD4BF" stroke-width="1.4" stroke-dasharray="12 16"/>
+  </svg>
+  <div class="dots"></div>
+  <div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 10 • PROOF #1: PUZZLE FIT</span>
+    <span class="count"><b>10</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Scientist badge top -->
+      <g id="s10-badge" class="pop" transform="translate(210, 76)">
+        <rect width="660" height="82" rx="41" fill="#212936" stroke="#FACC15" stroke-width="3.5"/>
+        <text x="330" y="52" font-size="29" font-weight="900" text-anchor="middle" fill="#FACC15" letter-spacing="1.8">ALFRED WEGENER • CLUE #1</text>
+      </g>
+
+      <!-- Ocean Backdrop Card -->
+      <rect x="108" y="196" width="864" height="610" rx="54" fill="#132232" stroke="#2DD4BF" stroke-width="4"/>
+
+      <!-- South America Puzzle Piece -->
+      <g id="s10-sa" class="pop">
+        <path d="M236 278 L428 298 L496 390 L446 476 L418 594 L356 728 L296 680 L306 544 L236 426 Z"
+              fill="#FF7A59" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+        <text x="352" y="456" font-size="28" font-weight="900" text-anchor="middle" fill="#0E1117">SOUTH</text>
+        <text x="352" y="492" font-size="28" font-weight="900" text-anchor="middle" fill="#0E1117">AMERICA</text>
+      </g>
+
+      <!-- Africa Puzzle Piece -->
+      <g id="s10-af" class="pop">
+        <path d="M558 290 L798 282 L852 388 L792 498 L724 624 L646 726 L584 684 L570 548 L518 470 L566 388 Z"
+              fill="#F97316" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+        <text x="688" y="472" font-size="34" font-weight="900" text-anchor="middle" fill="#0E1117">AFRICA</text>
+      </g>
+
+      <!-- Matching glowing seam indicators -->
+      <g id="s10-seam" stroke="#FACC15" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round">
+        <line x1="484" y1="392" x2="556" y2="392"/>
+        <line x1="446" y1="472" x2="520" y2="472"/>
+        <line x1="422" y1="556" x2="564" y2="556"/>
+      </g>
+
+      <!-- Bottom Check Pill -->
+      <g id="s10-fit" class="pop" transform="translate(274, 844)">
+        <rect width="532" height="68" rx="34" fill="#212936" stroke="#2DD4BF" stroke-width="3"/>
+        <text x="266" y="44" font-size="26" font-weight="800" text-anchor="middle" fill="#2DD4BF" letter-spacing="1.6">✓ EXACT JIGSAW FIT!</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">HUM YE KAISE JAANTE HAIN?</div>
+    <div class="caption">Vaigyanik <span class="g">Alfred Wegener</span> ne do saboot diye! Pehla — South America aur Africa ka <span class="t">jigsaw puzzle fit</span>!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-10"></b></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("pangaea-scene-10", 8.68, function (tl) {
+    tl.from("#s10-badge", { y: -32, opacity: 0, duration: .45, ease: "back.out(1.7)" }, .1)
+      .from("#s10-sa", { x: -80, opacity: 0, duration: .6, ease: "back.out(1.5)" }, .4)
+      .from("#s10-af", { x: 80, opacity: 0, duration: .6, ease: "back.out(1.5)" }, .5)
+      .from("#s10-seam", { opacity: 0, duration: .4 }, 1.2)
+      .to("#s10-sa", { x: 42, duration: 1.8, ease: "power2.inOut" }, 2.0)
+      .to("#s10-af", { x: -42, duration: 1.8, ease: "power2.inOut" }, 2.0)
+      .to("#s10-seam", { opacity: 0, duration: .4 }, 3.4)
+      .from("#s10-fit", { scale: .75, y: 24, opacity: 0, duration: .5, ease: "back.out(1.9)" }, 3.8)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .1)
+      .from(".caption", { y: 30, opacity: 0, duration: .45, ease: "power3.out" }, .18);
+  });
+</script>
+</body>
+</html>

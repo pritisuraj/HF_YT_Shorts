@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 12 — Summary & CTA</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="12" data-duration="10.99">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">QUICK RECAP • MONSOON</span>
+    <span class="count"><b>12</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg">
+      <!-- 3 Recap Pillar Cards -->
+      <g id="s12-p1" class="pop" transform="translate(96, 140)">
+        <rect width="888" height="156" rx="38" fill="#193238" stroke="#FBBF24" stroke-width="4.5"/>
+        <circle cx="96" cy="78" r="44" fill="#FBBF2422" stroke="#FBBF24" stroke-width="3.5"/>
+        <text x="96" y="92" text-anchor="middle" font-size="40" font-weight="900" fill="#FBBF24">1</text>
+        <text x="174" y="68" font-size="36" font-weight="900" fill="#FBBF24">GARMI KA LOW PRESSURE</text>
+        <text x="174" y="114" font-size="27" font-weight="700" fill="#F8FAFC">May–June mein zameen jaldi garam hoti hai</text>
+      </g>
+      <g id="s12-p2" class="pop" transform="translate(96, 336)">
+        <rect width="888" height="156" rx="38" fill="#193238" stroke="#60A5FA" stroke-width="4.5"/>
+        <circle cx="96" cy="78" r="44" fill="#60A5FA22" stroke="#60A5FA" stroke-width="3.5"/>
+        <text x="96" y="92" text-anchor="middle" font-size="40" font-weight="900" fill="#60A5FA">2</text>
+        <text x="174" y="68" font-size="36" font-weight="900" fill="#60A5FA">SAMUNDAR KI NAMI</text>
+        <text x="174" y="114" font-size="27" font-weight="700" fill="#F8FAFC">SW Monsoon winds bhaap lekar aati hain</text>
+      </g>
+      <g id="s12-p3" class="pop" transform="translate(96, 532)">
+        <rect width="888" height="156" rx="38" fill="#193238" stroke="#34D399" stroke-width="4.5"/>
+        <circle cx="96" cy="78" r="44" fill="#34D39922" stroke="#34D399" stroke-width="3.5"/>
+        <text x="96" y="92" text-anchor="middle" font-size="40" font-weight="900" fill="#34D399">3</text>
+        <text x="174" y="68" font-size="36" font-weight="900" fill="#34D399">HIMALAYAS KI DEEWAR</text>
+        <text x="174" y="114" font-size="27" font-weight="700" fill="#F8FAFC">Baadlon ko modkar poora India bhigoti hai</text>
+      </g>
+      <!-- Bottom CTA pills -->
+      <g id="s12-cta" class="pop" transform="translate(96, 744)">
+        <rect x="0" y="0" width="460" height="96" rx="48" fill="#60A5FA"/>
+        <text x="230" y="60" text-anchor="middle" font-size="31" font-weight="900" fill="#0A1417">💬 COMMENT YOUR MONTH</text>
+        <rect x="492" y="0" width="396" height="96" rx="48" fill="#34D399"/>
+        <text x="690" y="60" text-anchor="middle" font-size="31" font-weight="900" fill="#0A1417">＋ FOLLOW FOR MORE</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">YOUR TURN • COMMENT BELOW</div>
+    <div class="caption s">Aapke shehar mein sabse zyada barish kis <span class="b">mahine</span> mein hoti hai? <span class="m">Comment</span> karein &amp; follow karein!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-12"></b></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("monsoon-scene-12", 10.99, function (tl) {
+    tl.from("#s12-p1", { x: -50, opacity: 0, duration: .55, ease: "back.out(1.6)" }, .1)
+      .from("#s12-p2", { x: -50, opacity: 0, duration: .55, ease: "back.out(1.6)" }, .9)
+      .from("#s12-p3", { x: -50, opacity: 0, duration: .55, ease: "back.out(1.6)" }, 1.7)
+      .from("#s12-cta", { scale: .8, y: 30, opacity: 0, duration: .55, ease: "back.out(1.9)" }, 2.9)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .1)
+      .from(".caption", { y: 30, opacity: 0, duration: .45 }, .2)
+      .to("#s12-cta", { scale: 1.04, duration: 1.1, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.8);
+  });
+</script>
+</body>
+</html>

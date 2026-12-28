@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Indian Monsoon — Thumbnail</title>
+<style>
+  :root {
+    --ground: #0A1417;
+    --ground-inner: #12262B;
+    --surface: #193238;
+    --border: #2B4D56;
+    --ink: #F8FAFC;
+    --muted: #94A3B8;
+    --blue: #60A5FA;
+    --amber: #FBBF24;
+    --emerald: #34D399;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 50% 42%, var(--ground-inner) 0%, var(--ground) 80%);
+    font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif;
+    color: var(--ink);
+  }
+  .stage {
+    position: relative; width: 1080px; height: 1920px;
+    padding: 88px 72px 76px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .glow-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(760px 640px at 50% 44%, rgba(96, 165, 250, .24) 0%, transparent 66%),
+      radial-gradient(580px 520px at 18% 22%, rgba(251, 191, 36, .16) 0%, transparent 64%),
+      radial-gradient(540px 500px at 84% 76%, rgba(52, 211, 153, .16) 0%, transparent 64%);
+  }
+  .grid {
+    position: absolute; inset: 0; opacity: .45; pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(96, 165, 250, .07) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, rgba(96, 165, 250, .07) 1.5px, transparent 1.5px);
+    background-size: 108px 108px;
+  }
+  .content {
+    position: relative; z-index: 2;
+    height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 34px; border-radius: 999px;
+    background: var(--surface);
+    border: 3px solid rgba(96, 165, 250, .75);
+    font-size: 27px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--blue);
+    box-shadow: 0 0 40px rgba(96, 165, 250, .25);
+    white-space: nowrap;
+  }
+  .badge-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--emerald); box-shadow: 0 0 16px var(--emerald);
+  }
+  .time-pill {
+    padding: 18px 30px; border-radius: 999px;
+    background: var(--amber); color: var(--ground);
+    font-size: 27px; font-weight: 900; letter-spacing: .08em;
+    box-shadow: 0 0 36px rgba(251, 191, 36, .4);
+    white-space: nowrap;
+  }
+  .hero-title-block { text-align: center; margin-top: 22px; }
+  .eyebrow {
+    font-size: 31px; font-weight: 800; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--emerald);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 128px; line-height: 0.96; font-weight: 900;
+    letter-spacing: -0.04em; color: var(--blue);
+    text-shadow: 0 10px 0 #0B2545, 0 0 70px rgba(96, 165, 250, .42);
+  }
+  .subtitle {
+    margin-top: 16px;
+    font-size: 56px; line-height: 1.08; font-weight: 800;
+    color: var(--ink); letter-spacing: -0.02em;
+  }
+  .subtitle .y { color: var(--amber); }
+  .art-box {
+    position: relative; margin: 22px auto;
+    width: 936px; height: 780px; border-radius: 60px;
+    background: linear-gradient(165deg, rgba(25, 50, 56, .94) 0%, rgba(12, 26, 30, .96) 100%);
+    border: 3px solid var(--border);
+    box-shadow: 0 34px 90px rgba(0, 0, 0, .62);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .float-pill {
+    position: absolute; padding: 16px 26px; border-radius: 999px;
+    background: var(--ground-inner); font-size: 25px; font-weight: 800;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .48);
+  }
+  .fp1 { top: 44px; left: 38px; border: 3px solid var(--amber); color: var(--amber); transform: rotate(-3deg); }
+  .fp2 { top: 48px; right: 38px; border: 3px solid var(--emerald); color: var(--emerald); transform: rotate(3deg); }
+  .fp3 { bottom: 44px; left: 38px; border: 3px solid var(--blue); color: var(--blue); transform: rotate(-2deg); }
+  .bottom-row { display: flex; gap: 20px; align-items: stretch; }
+  .step-card {
+    flex: 1; padding: 26px 18px; border-radius: 30px;
+    background: var(--surface); border: 2.5px solid var(--border);
+    text-align: center;
+  }
+  .step-num {
+    font-size: 23px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .step-name { font-size: 34px; font-weight: 900; color: var(--ink); }
+  .s1 { border-color: var(--amber); } .s1 .step-num { color: var(--amber); }
+  .s2 { border-color: var(--blue); } .s2 .step-num { color: var(--blue); }
+  .s3 { border-color: var(--emerald); } .s3 .step-num { color: var(--emerald); }
+  .footer-line {
+    text-align: center; font-size: 28px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin-top: 22px;
+  }
+  .footer-line b { color: var(--blue); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="glow-bg"></div>
+    <div class="grid"></div>
+    <div class="content">
+      <div class="top">
+        <div class="badge"><span class="badge-dot"></span>Class 10 Geography</div>
+        <div class="time-pill">~2 MIN SHORT</div>
+      </div>
+
+      <div class="hero-title-block">
+        <div class="eyebrow">Itna Paani Kahan Se?</div>
+        <h1>MONSOON</h1>
+        <div class="subtitle">Pure <span class="y">Science</span> Explained!</div>
+      </div>
+
+      <div class="art-box">
+        <div class="float-pill fp1">● LOW PRESSURE</div>
+        <div class="float-pill fp2">▲ HIMALAYAS WALL</div>
+        <div class="float-pill fp3">↗ SW WINDS</div>
+        <svg viewBox="0 0 840 700" width="840" height="700" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="lp" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.52"/>
+              <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="land" x1="300" y1="80" x2="530" y2="600" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22454D"/>
+              <stop offset="100%" stop-color="#163E3A"/>
+            </linearGradient>
+            <linearGradient id="cloud" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#475569"/>
+              <stop offset="100%" stop-color="#1E293B"/>
+            </linearGradient>
+            <marker id="ab" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 11 6 L 1 11 z" fill="#60A5FA"/>
+            </marker>
+            <clipPath id="ic">
+              <path d="M402 86 L432 90 L452 114 L448 144 L474 168 L502 188 L540 208 L572 216 L594 204 L628 194 L642 212 L626 236 L614 266 L590 268 L576 244 L558 258 L544 292 L554 318 L534 348 L500 386 L470 434 L450 488 L436 546 L422 594 L410 596 L394 554 L372 502 L358 448 L344 396 L332 360 L298 354 L272 328 L286 304 L316 296 L306 266 L332 232 L364 204 L384 172 L370 136 L384 104 Z"/>
+            </clipPath>
+          </defs>
+          <circle cx="420" cy="350" r="290" fill="#60A5FA" fill-opacity="0.1"/>
+          <circle cx="420" cy="350" r="245" stroke="#2B4D56" stroke-width="2.5" stroke-dasharray="10 14"/>
+          <g clip-path="url(#ic)">
+            <rect x="240" y="70" width="440" height="540" fill="url(#land)"/>
+            <circle cx="410" cy="252" r="126" fill="url(#lp)"/>
+            <path d="M332 374 L376 404 L402 534 L414 596 L352 504 Z" fill="#34D399" opacity="0.45"/>
+            <path d="M530 198 L646 188 L636 272 L552 266 Z" fill="#34D399" opacity="0.45"/>
+          </g>
+          <path d="M402 86 L432 90 L452 114 L448 144 L474 168 L502 188 L540 208 L572 216 L594 204 L628 194 L642 212 L626 236 L614 266 L590 268 L576 244 L558 258 L544 292 L554 318 L534 348 L500 386 L470 434 L450 488 L436 546 L422 594 L410 596 L394 554 L372 502 L358 448 L344 396 L332 360 L298 354 L272 328 L286 304 L316 296 L306 266 L332 232 L364 204 L384 172 L370 136 L384 104 Z" fill="none" stroke="#F8FAFC" stroke-width="6.5" stroke-linejoin="round"/>
+          <circle cx="408" cy="252" r="42" stroke="#FBBF24" stroke-width="3" stroke-dasharray="8 8"/>
+          <circle cx="408" cy="252" r="28" fill="#FBBF2422" stroke="#FBBF24" stroke-width="3"/>
+          <text x="408" y="264" text-anchor="middle" fill="#FBBF24" font-size="36" font-weight="900">L</text>
+          <path d="M352 148 L388 98 L416 136 L448 92 L482 144 L518 110 L556 166 L594 134 L628 176" stroke="#34D399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M168 620 Q238 552 326 472" stroke="#60A5FA" stroke-width="12" stroke-linecap="round" marker-end="url(#ab)"/>
+          <path d="M466 644 Q572 588 606 448 Q622 376 610 302" stroke="#60A5FA" stroke-width="11" stroke-linecap="round" marker-end="url(#ab)"/>
+          <g transform="translate(206, 304)">
+            <path d="M36 62 C18 62 12 44 26 34 C30 16 54 10 70 22 C82 6 112 12 118 32 C136 34 142 54 128 62 Z" fill="url(#cloud)" stroke="#60A5FA" stroke-width="4"/>
+            <line x1="48" y1="74" x2="38" y2="96" stroke="#60A5FA" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="76" y1="74" x2="66" y2="96" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+            <line x1="104" y1="74" x2="94" y2="96" stroke="#60A5FA" stroke-width="5.5" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(558, 200)">
+            <path d="M34 60 C16 60 10 42 24 32 C28 14 52 8 68 20 C80 4 110 10 116 30 C134 32 140 52 126 60 Z" fill="url(#cloud)" stroke="#34D399" stroke-width="4"/>
+            <line x1="48" y1="72" x2="38" y2="94" stroke="#60A5FA" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="74" y1="72" x2="64" y2="94" stroke="#34D399" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="100" y1="72" x2="90" y2="94" stroke="#60A5FA" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M74 22 L64 42 L78 42 L68 62" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <div class="bottom-row">
+          <div class="step-card s1">
+            <div class="step-num">Step 1</div>
+            <div class="step-name">Heat &amp; Pressure</div>
+          </div>
+          <div class="step-card s2">
+            <div class="step-num">Step 2</div>
+            <div class="step-name">2 Wind Branches</div>
+          </div>
+          <div class="step-card s3">
+            <div class="step-num">Step 3</div>
+            <div class="step-name">Himalayas Wall</div>
+          </div>
+        </div>
+        <div class="footer-line">Low Pressure · <b>SW Winds</b> · Retreating Monsoon</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

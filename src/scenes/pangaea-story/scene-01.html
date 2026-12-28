@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 01 — Pangaea Hook</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="1" data-duration="8.94">
+  <div class="sky"></div>
+  <svg class="bathy" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="540" cy="760" r="760" stroke="#2DD4BF" stroke-width="1.5" stroke-dasharray="12 16"/>
+    <circle cx="540" cy="760" r="590" stroke="#2DD4BF" stroke-width="1.2" opacity=".7"/>
+    <circle cx="540" cy="760" r="440" stroke="#F8FAFC" stroke-width="1" stroke-dasharray="6 12" opacity=".5"/>
+  </svg>
+  <div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 1 • 25 CRORE SAAL PEHLE</span>
+    <span class="count"><b>01</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="s1og" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#2DD4BF" stop-opacity=".32"/>
+          <stop offset="60%" stop-color="#0F766E" stop-opacity=".18"/>
+          <stop offset="100%" stop-color="#0E1117" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="s1disc" cx="44%" cy="38%" r="58%">
+          <stop offset="0%" stop-color="#1E3A4C"/>
+          <stop offset="68%" stop-color="#122130"/>
+          <stop offset="100%" stop-color="#0B111A"/>
+        </radialGradient>
+        <linearGradient id="s1ln" x1="340" y1="220" x2="730" y2="490" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF9A7A"/>
+          <stop offset="55%" stop-color="#FF7A59"/>
+          <stop offset="100%" stop-color="#EA580C"/>
+        </linearGradient>
+        <linearGradient id="s1ls" x1="360" y1="470" x2="690" y2="750" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FF7A59"/>
+          <stop offset="60%" stop-color="#F97316"/>
+          <stop offset="100%" stop-color="#FB7185"/>
+        </linearGradient>
+        <filter id="s1mg" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="8" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <circle cx="540" cy="495" r="420" fill="url(#s1og)"/>
+      <g id="s1-rings">
+        <circle cx="540" cy="495" r="380" stroke="#2DD4BF" stroke-opacity=".3" stroke-width="2.5" stroke-dasharray="10 14"/>
+        <circle cx="540" cy="495" r="340" stroke="#2DD4BF" stroke-opacity=".48" stroke-width="2.5"/>
+      </g>
+
+      <!-- Swirling Panthalassa currents -->
+      <g id="s1-currents" stroke="#2DD4BF" stroke-linecap="round">
+        <path d="M210 385 C255 245, 378 158, 520 152" stroke-width="6" stroke-dasharray="24 14" stroke-opacity=".85"/>
+        <polygon points="534,152 510,139 514,165" fill="#2DD4BF"/>
+        <path d="M872 405 C896 540, 834 700, 696 782" stroke-width="6" stroke-dasharray="20 14" stroke-opacity=".8"/>
+        <polygon points="684,788 709,788 697,766" fill="#2DD4BF"/>
+        <path d="M412 825 C280 778, 194 652, 194 520" stroke-width="5.5" stroke-dasharray="18 14" stroke-opacity=".68"/>
+        <polygon points="194,506 181,530 207,530" fill="#2DD4BF"/>
+      </g>
+
+      <!-- Ocean globe disc -->
+      <g id="s1-globe" class="pop">
+        <circle cx="540" cy="495" r="306" fill="url(#s1disc)" stroke="#2DD4BF" stroke-width="5"/>
+        <ellipse cx="540" cy="495" rx="298" ry="108" stroke="#2DD4BF" stroke-opacity=".22" stroke-width="2"/>
+        <ellipse cx="540" cy="495" rx="298" ry="210" stroke="#2DD4BF" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="8 10"/>
+        <ellipse cx="540" cy="495" rx="152" ry="302" stroke="#2DD4BF" stroke-opacity=".16" stroke-width="1.5"/>
+      </g>
+
+      <!-- Pangaea North -->
+      <g id="s1-north" class="pop">
+        <path d="M392 296 L444 258 L528 246 L624 264 L692 310 L728 376 L708 430 L656 452 L596 438 L552 464 L492 436 L438 462 L374 438 L348 386 L364 332 Z"
+              fill="url(#s1ln)" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M460 344 L484 316 L508 344 L528 320 L552 346" stroke="#7C2D12" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+        <path d="M594 340 L614 316 L634 340" stroke="#7C2D12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+      </g>
+
+      <!-- Pangaea South -->
+      <g id="s1-south" class="pop">
+        <path d="M376 518 L444 530 L492 504 L552 536 L618 510 L674 528 L662 598 L622 664 L562 718 L490 730 L422 694 L386 634 L396 572 Z"
+              fill="url(#s1ls)" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="588" cy="608" r="13" fill="#FACC15" stroke="#0E1117" stroke-width="3.5"/>
+      </g>
+
+      <!-- Glowing Rift Crack -->
+      <g id="s1-rift" filter="url(#s1mg)">
+        <path d="M332 468 L386 488 L446 500 L500 474 L560 508 L622 484 L678 498 L740 462"
+              stroke="#F97316" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M332 468 L386 488 L446 500 L500 474 L560 508 L622 484 L678 498 L740 462"
+              stroke="#FACC15" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Floating Callout Pills -->
+      <g id="s1-p1" class="pop" transform="translate(86, 170) rotate(-3)">
+        <rect width="232" height="68" rx="34" fill="#212936" stroke="#FF7A59" stroke-width="3"/>
+        <text x="116" y="44" font-size="27" font-weight="800" text-anchor="middle" fill="#FF7A59" letter-spacing="2">● PANGAEA</text>
+      </g>
+      <g id="s1-p2" class="pop" transform="translate(730, 185) rotate(3)">
+        <rect width="272" height="68" rx="34" fill="#212936" stroke="#2DD4BF" stroke-width="3"/>
+        <text x="136" y="44" font-size="26" font-weight="800" text-anchor="middle" fill="#2DD4BF" letter-spacing="2">≈ PANTHALASSA</text>
+      </g>
+      <g id="s1-p3" class="pop" transform="translate(260, 844)">
+        <rect width="560" height="66" rx="33" fill="#171F2C" stroke="#FACC15" stroke-width="3"/>
+        <text x="280" y="43" font-size="24" font-weight="800" text-anchor="middle" fill="#FACC15" letter-spacing="2.2">1 SUPERCONTINENT • 1 OCEAN</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">PREHISTORIC EARTH ATLAS</div>
+    <div class="hero-title">25 crore saal pehle <span class="g">7 continents</span> nahi… sirf <span class="a">ek giant landmass</span> tha!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i><b id="bar-01"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("pangaea-scene-01", 8.94, function (tl) {
+    tl.from("#s1-rings", { scale: .82, opacity: 0, duration: .7, ease: "power3.out", transformOrigin: "center" }, 0)
+      .from("#s1-globe", { scale: .78, opacity: 0, duration: .65, ease: "back.out(1.6)" }, .08)
+      .from("#s1-north", { y: -38, opacity: 0, duration: .6, ease: "back.out(1.5)" }, .35)
+      .from("#s1-south", { y: 38, opacity: 0, duration: .6, ease: "back.out(1.5)" }, .45)
+      .from("#s1-rift", { scaleX: 0, opacity: 0, duration: .55, ease: "power2.out", transformOrigin: "center" }, 1.1)
+      .from("#s1-currents", { opacity: 0, duration: .6, ease: "power2.out" }, 1.35)
+      .from("#s1-p1", { x: -40, opacity: 0, duration: .45, ease: "back.out(1.8)" }, 1.8)
+      .from("#s1-p2", { x: 40, opacity: 0, duration: .45, ease: "back.out(1.8)" }, 2.2)
+      .from("#s1-p3", { y: 30, opacity: 0, duration: .45, ease: "back.out(1.6)" }, 2.8)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .08)
+      .from(".hero-title", { y: 36, opacity: 0, duration: .5, ease: "power3.out" }, .16)
+      .to("#s1-north", { y: -14, duration: 2.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.4)
+      .to("#s1-south", { y: 14, duration: 2.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.4)
+      .to("#s1-rings", { rotation: 28, duration: 8.94, ease: "none", transformOrigin: "center" }, 0);
+  });
+</script>
+</body>
+</html>

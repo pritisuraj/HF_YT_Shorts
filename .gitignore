@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+src/node_modules/
+
+# Rendered outputs & temporary frame dumps
+out/
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.tmp
+.render-work/
+tmp/
+
+# HyperFrames local cache / locks
+src/.hyperframes/cache/
+src/.hyperframes/artifacts/
+src/.hyperframes/*.bak
+src/.hyperframes/video-state-lock
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment / secrets
+.env
+.env.*
+
+# Explicitly keep core project assets tracked
+!src/templates/v2/
+!src/templates/v2/**
+!topics/
+!topics/**
+!src/scenes/*/assets/
+!src/scenes/*/assets/**
+!public/audio/vo/
+!public/audio/vo/**

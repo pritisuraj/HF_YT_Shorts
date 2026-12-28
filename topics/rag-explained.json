@@ -1,0 +1,99 @@
+{
+  "topic": "rag-explained",
+  "title": "RAG Explained",
+  "language": "hi-IN",
+  "target_duration_sec": [
+    110,
+    130
+  ],
+  "theme": "espresso-plum-amber",
+  "palette": {
+    "ground": "#141016",
+    "groundInner": "#231A27",
+    "surface": "#2B2130",
+    "border": "#4A3A4E",
+    "grid": "#332638",
+    "ink": "#F8FAFC",
+    "accent": "#FBBF24",
+    "accent2": "#38BDF8",
+    "glow": "#FBBF24",
+    "active": "#34D399",
+    "muted": "#C8BDD0"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "text_devanagari": "क्या आपका एआई गलत जवाब देता है?",
+      "text_caption": "Kya aapka AI galat jawab deta hai?",
+      "visual": "Hero AI orb with glowing open book, golden search beam, and floating RAG callout pills."
+    },
+    {
+      "index": 2,
+      "text_devanagari": "वो भी पूरे कॉन्फ़िडेंस के साथ! इसे रोकने का राज़ है — रैग।",
+      "text_caption": "Wo bhi poore confidence ke saath! Ise rokne ka raaz hai - RAG.",
+      "visual": "Confident AI speech bubble flips from red warning mark to a golden RAG shield."
+    },
+    {
+      "index": 3,
+      "text_devanagari": "नॉर्मल एलएलएम एक ऐसे स्टूडेंट की तरह है जो क्लोज़्ड-बुक एग्जाम दे रहा हो। उसे सिर्फ़ वही याद है जो उसने ट्रेनिंग के वक़्त पढ़ा था।",
+      "text_caption": "Normal LLM ek aise student ki tarah hai jo closed-book exam de raha ho. Use sirf wahi yaad hai jo usne training ke waqt padha tha.",
+      "visual": "Student/AI desk icon under a closed-book lock badge with a small memory bubble."
+    },
+    {
+      "index": 4,
+      "text_devanagari": "उससे आज की कोई नई किताब, या आपके स्कूल और ऑफिस के पर्सनल पीडीएफ़ के बारे में पूछो, तो वह अंदाज़ा लगा सकता है। इसी को हैलुसिनेशन कहते हैं।",
+      "text_caption": "Usse aaj ki koi nayi kitab, ya aapke school aur office ke personal PDF ke baare mein poochho, to woh andaza laga sakta hai. Isi ko hallucination kehte hain.",
+      "visual": "Personal PDF icon blocked from closed-book AI while a guess cloud shows Hallucination."
+    },
+    {
+      "index": 5,
+      "text_devanagari": "अब सोचिए, रैग क्या है? इसका पूरा नाम है — रिट्रीवल ऑगमेंटेड जेनरेशन। नाम भारी है, पर काम बिल्कुल आसान है।",
+      "text_caption": "Ab sochiye, RAG kya hai? Iska poora naam hai - Retrieval Augmented Generation. Naam bhaari hai, par kaam bilkul aasaan hai.",
+      "visual": "Three stacked glowing pills spell out R - Retrieval, A - Augmented, G - Generation."
+    },
+    {
+      "index": 6,
+      "text_devanagari": "बस उसी स्टूडेंट को ओपन-बुक एग्जाम देने दो! अब वह पहले किताब का सही पेज ढूँढेगा, फिर उसे पढ़कर एकदम सटीक जवाब लिखेगा।",
+      "text_caption": "Bas usi student ko open-book exam dene do! Ab woh pehle kitab ka sahi page dhoondhega, phir use padhkar ekdam sateek jawab likhega.",
+      "visual": "Same student desk transforms into an open-book setup with golden page beam and mint checkmark."
+    },
+    {
+      "index": 7,
+      "text_devanagari": "यह काम तीन आसान स्टेप्स में होता है। पहला स्टेप है — रिट्रीवल, यानी ढूँढना।",
+      "text_caption": "Yah kaam teen aasaan steps mein hota hai. Pehla step hai - Retrieval, yaani dhoondhna.",
+      "visual": "Horizontal 3-step roadmap lights up Step 1 Retrieval in golden amber."
+    },
+    {
+      "index": 8,
+      "text_devanagari": "आपके पीडीएफ़, नोट्स या डेटाबेस को छोटे-छोटे चंक्स में काटा जाता है। फिर सर्च करके सिर्फ़ आपके सवाल से मिलते-जुलते असली पैराग्राफ निकाले जाते हैं।",
+      "text_caption": "Aapke PDF, notes ya database ko chhote-chhote chunks mein kaata jata hai. Phir search karke sirf aapke sawal se milte-julte asli paragraph nikaale jaate hain.",
+      "visual": "Tall PDF splits into rounded chunk cards; sky-cyan search beam highlights matching chunks."
+    },
+    {
+      "index": 9,
+      "text_devanagari": "दूसरा स्टेप है — ऑगमेंटेड, यानी जोड़ना। वे चुने हुए पैराग्राफ आपके सवाल के साथ एआई को कॉन्टेक्स्ट की तरह दिए जाते हैं। मानो कह रहे हों, सिर्फ़ इसी पेज से जवाब दो।",
+      "text_caption": "Doosra step hai - Augmented, yaani jodna. We chune hue paragraph aapke sawal ke saath AI ko context ki tarah diye jaate hain. Maano keh rahe hon, sirf isi page se jawab do.",
+      "visual": "User question pill and matched cyan chunks snap together into a Context box feeding the AI."
+    },
+    {
+      "index": 10,
+      "text_devanagari": "तीसरा स्टेप है — जेनरेशन, यानी जवाब बनाना। अब एआई तुक्का नहीं मारता। वह उसी पक्की जानकारी को आसान भाषा में समझाकर आपके लिए लिख देता है।",
+      "text_caption": "Teesra step hai - Generation, yaani jawab banana. Ab AI tukka nahi maarta. Woh usi pakki jaankari ko aasaan bhasha mein samjhakar aapke liye likh deta hai.",
+      "visual": "Grounded AI outputs a clean answer card stamped with a soft mint Verified badge."
+    },
+    {
+      "index": 11,
+      "text_devanagari": "असली ज़िंदगी में जब आप नोटबुक एलएम या किसी एआई चैट में अपनी क्लास दस की साइंस पीडीएफ़, या ऑफिस की रूलबुक अपलोड करके सवाल पूछते हैं — वहाँ पीछे रैग ही काम करता है।",
+      "text_caption": "Asli zindagi mein jab aap NotebookLM ya kisi AI chat mein apni Class 10 ki Science PDF, ya office ki rulebook upload karke sawal poochhte hain - wahan peeche RAG hi kaam karta hai.",
+      "visual": "NotebookLM card connects Science PDF and Office Rulebook tiles into a single verified chat answer."
+    },
+    {
+      "index": 12,
+      "text_devanagari": "तो रैग मतलब — एआई की मेमोरी प्लस आपकी वेरिफाइड किताब, बराबर सही और भरोसेमंद जवाब! आप अपनी कौन सी पीडीएफ़ पर रैग ट्राई करेंगे? कमेंट में बताएँ और फ़ॉलो करें!",
+      "text_caption": "To RAG matlab - AI ki memory plus aapki verified kitab, barabar sahi aur bharosemand jawab! Aap apni kaun si PDF par RAG try karenge? Comment mein batayein aur follow karein!",
+      "visual": "Equation card: AI Memory + Verified Book = Grounded Answer above a glowing comment/follow pill."
+    }
+  ],
+  "text_devanagari": "क्या आपका एआई गलत जवाब देता है? वो भी पूरे कॉन्फ़िडेंस के साथ! इसे रोकने का राज़ है — रैग। नॉर्मल एलएलएम एक ऐसे स्टूडेंट की तरह है जो क्लोज़्ड-बुक एग्जाम दे रहा हो। उसे सिर्फ़ वही याद है जो उसने ट्रेनिंग के वक़्त पढ़ा था। उससे आज की कोई नई किताब, या आपके स्कूल और ऑफिस के पर्सनल पीडीएफ़ के बारे में पूछो, तो वह अंदाज़ा लगा सकता है। इसी को हैलुसिनेशन कहते हैं। अब सोचिए, रैग क्या है? इसका पूरा नाम है — रिट्रीवल ऑगमेंटेड जेनरेशन। नाम भारी है, पर काम बिल्कुल आसान है। बस उसी स्टूडेंट को ओपन-बुक एग्जाम देने दो! अब वह पहले किताब का सही पेज ढूँढेगा, फिर उसे पढ़कर एकदम सटीक जवाब लिखेगा। यह काम तीन आसान स्टेप्स में होता है। पहला स्टेप है — रिट्रीवल, यानी ढूँढना। आपके पीडीएफ़, नोट्स या डेटाबेस को छोटे-छोटे चंक्स में काटा जाता है। फिर सर्च करके सिर्फ़ आपके सवाल से मिलते-जुलते असली पैराग्राफ निकाले जाते हैं। दूसरा स्टेप है — ऑगमेंटेड, यानी जोड़ना। वे चुने हुए पैराग्राफ आपके सवाल के साथ एआई को कॉन्टेक्स्ट की तरह दिए जाते हैं। मानो कह रहे हों, सिर्फ़ इसी पेज से जवाब दो। तीसरा स्टेप है — जेनरेशन, यानी जवाब बनाना। अब एआई तुक्का नहीं मारता। वह उसी पक्की जानकारी को आसान भाषा में समझाकर आपके लिए लिख देता है। असली ज़िंदगी में जब आप नोटबुक एलएम या किसी एआई चैट में अपनी क्लास दस की साइंस पीडीएफ़, या ऑफिस की रूलबुक अपलोड करके सवाल पूछते हैं — वहाँ पीछे रैग ही काम करता है। तो रैग मतलब — एआई की मेमोरी प्लस आपकी वेरिफाइड किताब, बराबर सही और भरोसेमंद जवाब! आप अपनी कौन सी पीडीएफ़ पर रैग ट्राई करेंगे? कमेंट में बताएँ और फ़ॉलो करें!",
+  "text_caption": "Kya aapka AI galat jawab deta hai? Wo bhi poore confidence ke saath! Ise rokne ka raaz hai - RAG. Normal LLM ek aise student ki tarah hai jo closed-book exam de raha ho. Use sirf wahi yaad hai jo usne training ke waqt padha tha. Usse aaj ki koi nayi kitab, ya aapke school aur office ke personal PDF ke baare mein poochho, to woh andaza laga sakta hai. Isi ko hallucination kehte hain. Ab sochiye, RAG kya hai? Iska poora naam hai - Retrieval Augmented Generation. Naam bhaari hai, par kaam bilkul aasaan hai. Bas usi student ko open-book exam dene do! Ab woh pehle kitab ka sahi page dhoondhega, phir use padhkar ekdam sateek jawab likhega. Yah kaam teen aasaan steps mein hota hai. Pehla step hai - Retrieval, yaani dhoondhna. Aapke PDF, notes ya database ko chhote-chhote chunks mein kaata jata hai. Phir search karke sirf aapke sawal se milte-julte asli paragraph nikaale jaate hain. Doosra step hai - Augmented, yaani jodna. We chune hue paragraph aapke sawal ke saath AI ko context ki tarah diye jaate hain. Maano keh rahe hon, sirf isi page se jawab do. Teesra step hai - Generation, yaani jawab banana. Ab AI tukka nahi maarta. Woh usi pakki jaankari ko aasaan bhasha mein samjhakar aapke liye likh deta hai. Asli zindagi mein jab aap NotebookLM ya kisi AI chat mein apni Class 10 ki Science PDF, ya office ki rulebook upload karke sawal poochhte hain - wahan peeche RAG hi kaam karta hai. To RAG matlab - AI ki memory plus aapki verified kitab, barabar sahi aur bharosemand jawab! Aap apni kaun si PDF par RAG try karenge? Comment mein batayein aur follow karein!"
+}

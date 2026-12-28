@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>AI Plugins Explained — Thumbnail</title>
+<style>
+  :root { --ground:#071A22; --inner:#0D2B38; --surface:#123644; --ink:#F8FAFC; --muted:#A4C4CE; --cyan:#22D3EE; --amber:#F59E0B; --mint:#34D399; --deep:#071A22; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; }
+  body { font-family:"Segoe UI","Nirmala UI",Arial,sans-serif; background:var(--ground); color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .stage { position:relative; width:1080px; height:1920px; overflow:hidden; isolation:isolate; }
+  .sky { position:absolute; inset:0; background:
+    radial-gradient(760px 660px at 84% 24%, rgba(34,211,238,.18), transparent 66%),
+    radial-gradient(720px 660px at 10% 65%, rgba(245,158,11,.13), transparent 66%),
+    radial-gradient(600px 540px at 84% 70%, rgba(52,211,153,.075), transparent 68%),
+    radial-gradient(1320px 1280px at 50% 42%, var(--inner), var(--ground) 79%); }
+  .grid { position:absolute; inset:0; opacity:.55; background-image:linear-gradient(rgba(34,211,238,.055) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(34,211,238,.055) 1.5px,transparent 1.5px); background-size:104px 104px; background-position:24px 22px; -webkit-mask-image:linear-gradient(to bottom,transparent 1%,#000 18%,#000 82%,transparent 98%); mask-image:linear-gradient(to bottom,transparent 1%,#000 18%,#000 82%,transparent 98%); }
+  .dots { position:absolute; inset:0; opacity:.46; background-image:radial-gradient(rgba(164,220,232,.28) 1.7px,transparent 1.9px); background-size:52px 52px; -webkit-mask-image:linear-gradient(to bottom,transparent 2%,#000 20%,#000 74%,transparent 96%); mask-image:linear-gradient(to bottom,transparent 2%,#000 20%,#000 74%,transparent 96%); }
+  .vignette { position:absolute; inset:0; background:radial-gradient(118% 94% at 50% 45%,transparent 47%,rgba(1,9,14,.68) 100%); }
+  .blob { position:absolute; border-radius:999px; }
+  .b1 { width:540px; height:540px; right:-210px; top:220px; background:var(--cyan); opacity:.055; box-shadow:0 0 200px 60px rgba(34,211,238,.11); }
+  .b2 { width:380px; height:380px; left:-190px; top:1020px; background:var(--amber); opacity:.055; box-shadow:0 0 170px 50px rgba(245,158,11,.10); }
+  .content { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; padding:102px 72px 64px; }
+  .topbar { width:100%; display:flex; align-items:center; justify-content:space-between; }
+  .pill { display:inline-flex; align-items:center; gap:15px; padding:17px 28px 17px 25px; border-radius:999px; background:rgba(18,54,68,.88); border:2px solid rgba(34,211,238,.5); font-size:27px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase; box-shadow:0 10px 26px rgba(0,8,13,.3); }
+  .pill::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--amber); box-shadow:0 0 14px rgba(245,158,11,.8); }
+  .min { padding:15px 25px; border-radius:999px; border:2px solid rgba(164,196,206,.22); background:rgba(7,26,34,.45); font-size:27px; font-weight:700; letter-spacing:2.5px; color:var(--muted); }
+  .min b { color:var(--amber); font-weight:800; }
+  .head { margin-top:62px; text-align:center; }
+  .eyebrow { display:inline-flex; align-items:center; gap:18px; font-size:26px; font-weight:700; letter-spacing:5px; text-transform:uppercase; color:var(--amber); }
+  .eyebrow::before,.eyebrow::after { content:""; width:46px; height:6px; border-radius:3px; background:linear-gradient(90deg,var(--cyan),var(--amber)); }
+  .eyebrow::after { transform:scaleX(-1); }
+  h1 { margin-top:15px; font-size:204px; line-height:.98; font-weight:900; letter-spacing:-7px; color:var(--ink); text-shadow:0 5px 0 rgba(0,6,10,.32),0 0 48px rgba(34,211,238,.08); white-space:nowrap; }
+  h1 .a { color:var(--amber); }
+  .sub { margin-top:10px; font-size:86px; line-height:1; font-weight:900; letter-spacing:11px; color:var(--cyan); text-shadow:0 4px 0 rgba(0,6,10,.3); padding-left:11px; }
+  .hero { position:absolute; left:0; top:576px; width:1080px; height:760px; overflow:visible; display:block; }
+  .tagline { position:absolute; top:1342px; left:0; right:0; text-align:center; font-size:52px; line-height:1.15; font-weight:800; letter-spacing:-1px; color:var(--ink); text-shadow:0 3px 0 rgba(0,6,10,.3); }
+  .tagline .a { color:var(--amber); }
+  .steps { position:absolute; top:1458px; left:72px; right:72px; display:flex; align-items:center; justify-content:center; gap:13px; }
+  .step { height:78px; display:flex; align-items:center; gap:12px; padding:0 27px; border-radius:39px; font-size:31px; font-weight:800; letter-spacing:.4px; white-space:nowrap; box-shadow:0 9px 0 rgba(0,7,12,.35); }
+  .step em { font-style:normal; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; font-size:22px; font-weight:900; }
+  .s1 { background:var(--surface); border:3px solid var(--cyan); color:var(--ink); } .s1 em { background:var(--cyan); color:var(--deep); }
+  .s2 { background:var(--surface); border:3px solid var(--amber); color:var(--ink); } .s2 em { background:var(--amber); color:var(--deep); }
+  .s3 { background:var(--mint); border:3px solid #b8f5e0; color:var(--deep); } .s3 em { background:var(--deep); color:var(--mint); }
+  .arr { font-size:34px; font-weight:900; color:var(--muted); }
+  .foot { position:absolute; left:84px; right:84px; bottom:64px; display:flex; flex-direction:column; gap:34px; }
+  .rail { display:flex; gap:8px; } .rail i { flex:1; height:8px; border-radius:4px; background:linear-gradient(90deg,var(--cyan),var(--mint)); opacity:.78; }
+  .brand { display:flex; align-items:center; justify-content:space-between; font-size:22px; line-height:1; font-weight:700; letter-spacing:3.6px; text-transform:uppercase; color:var(--muted); }
+  .dots3 { display:flex; gap:11px; } .dots3 span { width:11px; height:11px; border-radius:50%; background:var(--cyan); } .dots3 span:nth-child(2) { background:var(--amber); } .dots3 span:nth-child(3) { background:var(--mint); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div><div class="vignette"></div>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="content">
+    <div class="topbar"><span class="pill">TECH EXPLAINED</span><span class="min"><b>2</b> MIN</span></div>
+    <div class="head">
+      <div class="eyebrow">Plugins, simply</div>
+      <h1>AI <span class="a">Plugins</span></h1>
+      <div class="sub">EXPLAINED</div>
+    </div>
+  </div>
+  <svg class="hero" viewBox="0 0 1080 760" xmlns="http://www.w3.org/2000/svg" aria-label="AI core with a snapping plugin"><defs>
+<radialGradient id="glowC"><stop stop-color="#22D3EE" stop-opacity=".21"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowA"><stop stop-color="#F59E0B" stop-opacity=".22"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowM"><stop stop-color="#34D399" stop-opacity=".18"/><stop offset="1" stop-color="#34D399" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#F8FAFC" stop-opacity=".12"/><stop offset="1" stop-color="#F8FAFC" stop-opacity="0"/></radialGradient>
+<marker id="arwC" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#22D3EE"/></marker>
+<marker id="arwA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F59E0B"/></marker>
+<marker id="arwM" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#34D399"/></marker>
+</defs><circle cx="520" cy="390" r="440" fill="url(#glowC)"/><circle cx="800" cy="310" r="280" fill="url(#glowA)"/><circle cx="760" cy="500" r="220" fill="url(#glowM)"/>
+  <circle cx="540" cy="370" r="296" fill="none" stroke="#22D3EE" stroke-width="3" opacity=".17"/><circle cx="540" cy="370" r="246" fill="none" stroke="#22D3EE" stroke-width="3" stroke-dasharray="3 16" opacity="0.34"/><circle cx="540" cy="370" r="198" fill="none" stroke="#22D3EE" stroke-width="3" opacity=".14"/>
+  <g transform="translate(540 370) scale(1.18) translate(-540 -726)">
+    <g transform="rotate(-6 535 778)">
+      <path d="M535 592 V524" fill="none" stroke="#22D3EE" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /><circle cx="535" cy="503" r="29" fill="#34D399" stroke="#22D3EE" stroke-width="5"/>
+      <rect x="292" y="597" width="488" height="359" rx="99" fill="#0A5364" stroke="#22D3EE" stroke-width="5"/>
+      <rect x="279" y="577" width="488" height="351" rx="96" fill="#123644" stroke="#22D3EE" stroke-width="5"/>
+      <rect x="316" y="642" width="412" height="192" rx="75" fill="#071A22" stroke="#227183" stroke-width="5"/>
+      <path d="M383 737 Q402 694 425 734 M598 737 Q621 694 643 734" fill="none" stroke="#22D3EE" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M479 766 Q514 807 550 764" fill="none" stroke="#F8FAFC" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><circle cx="366" cy="765" r="8" fill="#F59E0B" /><circle cx="667" cy="765" r="8" fill="#F59E0B" />
+      <text x="360" y="890" font-size="34" font-weight="800" fill="#F8FAFC" letter-spacing="4">AI CORE</text>
+      <rect x="602" y="858" width="94" height="28" rx="14" fill="#071A22" /><circle cx="678" cy="872" r="9" fill="#34D399" /><rect x="745" y="677" width="40" height="98" rx="15" fill="#071A22" stroke="#22D3EE" stroke-width="5"/>
+    </g>
+    <g transform="translate(890 630) rotate(-17)">
+      <path d="M-61 -25 H-105 V-8 H-61 M-61 16 H-105 V33 H-61" fill="#A4C4CE" stroke="#FFE2A6" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="-69" y="-67" width="143" height="143" rx="34" fill="#F59E0B" stroke="#FFE2A6" stroke-width="5"/><path d="M11.55 -38.85 L-23.1 7.3500000000000005 H-2.1 L-12.600000000000001 40.95 L27.3 -9.450000000000001 H3.1500000000000004 Z" fill="#071A22" />
+    </g>
+  </g>
+  <g transform="translate(106 572) rotate(-12)"><rect x="-75" y="-62" width="150" height="124" rx="30" fill="#02090D" opacity=".5" transform="translate(0 12)"/><rect x="-75" y="-62" width="150" height="124" rx="30" fill="#F59E0B" stroke="#FFF7E6" stroke-width="4"/><text x="0" y="15" font-size="40" font-weight="900" fill="#071A22" text-anchor="middle">PDF</text></g>
+  <g transform="translate(982 532) rotate(11)"><rect x="-75" y="-62" width="150" height="124" rx="30" fill="#02090D" opacity=".5" transform="translate(0 12)"/><rect x="-75" y="-62" width="150" height="124" rx="30" fill="#22D3EE" stroke="#FFF7E6" stroke-width="4"/><text x="0" y="14" font-size="38" font-weight="900" fill="#071A22" text-anchor="middle">WEB</text></g>
+  <g transform="translate(900 658) rotate(8)"><rect x="-75" y="-62" width="150" height="124" rx="30" fill="#02090D" opacity=".5" transform="translate(0 12)"/><rect x="-75" y="-62" width="150" height="124" rx="30" fill="#34D399" stroke="#FFF7E6" stroke-width="4"/><text x="0" y="14" font-size="32" font-weight="900" fill="#071A22" text-anchor="middle">CODE</text></g>
+  <path d="M112 278 Q116.32 297.68 136 302 Q116.32 306.32 112 326 Q107.68 306.32 88 302 Q107.68 297.68 112 278 Z" fill="#F59E0B" /><path d="M972 202 Q975.6 218.4 992 222 Q975.6 225.6 972 242 Q968.4 225.6 952 222 Q968.4 218.4 972 202 Z" fill="#22D3EE" /><path d="M864 117 Q866.7 129.3 879 132 Q866.7 134.7 864 147 Q861.3 134.7 849 132 Q861.3 129.3 864 117 Z" fill="#34D399" /><path d="M772 238 l-13 -21 m34 14 3 -24" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M800 360 l27 8 m-20 14 17 17" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  <div class="tagline">Aapke AI ka <span class="a">instant upgrade!</span></div>
+  <div class="steps"><span class="step s1"><em>1</em>Search</span><span class="arr">›</span><span class="step s2"><em>2</em>Install</span><span class="arr">›</span><span class="step s3"><em>3</em>Activate</span></div>
+  <div class="foot">
+    <div class="rail"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 06 — The Great Split</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="6" data-duration="6.58">
+  <div class="sky"></div>
+  <svg class="bathy" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="540" cy="760" r="760" stroke="#F97316" stroke-width="1.5" stroke-dasharray="10 14" opacity=".55"/>
+    <circle cx="540" cy="760" r="560" stroke="#FACC15" stroke-width="1.2" opacity=".45"/>
+  </svg>
+  <div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 6 • THE GREAT SPLIT</span>
+    <span class="count"><b>06</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="s6glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="10" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Timeline Badge -->
+      <g id="s6-time" class="pop" transform="translate(260, 82)">
+        <rect width="560" height="86" rx="43" fill="#212936" stroke="#FACC15" stroke-width="3.5"/>
+        <text x="280" y="55" font-size="34" font-weight="900" text-anchor="middle" fill="#FACC15" letter-spacing="2">20 CRORE SAAL PEHLE</text>
+      </g>
+
+      <!-- Ocean Disc -->
+      <circle cx="540" cy="520" r="326" fill="#112130" stroke="#2DD4BF" stroke-width="4.5"/>
+
+      <!-- Upper Half pulling up -->
+      <g id="s6-top" class="pop">
+        <path d="M350 318 L420 268 L528 258 L636 278 L708 334 L724 410 L664 446 L590 426 L530 456 L466 426 L396 448 L342 394 Z"
+              fill="#FF7A59" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Lower Half pulling down -->
+      <g id="s6-bot" class="pop">
+        <path d="M358 552 L428 574 L490 546 L552 578 L624 550 L692 574 L670 660 L608 726 L526 756 L442 730 L380 668 L368 604 Z"
+              fill="#F97316" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Intense Glowing Magma Rift tearing open -->
+      <g id="s6-rift" filter="url(#s6glow)">
+        <path d="M294 494 L374 504 L444 486 L516 518 L592 486 L666 512 L738 488 L790 502"
+              stroke="#FB7185" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M294 494 L374 504 L444 486 L516 518 L592 486 L666 512 L738 488 L790 502"
+              stroke="#FACC15" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M294 494 L374 504 L444 486 L516 518 L592 486 L666 512 L738 488 L790 502"
+              stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Sparks -->
+      <g id="s6-sparks" fill="#FACC15">
+        <circle cx="382" cy="466" r="8"/><circle cx="648" cy="458" r="7"/>
+        <circle cx="512" cy="548" r="9"/><circle cx="716" cy="526" r="6"/>
+        <circle cx="430" cy="534" r="6"/>
+      </g>
+
+      <!-- Split Arrows -->
+      <g id="s6-arrows" fill="#F8FAFC">
+        <polygon points="540,210 518,242 562,242"/>
+        <polygon points="540,816 518,784 562,784"/>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">SHURU HUAA TOOTNA</div>
+    <div class="caption">Lagbhag <span class="g">20 crore saal pehle</span>, andar ki garmi aur gehre cracks ne <span class="a">Pangaea</span> ko beech se todna shuru kiya!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-06"></b></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("pangaea-scene-06", 6.58, function (tl) {
+    tl.from("#s6-time", { y: -32, scale: .85, opacity: 0, duration: .45, ease: "back.out(1.8)" }, .08)
+      .from("#s6-top", { scale: .9, opacity: 0, duration: .5, ease: "power2.out" }, .25)
+      .from("#s6-bot", { scale: .9, opacity: 0, duration: .5, ease: "power2.out" }, .3)
+      .from("#s6-rift", { scaleX: 0, opacity: 0, duration: .6, ease: "power2.out", transformOrigin: "center" }, .8)
+      .from("#s6-sparks", { scale: .2, opacity: 0, duration: .5, ease: "back.out(2)", transformOrigin: "center" }, 1.2)
+      .from("#s6-arrows", { opacity: 0, duration: .4 }, 1.6)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .1)
+      .from(".caption", { y: 30, opacity: 0, duration: .45, ease: "power3.out" }, .18)
+      .to("#s6-top", { y: -36, duration: 3.4, ease: "power2.out" }, 1.4)
+      .to("#s6-bot", { y: 36, duration: 3.4, ease: "power2.out" }, 1.4)
+      .to("#s6-rift", { scaleY: 1.5, opacity: .82, duration: 1.2, yoyo: true, repeat: 2, ease: "sine.inOut", transformOrigin: "center" }, 1.4);
+  });
+</script>
+</body>
+</html>

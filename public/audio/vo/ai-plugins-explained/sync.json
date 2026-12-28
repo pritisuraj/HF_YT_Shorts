@@ -1,0 +1,88 @@
+{
+  "topic": "ai-plugins-explained",
+  "audio": "voice.wav",
+  "duration": 108.7,
+  "fps": 30,
+  "frames": 3261,
+  "generatedAt": "2026-12-24T06:10:54.751Z",
+  "alignment": {
+    "method": "whisper-text",
+    "model": "base",
+    "language": "hi",
+    "words": 324
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 1.32,
+      "duration": 1.32
+    },
+    {
+      "index": 2,
+      "start": 1.32,
+      "end": 12.46,
+      "duration": 11.14
+    },
+    {
+      "index": 3,
+      "start": 12.46,
+      "end": 22.7,
+      "duration": 10.24
+    },
+    {
+      "index": 4,
+      "start": 22.7,
+      "end": 32.88,
+      "duration": 10.18
+    },
+    {
+      "index": 5,
+      "start": 32.88,
+      "end": 43.26,
+      "duration": 10.38
+    },
+    {
+      "index": 6,
+      "start": 43.26,
+      "end": 53.32,
+      "duration": 10.06
+    },
+    {
+      "index": 7,
+      "start": 53.32,
+      "end": 63.88,
+      "duration": 10.56
+    },
+    {
+      "index": 8,
+      "start": 63.88,
+      "end": 74.16,
+      "duration": 10.28
+    },
+    {
+      "index": 9,
+      "start": 74.16,
+      "end": 81.16,
+      "duration": 7
+    },
+    {
+      "index": 10,
+      "start": 81.16,
+      "end": 90.78,
+      "duration": 9.62
+    },
+    {
+      "index": 11,
+      "start": 90.78,
+      "end": 98.77,
+      "duration": 7.99
+    },
+    {
+      "index": 12,
+      "start": 98.77,
+      "end": 108.7,
+      "duration": 9.93
+    }
+  ]
+}

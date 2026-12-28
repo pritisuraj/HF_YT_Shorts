@@ -1,0 +1,99 @@
+{
+  "topic": "india-mini-continent",
+  "title": "India: Mini Continent?",
+  "language": "hi-IN",
+  "target_duration_sec": [
+    110,
+    130
+  ],
+  "theme": "monsoon-atlas-indigo",
+  "palette": {
+    "ground": "#0B1320",
+    "groundInner": "#162338",
+    "surface": "#1D2E47",
+    "border": "#314869",
+    "grid": "#243754",
+    "ink": "#F8FAFC",
+    "accent": "#F97316",
+    "accent2": "#38BDF8",
+    "glow": "#F97316",
+    "active": "#10B981",
+    "muted": "#94A3B8"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "text_devanagari": "दुनिया का एक ऐसा देश जहाँ बर्फ़, रेगिस्तान, जंगल और समंदर — सब एक ही जगह मिलते हैं!",
+      "text_caption": "Duniya ka ek aisa desh jahan barf, registan, jungle aur samundar - sab ek hi jagah milte hain!",
+      "visual": "Stylized India map silhouette on dark monsoon atlas grid surrounded by snow peak, desert sun, raincloud, and ocean wave badges."
+    },
+    {
+      "index": 2,
+      "text_devanagari": "पर क्या इंडिया को मिनी कॉन्टिनेंट कहना वाक़ई सही है? चलिए, जियोग्राफी के स्कोर कार्ड पर चेक करते हैं!",
+      "text_caption": "Par kya India ko Mini Continent kehna waqai sahi hai? Chaliye, geography ke score card par check karte hain!",
+      "visual": "Bold question pill 'MINI CONTINENT?' hovering beside India map outline and a blank checklist badge."
+    },
+    {
+      "index": 3,
+      "text_devanagari": "कॉन्टिनेंट बोलने का कोई एक स्ट्रिक्ट रूल नहीं होता, पर जियोग्राफर्स आम तौर पर पाँच ख़ास चीज़ें देखते हैं।",
+      "text_caption": "Continent bolne ka koi ek strict rule nahi hota, par geographers aam taur par paanch khaas cheezein dekhte hain.",
+      "visual": "Globe atlas icon with a clean numbered card showing 5 geographer parameters."
+    },
+    {
+      "index": 4,
+      "text_devanagari": "अलग टेक्टोनिक प्लेट, साफ़ नेचुरल बॉर्डर्स, हर तरह की जियोग्राफी और मौसम, अलग बायोडायवर्सिटी और कल्चर, और बड़ा, अलग लैंडमास।",
+      "text_caption": "Alag tectonic plate, saaf natural borders, har tarah ki geography aur mausam, alag biodiversity aur culture, aur bada, alag landmass.",
+      "visual": "Five rounded atlas checklist pills stacked vertically with clean flat-vector icons."
+    },
+    {
+      "index": 5,
+      "text_devanagari": "पहला पॉइंट — टेक्टोनिक प्लेट। इंडिया अपनी अलग इंडियन प्लेट पर है, जो यूरेशियन प्लेट से टकराई और हिमालय खड़े हुए! पहला टिक पक्का!",
+      "text_caption": "Pehla point - Tectonic Plate. India apni alag Indian Plate par hai, jo Eurasian Plate se takrai aur Himalayas khade hue! Pehla tick pakka!",
+      "visual": "Two converging tectonic plates pushing up snow-capped Himalayan peaks with emerald checkmark."
+    },
+    {
+      "index": 6,
+      "text_devanagari": "दूसरा पॉइंट — नेचुरल बॉर्डर्स। नॉर्थ में हिमालय की नेचुरल दीवार, और तीनों तरफ़ समंदर — अरब सागर, बंगाल की खाड़ी और हिंद महासागर। दूसरा टिक!",
+      "text_caption": "Doosra point - Natural Borders. North mein Himalayas ki natural deewar, aur teeno taraf samundar - Arabian Sea, Bay of Bengal aur Indian Ocean. Doosra tick!",
+      "visual": "India map showing mountain ridge wall on top and cyan ocean labels on west, east, and south with checkmark."
+    },
+    {
+      "index": 7,
+      "text_devanagari": "तीसरा पॉइंट — फ़िज़िकल डायवर्सिटी। बर्फीले हिमालय, उपजाऊ नॉर्दर्न प्लेन्स, सूखा थार रेगिस्तान, पथरीला डेक्कन प्लैटो, लंबी कोस्टलाइन और अंडमान-निकोबार व लक्षद्वीप आइलैंड्स!",
+      "text_caption": "Teesra point - Physical Diversity. Barfile Himalayas, upjau Northern Plains, sookha Thar Desert, patharila Deccan Plateau, lambi coastline aur Andaman-Nicobar wa Lakshadweep islands!",
+      "visual": "Six clean terrain chips pinned across the India map: Himalayas, Plains, Thar, Deccan, Coast, Islands."
+    },
+    {
+      "index": 8,
+      "text_devanagari": "क्लाइमेट वेरायटी देखिए — एक ही समय में लेह-लद्दाख़ में फ्रीज़िंग ठंड, राजस्थान में तेज़ गर्मी, और मौसिनराम में दुनिया की सबसे ज़्यादा बारिश! तीसरा टिक!",
+      "text_caption": "Climate variety dekhiye - ek hi samay mein Leh-Ladakh mein freezing thand, Rajasthan mein tez garmi, aur Mawsynram mein duniya ki sabse zyada barish! Teesra tick!",
+      "visual": "Three split weather cards: Leh-Ladakh snowflake, Rajasthan bright sun, Mawsynram monsoon raincloud with emerald tick."
+    },
+    {
+      "index": 9,
+      "text_devanagari": "चौथा पॉइंट — कल्चर और वाइल्डलाइफ़। सैकड़ों भाषाएँ, अलग खान-पान, रंग-बिरंगे त्योहार, और हर जंगल में अनोखी वाइल्डलाइफ़! चौथा टिक भी पक्का!",
+      "text_caption": "Chautha point - Culture aur Wildlife. Saikdon bhashayein, alag khan-paan, rang-birange tyohar, aur har jungle mein anokhi wildlife! Chautha tick bhi pakka!",
+      "visual": "Flat-vector grid of language script tile, festival lamp, food bowl, and forest leaf/wildlife silhouette with emerald tick."
+    },
+    {
+      "index": 10,
+      "text_devanagari": "तो फिर इंडिया पूरा कॉन्टिनेंट क्यों नहीं है? यहीं आता है पाँचवाँ पॉइंट और कहानी का असली ट्विस्ट!",
+      "text_caption": "To phir India poora continent kyun nahi hai? Yahin aata hai paanchwa point aur kahani ka asli twist!",
+      "visual": "Scorecard showing 4 green ticks and item 5 highlighted in glowing terracotta saffron with a question mark."
+    },
+    {
+      "index": 11,
+      "text_devanagari": "इंडिया फुल कॉन्टिनेंट्स से एरिया में छोटा है और नॉर्थ में यूरेशिया से जुड़ा हुआ है। इसलिए इसे कॉन्टिनेंट नहीं, बल्कि सबकॉन्टिनेंट यानी मिनी कॉन्टिनेंट कहा जाता है!",
+      "text_caption": "India full continents se area mein chhota hai aur north mein Eurasia se juda hua hai. Isliye ise continent nahi, balki Subcontinent yaani Mini Continent kaha jata hai!",
+      "visual": "World map scale comparison showing India connected to Eurasia with bold badge 'SUBCONTINENT'."
+    },
+    {
+      "index": 12,
+      "text_devanagari": "तो एक कॉन्टिनेंट की लगभग सारी शर्तें पूरी करने के कारण इंडिया मिनी कॉन्टिनेंट कहलाता है! आप इंडिया के किस स्टेट से हो और वहाँ का सबसे बेस्ट मौसम कौन-सा है? कमेंट में बताएँ और ऐसे जियोग्राफी शॉर्ट्स के लिए फ़ॉलो करें!",
+      "text_caption": "To ek continent ki lagbhag saari shartein poori karne ke kaaran India mini continent kehlata hai! Aap India ke kis state se ho aur wahan ka sabse best mausam kaun-sa hai? Comment mein batayein aur aise Geography Shorts ke liye follow karein!",
+      "visual": "Summary badge '4/5 = MINI CONTINENT' above glowing comment prompt and follow pill."
+    }
+  ],
+  "text_devanagari": "दुनिया का एक ऐसा देश जहाँ बर्फ़, रेगिस्तान, जंगल और समंदर — सब एक ही जगह मिलते हैं! पर क्या इंडिया को मिनी कॉन्टिनेंट कहना वाक़ई सही है? चलिए, जियोग्राफी के स्कोर कार्ड पर चेक करते हैं! कॉन्टिनेंट बोलने का कोई एक स्ट्रिक्ट रूल नहीं होता, पर जियोग्राफर्स आम तौर पर पाँच ख़ास चीज़ें देखते हैं। अलग टेक्टोनिक प्लेट, साफ़ नेचुरल बॉर्डर्स, हर तरह की जियोग्राफी और मौसम, अलग बायोडायवर्सिटी और कल्चर, और बड़ा, अलग लैंडमास। पहला पॉइंट — टेक्टोनिक प्लेट। इंडिया अपनी अलग इंडियन प्लेट पर है, जो यूरेशियन प्लेट से टकराई और हिमालय खड़े हुए! पहला टिक पक्का! दूसरा पॉइंट — नेचुरल बॉर्डर्स। नॉर्थ में हिमालय की नेचुरल दीवार, और तीनों तरफ़ समंदर — अरब सागर, बंगाल की खाड़ी और हिंद महासागर। दूसरा टिक! तीसरा पॉइंट — फ़िज़िकल डायवर्सिटी। बर्फीले हिमालय, उपजाऊ नॉर्दर्न प्लेन्स, सूखा थार रेगिस्तान, पथरीला डेक्कन प्लैटो, लंबी कोस्टलाइन और अंडमान-निकोबार व लक्षद्वीप आइलैंड्स! क्लाइमेट वेरायटी देखिए — एक ही समय में लेह-लद्दाख़ में फ्रीज़िंग ठंड, राजस्थान में तेज़ गर्मी, और मौसिनराम में दुनिया की सबसे ज़्यादा बारिश! तीसरा टिक! चौथा पॉइंट — कल्चर और वाइल्डलाइफ़। सैकड़ों भाषाएँ, अलग खान-पान, रंग-बिरंगे त्योहार, और हर जंगल में अनोखी वाइल्डलाइफ़! चौथा टिक भी पक्का! तो फिर इंडिया पूरा कॉन्टिनेंट क्यों नहीं है? यहीं आता है पाँचवाँ पॉइंट और कहानी का असली ट्विस्ट! इंडिया फुल कॉन्टिनेंट्स से एरिया में छोटा है और नॉर्थ में यूरेशिया से जुड़ा हुआ है। इसलिए इसे कॉन्टिनेंट नहीं, बल्कि सबकॉन्टिनेंट यानी मिनी कॉन्टिनेंट कहा जाता है! तो एक कॉन्टिनेंट की लगभग सारी शर्तें पूरी करने के कारण इंडिया मिनी कॉन्टिनेंट कहलाता है! आप इंडिया के किस स्टेट से हो और वहाँ का सबसे बेस्ट मौसम कौन-सा है? कमेंट में बताएँ और ऐसे जियोग्राफी शॉर्ट्स के लिए फ़ॉलो करें!",
+  "text_caption": "Duniya ka ek aisa desh jahan barf, registan, jungle aur samundar - sab ek hi jagah milte hain! Par kya India ko Mini Continent kehna waqai sahi hai? Chaliye, geography ke score card par check karte hain! Continent bolne ka koi ek strict rule nahi hota, par geographers aam taur par paanch khaas cheezein dekhte hain. Alag tectonic plate, saaf natural borders, har tarah ki geography aur mausam, alag biodiversity aur culture, aur bada, alag landmass. Pehla point - Tectonic Plate. India apni alag Indian Plate par hai, jo Eurasian Plate se takrai aur Himalayas khade hue! Pehla tick pakka! Doosra point - Natural Borders. North mein Himalayas ki natural deewar, aur teeno taraf samundar - Arabian Sea, Bay of Bengal aur Indian Ocean. Doosra tick! Teesra point - Physical Diversity. Barfile Himalayas, upjau Northern Plains, sookha Thar Desert, patharila Deccan Plateau, lambi coastline aur Andaman-Nicobar wa Lakshadweep islands! Climate variety dekhiye - ek hi samay mein Leh-Ladakh mein freezing thand, Rajasthan mein tez garmi, aur Mawsynram mein duniya ki sabse zyada barish! Teesra tick! Chautha point - Culture aur Wildlife. Saikdon bhashayein, alag khan-paan, rang-birange tyohar, aur har jungle mein anokhi wildlife! Chautha tick bhi pakka! To phir India poora continent kyun nahi hai? Yahin aata hai paanchwa point aur kahani ka asli twist! India full continents se area mein chhota hai aur north mein Eurasia se juda hua hai. Isliye ise continent nahi, balki Subcontinent yaani Mini Continent kaha jata hai! To ek continent ki lagbhag saari shartein poori karne ke kaaran India mini continent kehlata hai! Aap India ke kis state se ho aur wahan ka sabse best mausam kaun-sa hai? Comment mein batayein aur aise Geography Shorts ke liye follow karein!"
+}

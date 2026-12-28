@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 09 — Marine Fossils Proof</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="9" data-duration="8.84">
+  <div class="sky"></div>
+  <svg class="contours" viewBox="0 0 1080 1920" fill="none"><circle cx="540" cy="700" r="460" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="10 14" opacity=".35"/></svg>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">AMAZING PROOF</span>
+    <span class="count"><b>09</b> / 13</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Marine ammonite fossil found high in the Himalayas">
+      <!-- Background Peak -->
+      <g id="s9-peak" class="pop">
+        <polygon points="100,820 340,290 620,820" fill="#1B314A" stroke="#7DD3FC" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M340 290 L264 456 L310 442 L340 478 L374 440 L414 456 Z" fill="#E0F2FE"/>
+        <circle cx="386" cy="496" r="18" fill="#F59E0B" stroke="#FEF3C7" stroke-width="4"/>
+      </g>
+      <!-- Zoom Dashed Rays -->
+      <g id="s9-rays" stroke="#F59E0B" stroke-width="4" stroke-dasharray="10 10">
+        <line x1="398" y1="484" x2="544" y2="334"/>
+        <line x1="398" y1="508" x2="544" y2="682"/>
+      </g>
+      <!-- Magnifying Lens with Glowing Ammonite Fossil -->
+      <g id="s9-lens" class="pop">
+        <circle cx="678" cy="508" r="210" fill="#0A1624" stroke="#F59E0B" stroke-width="10"/>
+        <circle cx="678" cy="508" r="182" fill="#14263B" stroke="#2C4968" stroke-width="3"/>
+        <!-- Spiral Ammonite Shell -->
+        <path d="M678 408 C754 408 806 462 798 534 C792 602 732 642 666 632 C602 622 562 564 574 504 C584 452 630 420 680 428 C726 436 756 476 746 520 C738 560 700 584 662 574 C630 564 612 532 622 500 C630 474 656 462 680 468 C700 474 710 494 702 512 C696 528 678 534 666 526"
+              fill="none" stroke="#F59E0B" stroke-width="14" stroke-linecap="round"/>
+        <line x1="826" y1="658" x2="932" y2="764" stroke="#7DD3FC" stroke-width="26" stroke-linecap="round"/>
+      </g>
+      <!-- Proof Badge -->
+      <g id="s9-badge" class="pop">
+        <rect x="478" y="198" width="400" height="66" rx="33" fill="#1B314A" stroke="#06B6D4" stroke-width="3.5"/>
+        <text x="678" y="241" font-size="25" font-weight="800" fill="#67E8F9" text-anchor="middle" letter-spacing="2">MARINE FOSSIL FOUND!</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">SABSE HAIRAN KARNE WALA SABOOT</div>
+    <div class="caption s">Aaj bhi Himalayas ki oonchai par <span class="o">marine fossils</span> — samundari jeevon aur shells ke nishaan — milte hain!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-09"></b></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("himalayas-scene-09", 8.84, function (tl) {
+    tl.from("#s9-peak", { x: -60, opacity: 0, duration: .6, ease: "power3.out" }, .1)
+      .from("#s9-rays", { opacity: 0, duration: .45 }, .65)
+      .from("#s9-lens", { scale: .55, opacity: 0, duration: .65, ease: "back.out(1.7)" }, .75)
+      .from("#s9-badge", { y: -26, opacity: 0, duration: .45, ease: "back.out(1.8)" }, 1.35)
+      .to("#s9-lens", { y: -12, duration: 1.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.1)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .16);
+  });
+</script>
+</body>
+</html>

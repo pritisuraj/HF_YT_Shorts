@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Himalayas Origin — Thumbnail</title>
+<style>
+  :root {
+    --ground: #0A1624;
+    --ground-inner: #14263B;
+    --surface: #1B314A;
+    --border: #2C4968;
+    --ink: #F8FAFC;
+    --muted: #94A3B8;
+    --ice: #7DD3FC;
+    --snow: #E0F2FE;
+    --sea: #06B6D4;
+    --ochre: #F59E0B;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 50% 40%, var(--ground-inner) 0%, var(--ground) 80%);
+    font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif;
+    color: var(--ink);
+  }
+  .stage {
+    position: relative; width: 1080px; height: 1920px;
+    padding: 88px 72px 76px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .glow-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(760px 640px at 50% 40%, rgba(125, 211, 252, .22) 0%, transparent 66%),
+      radial-gradient(600px 560px at 14% 76%, rgba(6, 182, 212, .20) 0%, transparent 64%),
+      radial-gradient(560px 520px at 86% 74%, rgba(245, 158, 11, .18) 0%, transparent 64%);
+  }
+  .contours {
+    position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: .28; pointer-events: none;
+  }
+  .content {
+    position: relative; z-index: 2;
+    height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 34px; border-radius: 999px;
+    background: var(--surface);
+    border: 3px solid rgba(125, 211, 252, .7);
+    font-size: 28px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--snow);
+  }
+  .badge-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--ochre); box-shadow: 0 0 16px var(--ochre);
+  }
+  .time-pill {
+    padding: 18px 30px; border-radius: 999px;
+    background: var(--ochre); color: var(--ground);
+    font-size: 28px; font-weight: 900; letter-spacing: .08em;
+  }
+  .hero-title-block { text-align: center; margin-top: 20px; }
+  .eyebrow {
+    font-size: 32px; font-weight: 800; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--sea);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 118px; line-height: 0.96; font-weight: 900;
+    letter-spacing: -0.04em; color: var(--snow);
+    text-shadow: 0 10px 0 #0F2536, 0 0 68px rgba(125, 211, 252, .38);
+  }
+  .subtitle {
+    margin-top: 16px;
+    font-size: 56px; line-height: 1.08; font-weight: 800;
+    color: var(--ink); letter-spacing: -0.02em;
+  }
+  .subtitle .o { color: var(--ochre); }
+  .art-box {
+    position: relative; margin: 20px auto;
+    width: 936px; height: 780px; border-radius: 60px;
+    background: linear-gradient(170deg, rgba(22, 42, 66, .95) 0%, rgba(12, 26, 43, .97) 100%);
+    border: 3px solid var(--border);
+    box-shadow: 0 34px 90px rgba(0, 0, 0, .62);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .float-pill {
+    position: absolute; padding: 15px 26px; border-radius: 999px;
+    background: var(--ground-inner); font-size: 26px; font-weight: 800;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .48);
+  }
+  .fp1 { top: 44px; left: 38px; border: 3px solid var(--sea); color: #67E8F9; transform: rotate(-3deg); }
+  .fp2 { top: 52px; right: 38px; border: 3px solid var(--ochre); color: #FCD34D; transform: rotate(3deg); }
+  .bottom-row { display: flex; gap: 20px; align-items: stretch; }
+  .step-card {
+    flex: 1; padding: 26px 18px; border-radius: 30px;
+    background: var(--surface); border: 2.5px solid var(--border);
+    text-align: center;
+  }
+  .step-num {
+    font-size: 23px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .step-name { font-size: 35px; font-weight: 900; color: var(--ink); }
+  .s1 { border-color: var(--sea); } .s1 .step-num { color: var(--sea); }
+  .s2 { border-color: var(--ochre); } .s2 .step-num { color: var(--ochre); }
+  .s3 { border-color: var(--ice); } .s3 .step-num { color: var(--ice); }
+  .footer-line {
+    text-align: center; font-size: 28px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin-top: 22px;
+  }
+  .footer-line b { color: var(--ice); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="glow-bg"></div>
+    <svg class="contours" viewBox="0 0 1080 1920" fill="none">
+      <path d="M-80 280 Q240 180 540 270 T1160 230" stroke="#7DD3FC" stroke-width="1.5" opacity=".55"/>
+      <path d="M-80 1320 Q280 1230 560 1310 T1160 1270" stroke="#06B6D4" stroke-width="1.4" opacity=".5"/>
+    </svg>
+    <div class="content">
+      <div class="top">
+        <div class="badge"><span class="badge-dot"></span>Class 10 Geography</div>
+        <div class="time-pill">~2 MIN STORY</div>
+      </div>
+
+      <div class="hero-title-block">
+        <div class="eyebrow">5 Crore Saal Pehle</div>
+        <h1>HIMALAYAS</h1>
+        <div class="subtitle">Samundar Se <span class="o">Kaise Bane?</span></div>
+      </div>
+
+      <div class="art-box">
+        <div class="float-pill fp1">≈ Tethys Sea</div>
+        <div class="float-pill fp2">Marine Fossils!</div>
+        <svg viewBox="0 0 860 700" width="860" height="700" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="tg" cx="50%" cy="40%" r="45%">
+              <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="tSnow" x1="430" y1="80" x2="430" y2="310" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#7DD3FC"/>
+            </linearGradient>
+          </defs>
+          <circle cx="430" cy="300" r="290" fill="url(#tg)"/>
+          <path d="M84 444 Q154 416 226 442 T370 432 T514 434 T658 442 T776 438 L776 516 L84 516 Z" fill="#06B6D4" opacity=".9"/>
+          <polygon points="158,488 294,198 408,488" fill="#1B314A" stroke="#F8FAFC" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M294 198 L250 292 L274 284 L294 306 L316 280 L336 288 Z" fill="url(#tSnow)"/>
+          <polygon points="452,488 566,186 704,488" fill="#1B314A" stroke="#F8FAFC" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M566 186 L526 282 L550 276 L568 298 L588 274 L608 284 Z" fill="url(#tSnow)"/>
+          <polygon points="256,494 430,114 604,494" fill="#2B4B6B" stroke="#E0F2FE" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M430 114 L366 254 L398 242 L426 274 L456 238 L492 252 Z" fill="url(#tSnow)"/>
+          <path d="M242 484 Q338 370 430 432 T618 484" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="430" cy="386" r="30" fill="#0A1624" stroke="#F59E0B" stroke-width="4.5"/>
+          <path d="M430 372 A14 14 0 1 1 416 386 A9 9 0 1 1 425 395" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M74 492 L396 492 L426 546 L402 592 L74 592 Z" fill="#D97706" stroke="#F8FAFC" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="128" y1="538" x2="328" y2="538" stroke="#FEF3C7" stroke-width="10" stroke-linecap="round"/>
+          <polygon points="354,538 318,518 318,558" fill="#FEF3C7"/>
+          <path d="M786 492 L464 492 L434 546 L458 592 L786 592 Z" fill="#2B4B6B" stroke="#F8FAFC" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="732" y1="538" x2="532" y2="538" stroke="#E0F2FE" stroke-width="10" stroke-linecap="round"/>
+          <polygon points="506,538 542,518 542,558" fill="#E0F2FE"/>
+          <path d="M430 502 L441 532 L466 542 L441 552 L430 582 L419 552 L394 542 L419 532 Z" fill="#F59E0B" stroke="#FEF3C7" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <div>
+        <div class="bottom-row">
+          <div class="step-card s1">
+            <div class="step-num">Step 1</div>
+            <div class="step-name">Tethys Sea</div>
+          </div>
+          <div class="step-card s2">
+            <div class="step-num">Step 2</div>
+            <div class="step-name">Plate Takkar</div>
+          </div>
+          <div class="step-card s3">
+            <div class="step-num">Step 3</div>
+            <div class="step-name">Still Rising!</div>
+          </div>
+        </div>
+        <div class="footer-line">Indian Plate × Eurasian Plate · <b>Mt. Everest</b></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

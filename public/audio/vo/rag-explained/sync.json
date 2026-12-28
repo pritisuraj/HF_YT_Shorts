@@ -1,0 +1,88 @@
+{
+  "topic": "rag-explained",
+  "audio": "voice.wav",
+  "duration": 102,
+  "fps": 30,
+  "frames": 3060,
+  "generatedAt": "2026-12-24T07:34:51.888Z",
+  "alignment": {
+    "method": "whisper-text",
+    "model": "base",
+    "language": "hi",
+    "words": 302
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 2.38,
+      "duration": 2.38
+    },
+    {
+      "index": 2,
+      "start": 2.38,
+      "end": 7.4,
+      "duration": 5.02
+    },
+    {
+      "index": 3,
+      "start": 7.4,
+      "end": 15.5,
+      "duration": 8.1
+    },
+    {
+      "index": 4,
+      "start": 15.5,
+      "end": 25.58,
+      "duration": 10.08
+    },
+    {
+      "index": 5,
+      "start": 25.58,
+      "end": 33.76,
+      "duration": 8.18
+    },
+    {
+      "index": 6,
+      "start": 33.76,
+      "end": 41.98,
+      "duration": 8.22
+    },
+    {
+      "index": 7,
+      "start": 41.98,
+      "end": 47.52,
+      "duration": 5.54
+    },
+    {
+      "index": 8,
+      "start": 47.52,
+      "end": 58,
+      "duration": 10.48
+    },
+    {
+      "index": 9,
+      "start": 58,
+      "end": 68.82,
+      "duration": 10.82
+    },
+    {
+      "index": 10,
+      "start": 68.82,
+      "end": 79.24,
+      "duration": 10.42
+    },
+    {
+      "index": 11,
+      "start": 79.24,
+      "end": 90.34,
+      "duration": 11.1
+    },
+    {
+      "index": 12,
+      "start": 90.34,
+      "end": 102,
+      "duration": 11.66
+    }
+  ]
+}

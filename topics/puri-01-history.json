@@ -1,0 +1,141 @@
+{
+  "topic": "puri-01-history",
+  "title": "Puri Jagannath Temple — History, Dynasty & Foundation",
+  "series": "OPSC History Mini-Series (Part 1)",
+  "language": "hi-IN",
+  "pipeline": "v2",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "अगर आपको सिर्फ अनंगभीम देव याद है, तो ओपीएससी प्रीलिम्स में एक मार्क गया। पुरी का श्री जगन्नाथ मंदिर, जिसे आज दुनिया पूजती है, किसी एक राजा ने नहीं बनाया। इसकी नींव ईस्टर्न गंगा डायनेस्टी ने रखी थी। निर्माण की शुरुआत ग्यारह सौ बारह ईसवी के आसपास राजा अनंतवर्मन चोडगंगा देव ने की थी। यह भव्य कलिंग देउल शैली का मंदिर एक ही शासनकाल में पूरा नहीं हुआ। इसे पूरा होने में करीब एक सदी से ज़्यादा वक्त लगा। आखिरकार बारह सौ तीस ईसवी के आसपास राजा अनंगभीम देव तृतीय ने इसे पूरा और प्रतिष्ठित करवाया। तो एग्ज़ाम के लिए सीधा फर्क याद रखिए। शुरू करने वाले चोडगंगा देव, और पूरा करने वाले अनंगभीम देव तृतीय। यहीं से एक बड़ा राजनीतिक सिद्धांत जुड़ा, राउत परंपरा। अनंगभीम देव तृतीय ने खुद को सम्राट नहीं, बल्कि भगवान जगन्नाथ का राउत, यानी प्रतिनिधि घोषित किया। इसका मतलब था कि राज्य की असली सत्ता भगवान जगन्नाथ की है, और राजा बस उनके सेवक के रूप में शासन करता है। अब आपका टेस्ट। पुरी मंदिर का निर्माण शुरू करने वाले राजा कौन थे? ऑप्शन ए, चोडगंगा देव। ऑप्शन बी, अनंगभीम देव तृतीय। कमेंट में ए या बी लिखिए।",
+  "text_caption": "Agar aapko sirf Anangabhima Deva yaad hai, to OPSC Prelims mein 1 mark gaya. Puri ka Shri Jagannath Temple, jise aaj duniya poojti hai, kisi ek raja ne nahi banaya. Iski neev Eastern Ganga dynasty ne rakhi thi. Nirmaan ki shuruat 1112 CE ke aas-paas raja Anantavarman Chodaganga Deva ne ki thi. Yeh bhavya Kalinga Deula shaili ka mandir ek hi shasankaal mein poora nahi hua. Ise poora hone mein kareeb ek sadi se zyada waqt laga. Aakhirkar 1230 CE ke aas-paas raja Anangabhima Deva III ne ise poora aur pratishthit karwaya. To exam ke liye seedha farq yaad rakhiye. Shuru karne wale Chodaganga Deva, aur poora karne wale Anangabhima Deva III. Yahin se ek bada rajneetik siddhant juda, Rauta parampara. Anangabhima Deva III ne khud ko samrat nahi, balki Bhagwan Jagannath ka Rauta, yani pratinidhi ghoshit kiya. Iska matlab tha ki rajya ki asli satta Bhagwan Jagannath ki hai, aur raja bas unke sewak ke roop mein shasan karta hai. Ab aapka test. Puri temple ka STARTING ruler kaun tha? A: Chodaganga Deva ya B: Anangabhima Deva III. Comment mein A ya B likhiye.",
+  "palette": {
+    "bg": "#0D0F14",
+    "surface": "#161B26",
+    "primary": "#F5B041",
+    "secondary": "#E05252",
+    "text": "#F4F4F5",
+    "muted": "#9CA3AF"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "topicPill": "OPSC HISTORY",
+      "heroMode": "image",
+      "heroAsset": "./assets/1.png",
+      "visualCue": "OPSC Prelims trap hook with custom Puri Jagannath Temple PNG and warm radial halo",
+      "text_devanagari": "अगर आपको सिर्फ अनंगभीम देव याद है, तो ओपीएससी प्रीलिम्स में एक मार्क गया।",
+      "text_caption": "Agar aapko sirf Anangabhima Deva yaad hai, to OPSC Prelims mein 1 mark gaya.",
+      "callouts": [
+        { "label": "OPSC TRAP", "color": "coral", "from": [250, 310], "to": [390, 440] },
+        { "label": "1112 -> 1230 CE", "color": "gold", "from": [820, 310], "to": [670, 440] }
+      ]
+    },
+    {
+      "index": 2,
+      "topicPill": "OPSC HISTORY",
+      "heroMode": "svg",
+      "visualCue": "Eastern Ganga dynasty emblem and Puri temple base foundation blueprint",
+      "text_devanagari": "पुरी का श्री जगन्नाथ मंदिर, जिसे आज दुनिया पूजती है, किसी एक राजा ने नहीं बनाया। इसकी नींव ईस्टर्न गंगा डायनेस्टी ने रखी थी।",
+      "text_caption": "Puri ka Shri Jagannath Temple, jise aaj duniya poojti hai, kisi ek raja ne nahi banaya. Iski neev Eastern Ganga dynasty ne rakhi thi.",
+      "callouts": [
+        { "label": "EASTERN GANGA", "color": "gold", "from": [250, 300], "to": [400, 460] },
+        { "label": "KALINGA DEULA", "color": "cyan", "from": [820, 300], "to": [660, 460] }
+      ]
+    },
+    {
+      "index": 3,
+      "topicPill": "OPSC HISTORY",
+      "heroMode": "svg",
+      "visualCue": "Vertical timeline node 1112 CE glows gold; Stage 1 base foundation rises for Anantavarman Chodaganga Deva",
+      "text_devanagari": "निर्माण की शुरुआत ग्यारह सौ बारह ईसवी के आसपास राजा अनंतवर्मन चोडगंगा देव ने की थी।",
+      "text_caption": "Nirmaan ki shuruat 1112 CE ke aas-paas raja Anantavarman Chodaganga Deva ne ki thi.",
+      "callouts": [
+        { "label": "~1112 CE", "color": "gold", "from": [230, 320], "to": [380, 520] },
+        { "label": "STARTED BUILD", "color": "coral", "from": [830, 320], "to": [660, 520] }
+      ]
+    },
+    {
+      "index": 4,
+      "topicPill": "OPSC HISTORY",
+      "heroMode": "svg",
+      "visualCue": "Animated vertical timeline arc spanning 118 years showing multi-generational Kalinga Deula construction",
+      "text_devanagari": "यह भव्य कलिंग देउल शैली का मंदिर एक ही शासनकाल में पूरा नहीं हुआ। इसे पूरा होने में करीब एक सदी से ज़्यादा वक्त लगा।",
+      "text_caption": "Yeh bhavya Kalinga Deula shaili ka mandir ek hi shasankaal mein poora nahi hua. Ise poora hone mein kareeb ek sadi se zyada waqt laga.",
+      "callouts": [
+        { "label": "100+ YEARS", "color": "coral", "from": [240, 320], "to": [410, 470] },
+        { "label": "2-STAGE BUILD", "color": "gold", "from": [820, 320], "to": [660, 470] }
+      ]
+    },
+    {
+      "index": 5,
+      "topicPill": "OPSC HISTORY",
+      "heroMode": "image",
+      "heroAsset": "./assets/2.png",
+      "visualCue": "Custom Nilachakra & Flag PNG with timeline node 1230 CE completion glow",
+      "text_devanagari": "आखिरकार बारह सौ तीस ईसवी के आसपास राजा अनंगभीम देव तृतीय ने इसे पूरा और प्रतिष्ठित करवाया।",
+      "text_caption": "Aakhirkar 1230 CE ke aas-paas raja Anangabhima Deva III ne ise poora aur pratishthit karwaya.",
+      "callouts": [
+        { "label": "~1230 CE", "color": "mint", "from": [240, 320], "to": [400, 430] },
+        { "label": "CONSECRATED", "color": "gold", "from": [820, 320], "to": [650, 430] }
+      ]
+    },
+    {
+      "index": 6,
+      "topicPill": "OPSC HISTORY",
+      "heroMode": "svg",
+      "visualCue": "Side-by-side compare-grid cards contrasting Who Started vs Who Completed",
+      "text_devanagari": "तो एग्ज़ाम के लिए सीधा फर्क याद रखिए। शुरू करने वाले चोडगंगा देव, और पूरा करने वाले अनंगभीम देव तृतीय।",
+      "text_caption": "To exam ke liye seedha farq yaad rakhiye. Shuru karne wale Chodaganga Deva, aur poora karne wale Anangabhima Deva III.",
+      "compareCards": [
+        {
+          "badge": "STARTED ~1112 CE",
+          "title": "Chodaganga Deva",
+          "desc": "Foundation & Stage 1 construction"
+        },
+        {
+          "badge": "COMPLETED ~1230 CE",
+          "title": "Anangabhima Deva III",
+          "desc": "Completion & consecration"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "topicPill": "OPSC HISTORY",
+      "heroMode": "image",
+      "heroAsset": "./assets/3.png",
+      "visualCue": "Rauta concept diagram with custom Lord Jagannath PNG at apex and authority line to king",
+      "text_devanagari": "यहीं से एक बड़ा राजनीतिक सिद्धांत जुड़ा, राउत परंपरा। अनंगभीम देव तृतीय ने खुद को सम्राट नहीं, बल्कि भगवान जगन्नाथ का राउत, यानी प्रतिनिधि घोषित किया।",
+      "text_caption": "Yahin se ek bada rajneetik siddhant juda, Rauta parampara. Anangabhima Deva III ne khud ko samrat nahi, balki Bhagwan Jagannath ka Rauta, yani pratinidhi ghoshit kiya.",
+      "callouts": [
+        { "label": "RAUTA CONCEPT", "color": "gold", "from": [240, 310], "to": [410, 460] },
+        { "label": "DEITY'S DEPUTY", "color": "cyan", "from": [820, 310], "to": [660, 460] }
+      ]
+    },
+    {
+      "index": 8,
+      "topicPill": "OPSC HISTORY",
+      "heroMode": "svg",
+      "visualCue": "Hierarchy pulse showing Sovereignty = Jagannath and Administration = King as servant",
+      "text_devanagari": "इसका मतलब था कि राज्य की असली सत्ता भगवान जगन्नाथ की है, और राजा बस उनके सेवक के रूप में शासन करता है।",
+      "text_caption": "Iska matlab tha ki rajya ki asli satta Bhagwan Jagannath ki hai, aur raja bas unke sewak ke roop mein shasan karta hai.",
+      "callouts": [
+        { "label": "SOVEREIGN POWER", "color": "gold", "from": [240, 310], "to": [400, 440] },
+        { "label": "KING = SERVANT", "color": "coral", "from": [820, 310], "to": [660, 560] }
+      ]
+    },
+    {
+      "index": 9,
+      "topicPill": "OPSC HISTORY",
+      "heroMode": "svg",
+      "visualCue": "Ending binary-choice CTA quiz card driving A vs B comments",
+      "text_devanagari": "अब आपका टेस्ट। पुरी मंदिर का निर्माण शुरू करने वाले राजा कौन थे? ऑप्शन ए, चोडगंगा देव। ऑप्शन बी, अनंगभीम देव तृतीय। कमेंट में ए या बी लिखिए।",
+      "text_caption": "Ab aapka test. Puri temple ka STARTING ruler kaun tha? A: Chodaganga Deva ya B: Anangabhima Deva III. Comment mein A ya B likhiye.",
+      "ctaBinary": {
+        "question": "Puri temple ka STARTING ruler kaun tha?",
+        "optionA": "Chodaganga Deva",
+        "optionB": "Anangabhima Deva III",
+        "hint": "COMMENT A YA B"
+      }
+    }
+  ]
+}

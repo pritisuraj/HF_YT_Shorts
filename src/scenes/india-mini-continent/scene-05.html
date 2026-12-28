@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 05 — Tectonic Plate (Tick 1)</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="5" data-duration="9.13">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 5 • SCORE CARD #1</span>
+    <span class="count"><b>05</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Indian plate colliding with Eurasian plate to form Himalayas">
+      <defs>
+        <radialGradient id="s5g"><stop stop-color="#F97316" stop-opacity=".28"/><stop offset="1" stop-color="#0B1320" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="540" cy="700" r="390" fill="url(#s5g)"/>
+      <!-- Header Score Pill -->
+      <g id="s5-hdr" class="pop">
+        <rect x="270" y="380" width="540" height="80" rx="40" fill="#1D2E47" stroke="#10B981" stroke-width="4"/>
+        <text x="540" y="431" font-size="31" font-weight="800" fill="#10B981" text-anchor="middle">1 / 5  •  TECTONIC PLATE</text>
+      </g>
+      <!-- Rising Himalayas -->
+      <g id="s5-mtn" class="pop">
+        <path d="M350 740 L460 546 L538 666 L612 528 L732 740 Z" fill="#475569" stroke="#F8FAFC" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M460 546 L422 612 L456 598 L478 622 L494 600 Z" fill="#F8FAFC"/>
+        <path d="M612 528 L576 598 L608 584 L628 608 L646 588 Z" fill="#F8FAFC"/>
+        <text x="540" y="510" font-size="30" font-weight="900" fill="#F8FAFC" text-anchor="middle">HIMALAYAS RISE!</text>
+      </g>
+      <!-- Left: Eurasian Plate -->
+      <g id="s5-eurasia" class="pop">
+        <rect x="78" y="726" width="430" height="174" rx="28" fill="#1D2E47" stroke="#38BDF8" stroke-width="5"/>
+        <text x="293" y="804" font-size="36" font-weight="900" fill="#38BDF8" text-anchor="middle">EURASIAN PLATE</text>
+        <text x="293" y="852" font-size="25" font-weight="700" fill="#94A3B8" text-anchor="middle">Huge Northern Landmass</text>
+      </g>
+      <!-- Right: Indian Plate -->
+      <g id="s5-india" class="pop">
+        <rect x="572" y="726" width="430" height="174" rx="28" fill="#431407" stroke="#F97316" stroke-width="5"/>
+        <text x="787" y="804" font-size="36" font-weight="900" fill="#F97316" text-anchor="middle">INDIAN PLATE</text>
+        <text x="787" y="852" font-size="25" font-weight="700" fill="#FDBA74" text-anchor="middle">Apni Alag Plate!</text>
+      </g>
+      <!-- Collision Arrows -->
+      <g id="s5-arr" class="pop">
+        <path d="M430 936 L508 936" stroke="#38BDF8" stroke-width="9" stroke-linecap="round"/>
+        <path d="M484 912 L516 936 L484 960" fill="none" stroke="#38BDF8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M650 936 L572 936" stroke="#F97316" stroke-width="9" stroke-linecap="round"/>
+        <path d="M596 912 L564 936 L596 960" fill="none" stroke="#F97316" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Emerald TICK 1 Stamp -->
+      <g id="s5-tick" class="pop">
+        <rect x="250" y="998" width="580" height="92" rx="46" fill="#10B981" stroke="#F8FAFC" stroke-width="4"/>
+        <text x="540" y="1056" font-size="36" font-weight="900" fill="#0B1320" text-anchor="middle">✓  PEHLA TICK PAKKA!</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">POINT 1 • CHECK!</div>
+    <div class="caption s">India apni alag <span class="a">Indian Plate</span> par hai — Eurasian Plate se takrai aur <span class="m">Himalayas</span> khade hue!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-05"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("india-scene-05", 9.13, function (tl) {
+    tl.from("#s5-hdr", { y: -32, opacity: 0, duration: .42, ease: "power3.out" }, .08)
+      .from("#s5-eurasia", { x: -90, opacity: 0, duration: .6, ease: "power3.out" }, .35)
+      .from("#s5-india", { x: 90, opacity: 0, duration: .6, ease: "power3.out" }, .55)
+      .from("#s5-arr", { opacity: 0, scale: .8, duration: .45, ease: "back.out(1.8)" }, 1.15)
+      .to("#s5-eurasia", { x: 32, duration: .7, ease: "power2.inOut" }, 1.75)
+      .to("#s5-india", { x: -32, duration: .7, ease: "power2.inOut" }, 1.75)
+      .from("#s5-mtn", { scaleY: 0, transformOrigin: "bottom center", opacity: 0, duration: .7, ease: "back.out(1.5)" }, 2.3)
+      .from("#s5-tick", { scale: .5, opacity: 0, duration: .52, ease: "back.out(2.1)" }, 3.4)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .18);
+  });
+</script>
+</body>
+</html>

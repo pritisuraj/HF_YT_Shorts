@@ -1,0 +1,99 @@
+{
+  "topic": "indian-monsoon",
+  "title": "Indian Monsoon: Science of the Rain",
+  "language": "hi-IN",
+  "target_duration_sec": [
+    110,
+    130
+  ],
+  "theme": "storm-cloud-electric-rain",
+  "palette": {
+    "ground": "#0A1417",
+    "groundInner": "#12262B",
+    "surface": "#193238",
+    "border": "#2B4D56",
+    "grid": "#1E3B42",
+    "ink": "#F8FAFC",
+    "accent": "#60A5FA",
+    "accent2": "#FBBF24",
+    "glow": "#93C5FD",
+    "active": "#34D399",
+    "muted": "#94A3B8"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "text_devanagari": "हर साल जून आते ही पूरे इंडिया में अचानक इतना पानी कहाँ से आ जाता है? ये जादू नहीं, प्योर साइंस है — इंडियन मॉनसून!",
+      "text_caption": "Har saal June aate hi poore India mein achanak itna paani kahan se aa jata hai? Ye jaadu nahi, pure science hai - Indian Monsoon!",
+      "visual": "Stylized flat-vector map of India with glowing electric-blue South-West monsoon wind arrows sweeping up from the Indian Ocean toward dark rain clouds and the Himalayan barrier."
+    },
+    {
+      "index": 2,
+      "text_devanagari": "मई-जून की तेज़ गर्मी में इंडिया की ज़मीन, आसपास के समंदर से बहुत जल्दी गर्म हो जाती है।",
+      "text_caption": "May-June ki tez garmi mein India ki zameen, aaspaas ke samundar se bahut jaldi garam ho jati hai.",
+      "visual": "Split sun-vs-ocean heating diagram showing bright amber sun rays warming Northern India land faster than the cooler blue Indian Ocean."
+    },
+    {
+      "index": 3,
+      "text_devanagari": "इसे गरम तवे जैसा समझिए! गरम हवा हल्की होकर ऊपर उठती है, तो ज़मीन पर लो प्रेशर और ठंडे समंदर पर हाई प्रेशर बन जाता है।",
+      "text_caption": "Ise garam tave jaisa samjhiye! Garam hawa halki hokar upar uthti hai, to zameen par Low Pressure aur thande samundar par High Pressure ban jata hai.",
+      "visual": "Simple hot-pan analogy icon beside a land/ocean cross-section: rising amber warm air forming a LOW PRESSURE pill over land while a blue HIGH PRESSURE pill sits over cool water."
+    },
+    {
+      "index": 4,
+      "text_devanagari": "हवा का सिंपल रूल है — वह हमेशा हाई प्रेशर से लो प्रेशर की तरफ़ भागती है, जैसे नेचुरल वैक्यूम खींच रहा हो!",
+      "text_caption": "Hawa ka simple rule hai - woh hamesha High Pressure se Low Pressure ki taraf bhagti hai, jaise natural vacuum kheench raha ho!",
+      "visual": "Bold animated directional wind arrows rushing smoothly from the blue High Pressure zone toward the amber Low Pressure vacuum zone."
+    },
+    {
+      "index": 5,
+      "text_devanagari": "इसलिए साउथ-वेस्ट मॉनसून हवाएँ, इंडियन ओशन से भर-भर कर नमी और पानी की भाप उठाकर इंडिया की तरफ़ चल पड़ती हैं।",
+      "text_caption": "Isliye South-West Monsoon hawayein, Indian Ocean se bhar-bhar kar nami aur paani ki bhaap uthakar India ki taraf chal padti hain.",
+      "visual": "Curved South-West monsoon wind ribbons picking up glowing moisture droplet icons over the Indian Ocean and moving northeast toward India."
+    },
+    {
+      "index": 6,
+      "text_devanagari": "इंडिया के साउथ टिप से टकराते ही ये दो ब्रांचेज़ में बँट जाती हैं — अरेबियन सी और बे ऑफ़ बंगाल ब्रांच!",
+      "text_caption": "India ke south tip se takrate hi ye do branches mein bant jati hain - Arabian Sea aur Bay of Bengal branch!",
+      "visual": "Map view showing a single thick SW wind arrow splitting cleanly at India's southern tip into two labeled glowing blue branches."
+    },
+    {
+      "index": 7,
+      "text_devanagari": "अरेबियन सी ब्रांच केरल कोस्ट से एंट्री मारती है और ऊँचे वेस्टर्न घाट्स से टकराकर भारी बारिश बरसाती है।",
+      "text_caption": "Arabian Sea branch Kerala coast se entry maarti hai aur oonche Western Ghats se takrakar bhaari barish barsati hai.",
+      "visual": "Cross-section of moist clouds hitting the steep Western Ghats ridge near Kerala, rising, darkening, and releasing crisp emerald-and-blue rainfall."
+    },
+    {
+      "index": 8,
+      "text_devanagari": "बे ऑफ़ बंगाल ब्रांच नॉर्थ-ईस्ट में जाकर मौसिनराम और चेरापूंजी में दुनिया की सबसे ज़्यादा बारिश लाती है।",
+      "text_caption": "Bay of Bengal branch North-East mein jaakar Mawsynram aur Cherrapunji mein duniya ki sabse zyada barish laati hai.",
+      "visual": "Eastern India map zoom with thick rain clouds funnelling into glowing emerald North-East hills marked Mawsynram / Cherrapunji with heavy raindrop bars."
+    },
+    {
+      "index": 9,
+      "text_devanagari": "अब आता है हिमालय का हीरो रोल! ये भारी बादल हिमालय की दीवार से टकराकर वापस मुड़ते हैं और पूरे नॉर्थ इंडिया को भिगो देते हैं।",
+      "text_caption": "Ab aata hai Himalayas ka hero role! Ye bhaari baadal Himalayas ki deewar se takrakar wapas mudte hain aur poore North India ko bhigo dete hain.",
+      "visual": "Towering flat-vector Himalayan barrier wall deflecting rain clouds westward across the Northern Plains, lighting up the region in fresh rain emerald."
+    },
+    {
+      "index": 10,
+      "text_devanagari": "सोचिए, अगर हिमालय न होता, तो ये सारे बादल बिना रुके सीधा एशिया की तरफ़ निकल जाते!",
+      "text_caption": "Sochiye, agar Himalayas na hota, to ye saare baadal bina ruke seedha Asia ki taraf nikal jaate!",
+      "visual": "Dashed ghosted outline of missing Himalayas with rain cloud arrows drifting past India northward into dry Asia."
+    },
+    {
+      "index": 11,
+      "text_devanagari": "अक्टूबर-नवंबर में खेल उल्टा होता है! ज़मीन जल्दी ठंडी होती है और हवाएँ वापस समंदर की ओर मुड़ती हैं — ये नॉर्थ-ईस्ट मॉनसून तमिलनाडु कोस्ट पर बारिश लाता है!",
+      "text_caption": "October-November mein khel ulta hota hai! Zameen jaldi thandi hoti hai aur hawayein wapas samundar ki aur mudti hain - ye North-East Monsoon Tamil Nadu coast par barish laata hai!",
+      "visual": "Reversed wind arrows moving northeast-to-southwest off cooling land over the Bay of Bengal and delivering rainfall onto the glowing Tamil Nadu coast."
+    },
+    {
+      "index": 12,
+      "text_devanagari": "तो इंडियन मॉनसून मतलब — गर्मी का लो प्रेशर, समंदर की नमी, और हिमालय की दीवार! आपके शहर में सबसे ज़्यादा बारिश किस महीने में होती है? कमेंट में बताएँ और फ़ॉलो करें!",
+      "text_caption": "To Indian Monsoon matlab - garmi ka low pressure, samundar ki nami, aur Himalayas ki deewar! Aapke shehar mein sabse zyada barish kis mahine mein hoti hai? Comment mein batayein aur follow karein!",
+      "visual": "Clean summary frame combining three glowing pill icons (Low Pressure, Sea Moisture, Himalayas Wall) above India's monsoon map with comment and follow callout badges."
+    }
+  ],
+  "text_devanagari": "हर साल जून आते ही पूरे इंडिया में अचानक इतना पानी कहाँ से आ जाता है? ये जादू नहीं, प्योर साइंस है — इंडियन मॉनसून! मई-जून की तेज़ गर्मी में इंडिया की ज़मीन, आसपास के समंदर से बहुत जल्दी गर्म हो जाती है। इसे गरम तवे जैसा समझिए! गरम हवा हल्की होकर ऊपर उठती है, तो ज़मीन पर लो प्रेशर और ठंडे समंदर पर हाई प्रेशर बन जाता है। हवा का सिंपल रूल है — वह हमेशा हाई प्रेशर से लो प्रेशर की तरफ़ भागती है, जैसे नेचुरल वैक्यूम खींच रहा हो! इसलिए साउथ-वेस्ट मॉनसून हवाएँ, इंडियन ओशन से भर-भर कर नमी और पानी की भाप उठाकर इंडिया की तरफ़ चल पड़ती हैं। इंडिया के साउथ टिप से टकराते ही ये दो ब्रांचेज़ में बँट जाती हैं — अरेबियन सी और बे ऑफ़ बंगाल ब्रांच! अरेबियन सी ब्रांच केरल कोस्ट से एंट्री मारती है और ऊँचे वेस्टर्न घाट्स से टकराकर भारी बारिश बरसाती है। बे ऑफ़ बंगाल ब्रांच नॉर्थ-ईस्ट में जाकर मौसिनराम और चेरापूंजी में दुनिया की सबसे ज़्यादा बारिश लाती है। अब आता है हिमालय का हीरो रोल! ये भारी बादल हिमालय की दीवार से टकराकर वापस मुड़ते हैं और पूरे नॉर्थ इंडिया को भिगो देते हैं। सोचिए, अगर हिमालय न होता, तो ये सारे बादल बिना रुके सीधा एशिया की तरफ़ निकल जाते! अक्टूबर-नवंबर में खेल उल्टा होता है! ज़मीन जल्दी ठंडी होती है और हवाएँ वापस समंदर की ओर मुड़ती हैं — ये नॉर्थ-ईस्ट मॉनसून तमिलनाडु कोस्ट पर बारिश लाता है! तो इंडियन मॉनसून मतलब — गर्मी का लो प्रेशर, समंदर की नमी, और हिमालय की दीवार! आपके शहर में सबसे ज़्यादा बारिश किस महीने में होती है? कमेंट में बताएँ और फ़ॉलो करें!",
+  "text_caption": "Har saal June aate hi poore India mein achanak itna paani kahan se aa jata hai? Ye jaadu nahi, pure science hai - Indian Monsoon! May-June ki tez garmi mein India ki zameen, aaspaas ke samundar se bahut jaldi garam ho jati hai. Ise garam tave jaisa samjhiye! Garam hawa halki hokar upar uthti hai, to zameen par Low Pressure aur thande samundar par High Pressure ban jata hai. Hawa ka simple rule hai - woh hamesha High Pressure se Low Pressure ki taraf bhagti hai, jaise natural vacuum kheench raha ho! Isliye South-West Monsoon hawayein, Indian Ocean se bhar-bhar kar nami aur paani ki bhaap uthakar India ki taraf chal padti hain. India ke south tip se takrate hi ye do branches mein bant jati hain - Arabian Sea aur Bay of Bengal branch! Arabian Sea branch Kerala coast se entry maarti hai aur oonche Western Ghats se takrakar bhaari barish barsati hai. Bay of Bengal branch North-East mein jaakar Mawsynram aur Cherrapunji mein duniya ki sabse zyada barish laati hai. Ab aata hai Himalayas ka hero role! Ye bhaari baadal Himalayas ki deewar se takrakar wapas mudte hain aur poore North India ko bhigo dete hain. Sochiye, agar Himalayas na hota, to ye saare baadal bina ruke seedha Asia ki taraf nikal jaate! October-November mein khel ulta hota hai! Zameen jaldi thandi hoti hai aur hawayein wapas samundar ki aur mudti hain - ye North-East Monsoon Tamil Nadu coast par barish laata hai! To Indian Monsoon matlab - garmi ka low pressure, samundar ki nami, aur Himalayas ki deewar! Aapke shehar mein sabse zyada barish kis mahine mein hoti hai? Comment mein batayein aur follow karein!"
+}

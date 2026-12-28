@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Pangaea Story — Thumbnail</title>
+<style>
+  :root {
+    --ground: #0E1117;
+    --ground-inner: #19202B;
+    --surface: #212936;
+    --border: #323E50;
+    --ink: #F8FAFC;
+    --muted: #94A3B8;
+    --coral: #FF7A59;
+    --magma: #F97316;
+    --teal: #2DD4BF;
+    --gold: #FACC15;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    background: radial-gradient(circle at 50% 42%, var(--ground-inner) 0%, var(--ground) 80%);
+    font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif;
+    color: var(--ink);
+  }
+  .stage {
+    position: relative; width: 1080px; height: 1920px;
+    padding: 88px 72px 76px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .glow-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(760px 640px at 50% 46%, rgba(255, 122, 89, .24) 0%, transparent 66%),
+      radial-gradient(600px 560px at 14% 24%, rgba(45, 212, 191, .18) 0%, transparent 64%),
+      radial-gradient(560px 520px at 86% 78%, rgba(250, 204, 21, .14) 0%, transparent 64%);
+  }
+  .bathy {
+    position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: .28; pointer-events: none;
+  }
+  .content {
+    position: relative; z-index: 2;
+    height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 18px 34px; border-radius: 999px;
+    background: var(--surface);
+    border: 3px solid rgba(255, 122, 89, .78);
+    font-size: 27px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--coral);
+    box-shadow: 0 0 40px rgba(249, 115, 22, .28);
+  }
+  .badge-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--gold); box-shadow: 0 0 16px var(--gold);
+  }
+  .time-pill {
+    padding: 18px 30px; border-radius: 999px;
+    background: var(--gold); color: var(--ground);
+    font-size: 27px; font-weight: 900; letter-spacing: .08em;
+    box-shadow: 0 0 36px rgba(250, 204, 21, .45);
+  }
+  .hero-title-block { text-align: center; margin-top: 20px; }
+  .eyebrow {
+    font-size: 30px; font-weight: 800; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 132px; line-height: 0.96; font-weight: 900;
+    letter-spacing: -0.04em; color: var(--coral);
+    text-shadow: 0 10px 0 #431407, 0 0 70px rgba(249, 115, 22, .45);
+  }
+  .subtitle {
+    margin-top: 16px;
+    font-size: 56px; line-height: 1.08; font-weight: 800;
+    color: var(--ink); letter-spacing: -0.02em;
+  }
+  .subtitle .g { color: var(--gold); }
+  .art-box {
+    position: relative; margin: 22px auto;
+    width: 936px; height: 790px; border-radius: 60px;
+    background: linear-gradient(165deg, rgba(33, 41, 54, .95) 0%, rgba(14, 17, 23, .97) 100%);
+    border: 3px solid var(--border);
+    box-shadow: 0 34px 90px rgba(0, 0, 0, .65);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .float-pill {
+    position: absolute; padding: 16px 28px; border-radius: 999px;
+    background: var(--ground-inner); font-size: 26px; font-weight: 800;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .5);
+    letter-spacing: .06em;
+  }
+  .fp1 { top: 44px; left: 38px; border: 3px solid var(--teal); color: var(--teal); transform: rotate(-3deg); }
+  .fp2 { top: 52px; right: 38px; border: 3px solid var(--gold); color: var(--gold); transform: rotate(3deg); }
+  .bottom-row { display: flex; gap: 20px; align-items: stretch; }
+  .step-card {
+    flex: 1; padding: 26px 18px; border-radius: 30px;
+    background: var(--surface); border: 2.5px solid var(--border);
+    text-align: center;
+  }
+  .step-num {
+    font-size: 23px; font-weight: 800; letter-spacing: .14em;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .step-name { font-size: 34px; font-weight: 900; color: var(--ink); }
+  .s1 { border-color: var(--coral); } .s1 .step-num { color: var(--coral); }
+  .s2 { border-color: var(--teal); } .s2 .step-num { color: var(--teal); }
+  .s3 { border-color: var(--gold); } .s3 .step-num { color: var(--gold); }
+  .footer-line {
+    text-align: center; font-size: 28px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin-top: 22px;
+  }
+  .footer-line b { color: var(--coral); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="glow-bg"></div>
+    <svg class="bathy" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="540" cy="960" r="760" stroke="#2DD4BF" stroke-width="1.5" stroke-dasharray="12 16"/>
+      <circle cx="540" cy="960" r="610" stroke="#2DD4BF" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="540" cy="960" r="460" stroke="#F8FAFC" stroke-width="1" stroke-dasharray="6 12" opacity="0.5"/>
+    </svg>
+    <div class="content">
+      <div class="top">
+        <div class="badge"><span class="badge-dot"></span>Class 10 Geography Atlas</div>
+        <div class="time-pill">25 CRORE YEARS</div>
+      </div>
+
+      <div class="hero-title-block">
+        <div class="eyebrow">Jab Duniya Ek Thi</div>
+        <h1>PANGAEA</h1>
+        <div class="subtitle">1 Landmass se <span class="g">7 Continents</span> Kaise Bane?</div>
+      </div>
+
+      <div class="art-box">
+        <div class="float-pill fp1">≈ PANTHALASSA</div>
+        <div class="float-pill fp2">⚡ GREAT SPLIT</div>
+        <svg viewBox="0 0 840 720" width="840" height="720" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="og" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.34"/>
+              <stop offset="65%" stop-color="#0F766E" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#0E1117" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="disc" cx="44%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#1E3A4C"/>
+              <stop offset="70%" stop-color="#122130"/>
+              <stop offset="100%" stop-color="#0B111A"/>
+            </radialGradient>
+            <linearGradient id="ln" x1="250" y1="150" x2="590" y2="380" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF9A7A"/>
+              <stop offset="55%" stop-color="#FF7A59"/>
+              <stop offset="100%" stop-color="#EA580C"/>
+            </linearGradient>
+            <linearGradient id="ls" x1="260" y1="360" x2="560" y2="620" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF7A59"/>
+              <stop offset="60%" stop-color="#F97316"/>
+              <stop offset="100%" stop-color="#FB7185"/>
+            </linearGradient>
+            <filter id="mg" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="420" cy="360" r="320" fill="url(#og)"/>
+          <circle cx="420" cy="360" r="286" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="2.5" stroke-dasharray="10 14"/>
+          <circle cx="420" cy="360" r="252" fill="url(#disc)" stroke="#2DD4BF" stroke-width="4.5"/>
+          <ellipse cx="420" cy="360" rx="246" ry="86" stroke="#2DD4BF" stroke-opacity="0.22" stroke-width="2"/>
+          <ellipse cx="420" cy="360" rx="126" ry="248" stroke="#2DD4BF" stroke-opacity="0.16" stroke-width="1.5"/>
+          <!-- Laurasia -->
+          <path d="M292 196 L338 164 L412 154 L498 170 L558 210 L590 264 L570 312 L526 330 L472 318 L432 338 L380 316 L330 338 L274 318 L250 272 L264 226 Z"
+                fill="url(#ln)" stroke="#F8FAFC" stroke-width="5.5" stroke-linejoin="round"/>
+          <!-- Glowing Rift -->
+          <g filter="url(#mg)">
+            <path d="M234 346 L284 364 L336 374 L386 352 L440 380 L494 360 L544 372 L600 340"
+                  stroke="#F97316" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M234 346 L284 364 L336 374 L386 352 L440 380 L494 360 L544 372 L600 340"
+                  stroke="#FACC15" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <!-- Gondwanaland -->
+          <path d="M276 392 L336 402 L378 380 L432 408 L492 386 L540 402 L530 464 L494 522 L442 568 L376 578 L316 546 L284 494 L292 438 Z"
+                fill="url(#ls)" stroke="#F8FAFC" stroke-width="5.5" stroke-linejoin="round"/>
+          <!-- India glowing marker -->
+          <circle cx="464" cy="466" r="14" fill="#FACC15" stroke="#0E1117" stroke-width="3.5"/>
+          <text x="420" y="256" font-size="30" font-weight="900" text-anchor="middle" fill="#0E1117" letter-spacing="2">LAURASIA</text>
+          <text x="410" y="518" font-size="25" font-weight="900" text-anchor="middle" fill="#0E1117" letter-spacing="1.5">GONDWANA</text>
+        </svg>
+      </div>
+
+      <div>
+        <div class="bottom-row">
+          <div class="step-card s1">
+            <div class="step-num">20 Cr Years</div>
+            <div class="step-name">The Split</div>
+          </div>
+          <div class="step-card s2">
+            <div class="step-num">Twist</div>
+            <div class="step-name">India Drift</div>
+          </div>
+          <div class="step-card s3">
+            <div class="step-num">Proof</div>
+            <div class="step-name">Fossils</div>
+          </div>
+        </div>
+        <div class="footer-line">Laurasia · Gondwanaland · Tethys Sea · <b>Himalayas</b></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

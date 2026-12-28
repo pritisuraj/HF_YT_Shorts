@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 09 — India Drift & Himalayas</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="9" data-duration="10.06">
+  <div class="sky"></div>
+  <svg class="bathy" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="540" cy="760" r="720" stroke="#FACC15" stroke-width="1.2" stroke-dasharray="10 14" opacity=".45"/>
+    <circle cx="540" cy="760" r="520" stroke="#2DD4BF" stroke-width="1.2" opacity=".5"/>
+  </svg>
+  <div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 9 • INDIA CONNECTION TWIST</span>
+    <span class="count"><b>09</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Eurasia top massive block -->
+      <g id="s9-eurasia">
+        <path d="M110 132 L970 132 L970 302 Q760 338 540 318 Q320 302 110 326 Z"
+              fill="#2B3546" stroke="#F8FAFC" stroke-width="5"/>
+        <text x="540" y="218" font-size="38" font-weight="900" text-anchor="middle" fill="#94A3B8" letter-spacing="4">EURASIA PLATE</text>
+      </g>
+
+      <!-- Rising Himalayas Snow Peaks (appear on impact) -->
+      <g id="s9-him" class="pop">
+        <path d="M350 322 L430 226 L496 300 L562 204 L636 298 L700 236 L760 322 Z"
+              fill="#94A3B8" stroke="#F8FAFC" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M430 226 L402 262 L430 254 L452 266 Z" fill="#F8FAFC"/>
+        <path d="M562 204 L530 248 L562 238 L592 252 Z" fill="#F8FAFC"/>
+        <path d="M700 236 L678 266 L700 258 L722 270 Z" fill="#F8FAFC"/>
+        <rect x="380" y="102" width="320" height="58" rx="29" fill="#0E1117" stroke="#FACC15" stroke-width="3"/>
+        <text x="540" y="140" font-size="25" font-weight="900" text-anchor="middle" fill="#FACC15" letter-spacing="2">▲ HIMALAYAS</text>
+      </g>
+
+      <!-- Dashed Drift Path -->
+      <g id="s9-trail" stroke="#FACC15" stroke-width="6" stroke-dasharray="16 14" stroke-linecap="round">
+        <path d="M342 738 Q480 610 538 446" fill="none"/>
+        <polygon points="546,422 520,450 554,458" fill="#FACC15"/>
+      </g>
+
+      <!-- Old Gondwana Origin (Bottom Left) -->
+      <g id="s9-origin" transform="translate(110, 686)">
+        <rect width="262" height="148" rx="34" fill="#1C2432" stroke="#FB7185" stroke-width="3.5" stroke-dasharray="10 8"/>
+        <text x="131" y="66" font-size="23" font-weight="800" text-anchor="middle" fill="#FB7185">AFRICA /</text>
+        <text x="131" y="102" font-size="23" font-weight="800" text-anchor="middle" fill="#FB7185">ANTARCTICA</text>
+      </g>
+
+      <!-- Traveling India Piece -->
+      <g id="s9-india" class="pop" transform="translate(454, 466)">
+        <path d="M86 0 L132 36 L172 68 L142 128 L108 188 L82 216 L54 166 L26 106 L0 64 L44 36 Z"
+              fill="#FF7A59" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+        <text x="86" y="106" font-size="26" font-weight="900" text-anchor="middle" fill="#0E1117">INDIA</text>
+      </g>
+
+      <!-- Mini Labels -->
+      <g id="s9-lbl1" class="pop" transform="translate(690, 560)">
+        <rect width="286" height="66" rx="33" fill="#212936" stroke="#2DD4BF" stroke-width="3"/>
+        <text x="143" y="42" font-size="23" font-weight="800" text-anchor="middle" fill="#2DD4BF">NORTHWARD DRIFT ↑</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">MINI TWIST: INDIA</div>
+    <div class="caption">Yahan hai asli twist! <span class="g">India</span> ka tukda Africa aur Antarctica se alag hokar north badha, Eurasia se takraya, aur <span class="a">Himalayas</span> khade hue!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-09"></b></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("pangaea-scene-09", 10.06, function (tl) {
+    tl.from("#s9-eurasia", { y: -40, opacity: 0, duration: .5, ease: "power2.out" }, .1)
+      .from("#s9-origin", { scale: .8, opacity: 0, duration: .45, ease: "back.out(1.6)" }, .35)
+      .from("#s9-trail", { opacity: 0, duration: .5 }, .7)
+      .fromTo("#s9-india", { x: -180, y: 200, scale: .85, opacity: 0 }, { x: 0, y: -140, scale: 1, opacity: 1, duration: 3.4, ease: "power2.inOut" }, .9)
+      .from("#s9-lbl1", { x: 40, opacity: 0, duration: .45, ease: "back.out(1.7)" }, 1.9)
+      .from("#s9-him", { scaleY: 0, opacity: 0, duration: .65, ease: "back.out(2)", transformOrigin: "540px 322px" }, 4.25)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .1)
+      .from(".caption", { y: 30, opacity: 0, duration: .45, ease: "power3.out" }, .18)
+      .to("#s9-him", { y: -8, duration: 1.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.5);
+  });
+</script>
+</body>
+</html>

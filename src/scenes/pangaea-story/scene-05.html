@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 05 — Floating on Hot Mantle</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="5" data-duration="8.68">
+  <div class="sky"></div>
+  <svg class="bathy" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-40 940 Q270 860 540 940 T1120 920" stroke="#F97316" stroke-width="1.5" opacity=".6"/>
+    <path d="M-40 1060 Q320 980 620 1060 T1120 1020" stroke="#FACC15" stroke-width="1.2" stroke-dasharray="10 14"/>
+  </svg>
+  <div class="dots"></div>
+  <div class="blob b1"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 5 • GARAM MANTLE</span>
+    <span class="count"><b>05</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="s5mantle" x1="0" y1="450" x2="0" y2="820" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FACC15"/>
+          <stop offset="28%" stop-color="#F97316"/>
+          <stop offset="72%" stop-color="#DC2626"/>
+          <stop offset="100%" stop-color="#7F1D1D"/>
+        </linearGradient>
+        <clipPath id="s5card">
+          <rect x="94" y="180" width="892" height="630" rx="52"/>
+        </clipPath>
+      </defs>
+
+      <!-- Cutaway Card Container -->
+      <rect x="94" y="180" width="892" height="630" rx="52" fill="#182230" stroke="#323E50" stroke-width="4"/>
+      <g clip-path="url(#s5card)">
+        <!-- Deep Abyssal Sky / Water top -->
+        <rect x="94" y="180" width="892" height="270" fill="#132534"/>
+        <!-- Molten Mantle Layer -->
+        <rect x="94" y="450" width="892" height="360" fill="url(#s5mantle)"/>
+        <!-- Wavy Magma Top Surface -->
+        <path d="M94 450 Q210 426 320 450 T540 450 T760 450 T986 450 L986 490 L94 490 Z" fill="#FACC15" opacity=".75"/>
+
+        <!-- Convection Current Loops -->
+        <g id="s5-conv" stroke="#FEF08A" stroke-width="6" stroke-linecap="round" fill="none" opacity=".88">
+          <path d="M240 690 C240 550, 380 540, 440 570"/>
+          <polygon points="454,578 430,578 441,556" fill="#FEF08A"/>
+          <path d="M440 690 C440 740, 260 745, 240 690" stroke-dasharray="14 12"/>
+          <path d="M840 690 C840 550, 700 540, 640 570"/>
+          <polygon points="626,578 650,578 639,556" fill="#FEF08A"/>
+          <path d="M640 690 C640 740, 820 745, 840 690" stroke-dasharray="14 12"/>
+          <!-- Rising magma plume in middle -->
+          <path d="M540 760 L540 500" stroke="#FFFFFF" stroke-width="8" stroke-dasharray="16 14"/>
+          <polygon points="540,478 522,510 558,510" fill="#FFFFFF"/>
+        </g>
+
+        <!-- Floating Tectonic Plate Left -->
+        <g id="s5-left" class="pop">
+          <rect x="138" y="346" width="356" height="106" rx="22" fill="#212936" stroke="#F8FAFC" stroke-width="5"/>
+          <rect x="172" y="318" width="276" height="32" rx="14" fill="#FF7A59" stroke="#F8FAFC" stroke-width="4"/>
+          <text x="316" y="410" font-size="25" font-weight="900" text-anchor="middle" fill="#F8FAFC" letter-spacing="1.5">← PLATE A</text>
+        </g>
+        <!-- Floating Tectonic Plate Right -->
+        <g id="s5-right" class="pop">
+          <rect x="586" y="346" width="356" height="106" rx="22" fill="#212936" stroke="#F8FAFC" stroke-width="5"/>
+          <rect x="632" y="318" width="268" height="32" rx="14" fill="#FF7A59" stroke="#F8FAFC" stroke-width="4"/>
+          <text x="764" y="410" font-size="25" font-weight="900" text-anchor="middle" fill="#F8FAFC" letter-spacing="1.5">PLATE B →</text>
+        </g>
+
+        <!-- Layer Label inside Mantle -->
+        <text x="540" y="772" font-size="26" font-weight="900" text-anchor="middle" fill="#FEF08A" letter-spacing="3">GARAM &amp; PIGHLA MANTLE</text>
+      </g>
+
+      <!-- Top Floating Analogy Pill -->
+      <g id="s5-analogy" class="pop" transform="translate(216, 82)">
+        <rect width="648" height="72" rx="36" fill="#212936" stroke="#2DD4BF" stroke-width="3"/>
+        <text x="324" y="46" font-size="26" font-weight="800" text-anchor="middle" fill="#2DD4BF" letter-spacing="1.4">Jaise garam paani par barf ke tukde!</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">MANTLE CONVECTION</div>
+    <div class="caption">Ye plates neeche <span class="m">garam</span> aur pighle <span class="a">mantle</span> ke upar dheere-dheere float karti hain, theek jaise garam paani par barf ke tukde!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-05"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("pangaea-scene-05", 8.68, function (tl) {
+    tl.from("#s5-analogy", { y: -30, opacity: 0, duration: .5, ease: "back.out(1.7)" }, .12)
+      .from("#s5-left", { x: 40, opacity: 0, duration: .55, ease: "back.out(1.6)" }, .35)
+      .from("#s5-right", { x: -40, opacity: 0, duration: .55, ease: "back.out(1.6)" }, .45)
+      .from("#s5-conv", { opacity: 0, duration: .6, ease: "power2.out" }, .9)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .1)
+      .from(".caption", { y: 30, opacity: 0, duration: .45, ease: "power3.out" }, .18)
+      .to("#s5-left", { x: -34, duration: 5.2, ease: "sine.inOut" }, 1.6)
+      .to("#s5-right", { x: 34, duration: 5.2, ease: "sine.inOut" }, 1.6)
+      .to("#s5-conv", { y: -12, duration: 1.5, yoyo: true, repeat: 2, ease: "sine.inOut" }, 1.4);
+  });
+</script>
+</body>
+</html>

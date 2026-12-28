@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 12 — RAG Explained</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="12" data-duration="11.66">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 12 • RECAP &amp; CTA</span>
+    <span class="count"><b>12</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="RAG equation summary and call to action">
+      <defs>
+        <radialGradient id="s12g"><stop stop-color="#FBBF24" stop-opacity=".28"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="540" cy="700" r="420" fill="url(#s12g)"/>
+      <!-- Equation Row 1 -->
+      <g id="s12-eq1" class="pop">
+        <rect x="86" y="420" width="388" height="170" rx="38" fill="#2B2130" stroke="#38BDF8" stroke-width="5"/>
+        <text x="280" y="494" font-size="36" font-weight="900" fill="#38BDF8" text-anchor="middle">AI Memory</text>
+        <text x="280" y="542" font-size="24" font-weight="700" fill="#C8BDD0" text-anchor="middle">Smart Language</text>
+      </g>
+      <g id="s12-plus" class="pop">
+        <circle cx="540" cy="505" r="38" fill="#FBBF24"/>
+        <text x="540" y="522" font-size="52" font-weight="900" fill="#141016" text-anchor="middle">+</text>
+      </g>
+      <g id="s12-eq2" class="pop">
+        <rect x="606" y="420" width="388" height="170" rx="38" fill="#2B2130" stroke="#FBBF24" stroke-width="5"/>
+        <text x="800" y="494" font-size="36" font-weight="900" fill="#FBBF24" text-anchor="middle">Verified Book</text>
+        <text x="800" y="542" font-size="24" font-weight="700" fill="#C8BDD0" text-anchor="middle">Aapki PDF / Notes</text>
+      </g>
+      <!-- Equals -->
+      <g id="s12-eql" class="pop">
+        <circle cx="540" cy="660" r="36" fill="#34D399"/>
+        <text x="540" y="676" font-size="48" font-weight="900" fill="#141016" text-anchor="middle">=</text>
+      </g>
+      <!-- Result Box -->
+      <g id="s12-res" class="pop">
+        <rect x="138" y="730" width="804" height="180" rx="46" fill="#231A27" stroke="#34D399" stroke-width="6"/>
+        <text x="540" y="810" font-size="48" font-weight="900" fill="#34D399" text-anchor="middle">✓ Sahi &amp; Bharosemand Jawab</text>
+        <text x="540" y="866" font-size="28" font-weight="700" fill="#F8FAFC" text-anchor="middle">RAG = Grounded Open-Book AI</text>
+      </g>
+      <!-- Comment + Follow Pill -->
+      <g id="s12-cta" class="pop">
+        <rect x="200" y="968" width="680" height="92" rx="46" fill="#FBBF24"/>
+        <text x="540" y="1026" font-size="34" font-weight="900" fill="#141016" text-anchor="middle">Comment your PDF • Follow for more!</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">RAG IN ONE LINE</div>
+    <div class="caption xs">AI ki memory + aapki <span class="a">verified kitab</span> = <span class="m">bharosemand jawab!</span> Comment mein batayein aur follow karein!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-12"></b></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("rag-scene-12", 11.66, function (tl) {
+    tl.from("#s12-eq1", { x: -45, opacity: 0, duration: .5, ease: "back.out(1.6)" }, .2)
+      .from("#s12-plus", { scale: 0, opacity: 0, duration: .4, ease: "back.out(2.2)" }, .65)
+      .from("#s12-eq2", { x: 45, opacity: 0, duration: .5, ease: "back.out(1.6)" }, .95)
+      .from("#s12-eql", { scale: 0, opacity: 0, duration: .4, ease: "back.out(2.2)" }, 1.65)
+      .from("#s12-res", { y: 40, scale: .9, opacity: 0, duration: .6, ease: "back.out(1.6)" }, 2.0)
+      .from("#s12-cta", { y: 40, scale: .88, opacity: 0, duration: .55, ease: "back.out(1.8)" }, 4.2)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .1)
+      .from(".caption", { y: 32, opacity: 0, duration: .5, ease: "power3.out" }, .25)
+      .to("#s12-cta", { scale: 1.05, duration: .65, yoyo: true, repeat: 3, ease: "sine.inOut" }, 5.0);
+  });
+</script>
+</body>
+</html>

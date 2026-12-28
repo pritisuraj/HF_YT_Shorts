@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 04 — RAG Explained</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="4" data-duration="10.08">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 4 • HALLUCINATION</span>
+    <span class="count"><b>04</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Personal PDF blocked causing hallucination">
+      <!-- Personal PDF Card (Left) -->
+      <g id="s4-pdf" class="pop">
+        <rect x="86" y="510" width="290" height="360" rx="34" fill="#2B2130" stroke="#FBBF24" stroke-width="4.5"/>
+        <rect x="122" y="548" width="108" height="44" rx="12" fill="#FBBF24"/>
+        <text x="176" y="580" font-size="24" font-weight="900" fill="#141016" text-anchor="middle">PDF</text>
+        <rect x="122" y="622" width="214" height="14" rx="7" fill="#F8FAFC" opacity=".6"/>
+        <rect x="122" y="656" width="184" height="14" rx="7" fill="#F8FAFC" opacity=".4"/>
+        <rect x="122" y="690" width="204" height="14" rx="7" fill="#38BDF8" opacity=".8"/>
+        <rect x="122" y="724" width="146" height="14" rx="7" fill="#F8FAFC" opacity=".35"/>
+        <text x="231" y="814" font-size="28" font-weight="800" fill="#FBBF24" text-anchor="middle">Personal Notes</text>
+        <text x="231" y="846" font-size="22" font-weight="600" fill="#C8BDD0" text-anchor="middle">School / Office</text>
+      </g>
+      <!-- Blocked barrier -->
+      <g id="s4-block" class="pop">
+        <line x1="454" y1="500" x2="454" y2="880" stroke="#FB7185" stroke-width="10" stroke-dasharray="18 14" stroke-linecap="round"/>
+        <circle cx="454" cy="690" r="44" fill="#141016" stroke="#FB7185" stroke-width="6"/>
+        <path d="M436 672 L472 708 M472 672 L436 708" stroke="#FB7185" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      <!-- Right: AI Guessing Cloud -->
+      <g id="s4-ai" class="pop">
+        <rect x="536" y="626" width="444" height="244" rx="44" fill="#231A27" stroke="#FB7185" stroke-width="5"/>
+        <text x="758" y="726" font-size="40" font-weight="900" fill="#FB7185" text-anchor="middle">Andaza / Guess!</text>
+        <text x="758" y="780" font-size="28" font-weight="700" fill="#F8FAFC" text-anchor="middle">“Shayad ye sahi hoga…”</text>
+        <rect x="614" y="808" width="288" height="36" rx="18" fill="#FB7185" opacity=".18"/>
+        <text x="758" y="834" font-size="22" font-weight="800" fill="#FB7185" text-anchor="middle">⚠ FACT NOT CHECKED</text>
+      </g>
+      <!-- Top Warning Pill -->
+      <g id="s4-tag" class="pop">
+        <rect x="538" y="458" width="440" height="106" rx="53" fill="#2B2130" stroke="#FB7185" stroke-width="4"/>
+        <text x="758" y="524" font-size="44" font-weight="900" fill="#F8FAFC" text-anchor="middle">HALLUCINATION</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">THE PROBLEM</div>
+    <div class="caption xs">Nayi kitab ya <span class="a">personal PDF</span> ke baare mein poochho, to AI andaza laga sakta hai — ise <span class="r">hallucination</span> kehte hain.</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-04"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("rag-scene-04", 10.08, function (tl) {
+    tl.from("#s4-pdf", { x: -50, opacity: 0, duration: .6, ease: "back.out(1.4)" }, .1)
+      .from("#s4-block", { scale: 0, opacity: 0, duration: .5, ease: "back.out(1.8)" }, 1.2)
+      .from("#s4-ai", { x: 50, opacity: 0, duration: .6, ease: "back.out(1.4)" }, 1.8)
+      .from("#s4-tag", { y: -40, scale: .85, opacity: 0, duration: .55, ease: "back.out(1.8)" }, 3.8)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .1)
+      .from(".caption", { y: 32, opacity: 0, duration: .5, ease: "power3.out" }, .25)
+      .to("#s4-tag", { scale: 1.04, duration: .8, yoyo: true, repeat: 3, ease: "sine.inOut" }, 4.5);
+  });
+</script>
+</body>
+</html>

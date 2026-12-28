@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 11 — Retreating Monsoon</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="11" data-duration="10.92">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">STEP 4 • WINTER TWIST</span>
+    <span class="count"><b>11</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar11" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#FBBF24"/></marker>
+        <marker id="ae11" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 1 1 L 11 6 L 1 11 z" fill="#34D399"/></marker>
+      </defs>
+      <!-- Top month badge -->
+      <g id="s11-month" class="pop" transform="translate(260, 80)">
+        <rect width="560" height="72" rx="36" fill="#193238" stroke="#FBBF24" stroke-width="3.5"/>
+        <text x="280" y="46" text-anchor="middle" font-size="28" font-weight="900" fill="#FBBF24">OCTOBER – NOVEMBER REVERSE ↻</text>
+      </g>
+      <!-- India silhouette -->
+      <g id="s11-map" class="pop">
+        <path d="M510 170 L548 175 L574 206 L568 244 L602 274 L638 300 L686 326 L726 336 L754 320 L796 308 L814 330 L794 360 L778 398 L748 400 L730 370 L708 388 L690 430 L702 462 L678 500 L634 548 L596 608 L572 676 L554 748 L536 808 L522 810 L502 758 L474 692 L456 624 L438 560 L424 514 L382 506 L350 474 L366 444 L404 434 L392 396 L424 354 L464 318 L488 278 L470 232 L488 192 Z" fill="#193238" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+        <!-- High Pressure over cool North India -->
+        <circle cx="520" cy="370" r="46" fill="#60A5FA22" stroke="#60A5FA" stroke-width="3.5"/>
+        <text x="520" y="384" text-anchor="middle" font-size="42" font-weight="900" fill="#60A5FA">H</text>
+        <!-- Highlight Tamil Nadu coast -->
+        <path d="M554 748 L572 676 L588 640" stroke="#34D399" stroke-width="14" stroke-linecap="round"/>
+      </g>
+      <!-- Reversed NE Monsoon Winds -->
+      <g id="s11-winds" fill="none" stroke-linecap="round">
+        <path d="M620 400 Q720 490 610 660" stroke="#FBBF24" stroke-width="14" marker-end="url(#ar11)"/>
+        <path d="M690 440 Q790 540 606 712" stroke="#34D399" stroke-width="11" stroke-dasharray="14 12" marker-end="url(#ae11)"/>
+      </g>
+      <!-- Callout: Cool land -->
+      <g id="s11-c1" class="pop" transform="translate(88, 330)">
+        <rect width="290" height="84" rx="28" fill="#193238" stroke="#60A5FA" stroke-width="3.5"/>
+        <text x="145" y="52" text-anchor="middle" font-size="25" font-weight="900" fill="#60A5FA">ZAMEEN THANDI ❄</text>
+      </g>
+      <!-- Callout: Tamil Nadu rain -->
+      <g id="s11-c2" class="pop" transform="translate(658, 704)">
+        <rect width="330" height="104" rx="28" fill="#193238" stroke="#34D399" stroke-width="4"/>
+        <text x="165" y="44" text-anchor="middle" font-size="22" font-weight="800" fill="#34D399">NE MONSOON RAIN</text>
+        <text x="165" y="80" text-anchor="middle" font-size="28" font-weight="900" fill="#F8FAFC">TAMIL NADU COAST</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">RETREATING MONSOON • NE WINDS</div>
+    <div class="caption xs">Oct–Nov mein hawayein wapas samundar ki aur mudti hain — ye <span class="y">North-East Monsoon</span> <span class="m">Tamil Nadu</span> par barish laata hai!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-11"></b></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("monsoon-scene-11", 10.92, function (tl) {
+    tl.from("#s11-month", { y: -32, opacity: 0, duration: .5, ease: "back.out(1.6)" }, 0)
+      .from("#s11-map", { scale: .9, opacity: 0, duration: .6, ease: "power3.out" }, .3)
+      .from("#s11-c1", { x: -40, opacity: 0, duration: .45, ease: "back.out(1.7)" }, 1.2)
+      .from("#s11-winds path", { opacity: 0, y: -30, stagger: .3, duration: .7, ease: "power2.out" }, 2.1)
+      .from("#s11-c2", { scale: .7, opacity: 0, duration: .5, ease: "back.out(1.8)" }, 3.4)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .1)
+      .from(".caption", { y: 30, opacity: 0, duration: .45 }, .2)
+      .to("#s11-c2", { scale: 1.05, duration: 1.0, yoyo: true, repeat: 3, ease: "sine.inOut" }, 4.2);
+  });
+</script>
+</body>
+</html>

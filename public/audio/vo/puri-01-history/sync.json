@@ -1,0 +1,70 @@
+{
+  "topic": "puri-01-history",
+  "audio": "voice.wav",
+  "duration": 74.11,
+  "fps": 30,
+  "frames": 2223,
+  "generatedAt": "2026-12-28T07:02:19.938Z",
+  "alignment": {
+    "method": "whisper-text",
+    "model": "base",
+    "language": "hi",
+    "words": 209
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 5.28,
+      "duration": 5.28
+    },
+    {
+      "index": 2,
+      "start": 5.28,
+      "end": 13.38,
+      "duration": 8.1
+    },
+    {
+      "index": 3,
+      "start": 13.38,
+      "end": 19.2,
+      "duration": 5.82
+    },
+    {
+      "index": 4,
+      "start": 19.2,
+      "end": 27.12,
+      "duration": 7.92
+    },
+    {
+      "index": 5,
+      "start": 27.12,
+      "end": 33.64,
+      "duration": 6.52
+    },
+    {
+      "index": 6,
+      "start": 33.64,
+      "end": 41.14,
+      "duration": 7.5
+    },
+    {
+      "index": 7,
+      "start": 41.14,
+      "end": 51.42,
+      "duration": 10.28
+    },
+    {
+      "index": 8,
+      "start": 51.42,
+      "end": 61.78,
+      "duration": 10.36
+    },
+    {
+      "index": 9,
+      "start": 61.78,
+      "end": 74.11,
+      "duration": 12.33
+    }
+  ]
+}

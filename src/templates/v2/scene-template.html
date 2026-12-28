@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>v2 Template — Scene XX</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <style>
+    /* Override ONLY topic palette tokens here (never reuse the previous topic's exact palette) */
+    :root {
+      --ground: #06181F;
+      --ground-inner: #0B2D38;
+      --cyan: #38BDF8;
+      --coral: #FF6B57;
+      --gold: #FACC15;
+      --mint: #34D399;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    heroMode: "image" loads ./assets/hero-01.png (transparent PNG/WebP) with warm halo + drift/zoom,
+              and automatically falls back to .hero-svg-fallback if the file is missing.
+    heroMode: "svg" renders the inline animated SVG directly.
+  -->
+  <div class="stage" data-scene="1" data-duration="8.0" data-hero-mode="svg">
+    <!-- 1. Ambient Background Layer -->
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.45"/>
+        <circle cx="540" cy="740" r="380" stroke="#F8FAFC" stroke-width="1.2" opacity="0.28"/>
+        <circle cx="540" cy="740" r="560" stroke="#FACC15" stroke-width="1.2" stroke-dasharray="6 18" opacity="0.26"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <!-- 2. Clean Top Topic Pill (NO "SCENE X •" prefix) -->
+    <div class="topbar-v2">
+      <span class="topic-pill">TOPIC TITLE</span>
+    </div>
+
+    <!-- 3. Dual-Mode Hero Stage -->
+    <div class="hero-stage">
+      <!-- Image Mode -->
+      <div class="hero-img-wrap">
+        <img class="hero-img" src="./assets/hero-01.png" alt="Hero visual" />
+      </div>
+
+      <!-- SVG Mode (Default Fallback) -->
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="hero-core" class="pop">
+          <circle cx="540" cy="490" r="290" fill="#0F313D" stroke="#38BDF8" stroke-width="6"/>
+          <circle cx="540" cy="490" r="210" stroke="#FACC15" stroke-width="4" stroke-dasharray="14 14"/>
+          <circle cx="540" cy="490" r="78" fill="#FF6B57"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 4. Dashed Leader Lines & Callout Pills -->
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M250 288 L355 430" stroke="#38BDF8" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <path id="ld-right" d="M825 288 L745 430" stroke="#FF6B57" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill cyan" style="left: 48px; top: 214px;">feature detail A</div>
+      <div id="co-right" class="callout-pill coral" style="right: 48px; top: 214px;">feature detail B</div>
+    </div>
+
+    <!-- 5. Optional Circular Zoom-In Loupe -->
+    <div id="loupe-target" class="loupe-target" style="left: 640px; top: 610px; width: 64px; height: 64px;"></div>
+    <div id="loupe-wrap" class="loupe-wrap" style="right: 54px; bottom: 230px;">
+      <div class="loupe-circle">
+        <!-- Put zoomed <img> or micro-detail <svg> here -->
+        <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="160" cy="160" r="88" fill="#FF6B57" opacity="0.9"/>
+          <circle cx="160" cy="160" r="46" fill="#FACC15"/>
+        </svg>
+      </div>
+      <span class="loupe-label">zoom karke dekho</span>
+    </div>
+
+    <!-- 6. Roman Hinglish Bottom Captions (Max 2 Short Lines, Active-Word Gold Highlight) -->
+    <div class="caption-zone">
+      <div class="caption-v2" data-caption="ek pahiya, hazar nakash,"></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("template-v2-scene-01", 8.0, function (tl, ctx) {
+      // Hero entrance + continuous ambient motion
+      tl.from("#hero-core", { scale: 0.85, opacity: 0, duration: 0.65, ease: "back.out(1.5)" }, 0);
+      ctx.ambient.rotate(tl, "#hero-core", 8.0, 24);
+
+      // Callout pills + dashed leader lines
+      tl.from("#co-left", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.35);
+      tl.from("#co-right", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.55);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.4, 0.5);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.6, 0.5);
+
+      // Zoom-in loupe + dashed yellow connector
+      tl.from("#loupe-target", { scale: 0.4, opacity: 0, duration: 0.4, ease: "back.out(1.8)" }, 1.1);
+      tl.from("#loupe-wrap", { scale: 0.65, opacity: 0, duration: 0.55, ease: "back.out(1.6)" }, 1.25);
+      window.renderLoupeConnector(document.getElementById("leader-svg"), 672, 674, 835, 1340, tl, 1.15);
+    }, {
+      heroMode: "svg", // "image" (uses ./assets/hero-01.png with SVG fallback) or "svg"
+      heroAsset: "./assets/hero-01.png"
+    });
+  </script>
+</body>
+</html>

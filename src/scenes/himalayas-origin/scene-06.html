@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 06 — Carpet Pushing Analogy</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="6" data-duration="7.32">
+  <div class="sky"></div>
+  <svg class="contours" viewBox="0 0 1080 1920" fill="none"><path d="M-60 440 Q280 360 540 440 T1140 410" stroke="#7DD3FC" stroke-width="1.3" opacity=".35"/></svg>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SIMPLE ANALOGY</span>
+    <span class="count"><b>06</b> / 13</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Pushing two carpets on a table">
+      <!-- Top Concept Pill -->
+      <g id="s6-tag" class="pop">
+        <rect x="290" y="160" width="500" height="72" rx="36" fill="#1B314A" stroke="#7DD3FC" stroke-width="3.5"/>
+        <text x="540" y="207" font-size="28" font-weight="800" fill="#E0F2FE" text-anchor="middle" letter-spacing="2">CARPET / PAPER TEST</text>
+      </g>
+      <!-- Table Top Surface -->
+      <g id="s6-table" class="pop">
+        <rect x="96" y="544" width="888" height="44" rx="16" fill="#1B314A" stroke="#2C4968" stroke-width="4"/>
+        <rect x="170" y="588" width="44" height="220" rx="12" fill="#14263B" stroke="#2C4968" stroke-width="3"/>
+        <rect x="866" y="588" width="44" height="220" rx="12" fill="#14263B" stroke="#2C4968" stroke-width="3"/>
+      </g>
+      <!-- Left Carpet -->
+      <g id="s6-c1" class="pop">
+        <rect x="150" y="486" width="380" height="58" rx="18" fill="#F59E0B" stroke="#FEF3C7" stroke-width="4.5"/>
+        <line x1="190" y1="515" x2="490" y2="515" stroke="#92400E" stroke-width="5" stroke-dasharray="18 14" opacity=".6"/>
+      </g>
+      <!-- Right Carpet -->
+      <g id="s6-c2" class="pop">
+        <rect x="550" y="486" width="380" height="58" rx="18" fill="#06B6D4" stroke="#E0F2FE" stroke-width="4.5"/>
+        <line x1="590" y1="515" x2="890" y2="515" stroke="#0E4B63" stroke-width="5" stroke-dasharray="18 14" opacity=".6"/>
+      </g>
+      <!-- Push Arrows -->
+      <g id="s6-al" class="pop">
+        <line x1="142" y1="398" x2="316" y2="398" stroke="#F59E0B" stroke-width="14" stroke-linecap="round"/>
+        <polygon points="354,398 302,368 302,428" fill="#F59E0B"/>
+        <text x="238" y="352" font-size="25" font-weight="800" fill="#F59E0B" text-anchor="middle">PUSH ▶</text>
+      </g>
+      <g id="s6-ar" class="pop">
+        <line x1="938" y1="398" x2="764" y2="398" stroke="#7DD3FC" stroke-width="14" stroke-linecap="round"/>
+        <polygon points="726,398 778,368 778,428" fill="#7DD3FC"/>
+        <text x="842" y="352" font-size="25" font-weight="800" fill="#7DD3FC" text-anchor="middle">◀ PUSH</text>
+      </g>
+      <!-- Question Circle -->
+      <g id="s6-q" class="pop">
+        <circle cx="540" cy="396" r="56" fill="#0A1624" stroke="#F59E0B" stroke-width="5"/>
+        <text x="540" y="418" font-size="64" font-weight="900" fill="#F59E0B" text-anchor="middle">?</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">SOCHO EK TABLE PAR</div>
+    <div class="caption s">Agar do bhaari <span class="o">carpets</span> ya <span class="i">kagaz ki sheets</span> ko ek-doosre ki taraf push karein, to kya hoga?</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-06"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("himalayas-scene-06", 7.32, function (tl) {
+    tl.from("#s6-tag", { y: -26, opacity: 0, duration: .45, ease: "back.out(1.7)" }, .1)
+      .from("#s6-table", { y: 46, opacity: 0, duration: .55, ease: "power3.out" }, .2)
+      .from("#s6-c1", { x: -90, opacity: 0, duration: .55, ease: "back.out(1.5)" }, .5)
+      .from("#s6-c2", { x: 90, opacity: 0, duration: .55, ease: "back.out(1.5)" }, .5)
+      .from("#s6-al", { x: -46, opacity: 0, duration: .5, ease: "power3.out" }, 1.1)
+      .from("#s6-ar", { x: 46, opacity: 0, duration: .5, ease: "power3.out" }, 1.1)
+      .from("#s6-q", { scale: 0, opacity: 0, duration: .45, ease: "back.out(2.2)" }, 1.6)
+      .to("#s6-c1", { x: 20, duration: .9, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.2)
+      .to("#s6-c2", { x: -20, duration: .9, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.2)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .16);
+  });
+</script>
+</body>
+</html>

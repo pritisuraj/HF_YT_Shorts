@@ -1,0 +1,98 @@
+{
+  "topic": "ai-plugins-explained",
+  "title": "AI Plugins Explained",
+  "language": "hi-IN",
+  "target_duration_sec": [
+    110,
+    130
+  ],
+  "theme": "midnight-teal-slate",
+  "palette": {
+    "ground": "#071A22",
+    "groundInner": "#0D2B38",
+    "surface": "#123644",
+    "grid": "#19404D",
+    "ink": "#F8FAFC",
+    "accent": "#22D3EE",
+    "accent2": "#F59E0B",
+    "glow": "#22D3EE",
+    "active": "#34D399",
+    "muted": "#A4C4CE"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "text_devanagari": "एआई की सुपरपावर?",
+      "text_caption": "AI ki superpower?",
+      "visual": "AI chat bubble plus a lightning tile equals an upgraded assistant."
+    },
+    {
+      "index": 2,
+      "text_devanagari": "कभी सोचा है कि एआई ऐप को नई ताकत कैसे मिलती है? एक जवाब है, प्लगइन। जैसे फ़ोन में नक्शे वाला ऐप डालते ही वही फ़ोन रास्ता दिखाने लगता है।",
+      "text_caption": "Kabhi socha hai ki AI app ko nayi taakat kaise milti hai? Ek jawaab hai, plugin. Jaise phone mein nakshe wala app daalte hi wahi phone raasta dikhane lagta hai.",
+      "visual": "One phone stays in place as a map tile opens into a route."
+    },
+    {
+      "index": 3,
+      "text_devanagari": "प्लगइन एक छोटा औज़ार है जो आपके एआई असिस्टेंट को नया काम करने देता है। गेम का पावर अप समझो। खिलाड़ी वही, बस अब ऊँची छलाँग भी लगा सकता है।",
+      "text_caption": "Plugin ek chhota auzaar hai jo aapke AI assistant ko naya kaam karne deta hai. Game ka power up samjho. Khiladi wahi, bas ab oonchi chhalaang bhi laga sakta hai.",
+      "visual": "Same player, before and after collecting a jump tile; compare two arcs."
+    },
+    {
+      "index": 4,
+      "text_devanagari": "मान लो स्कूल की पिकनिक का नोटिस पीडीएफ़ में आया। पीडीएफ़ पढ़ने वाला टूल जोड़ो और पूछो, बस कितने बजे चलेगी? अब पूरा नोटिस खुद छानने की ज़रूरत नहीं।",
+      "text_caption": "Maan lo school ki picnic ka notice PDF mein aaya. PDF padhne wala tool jodo aur poochho, bus kitne baje chalegi? Ab poora notice khud chhaanne ki zaroorat nahi.",
+      "visual": "A question bubble points to a single highlighted departure time on the notice."
+    },
+    {
+      "index": 5,
+      "text_devanagari": "इसी तरह कोई टूल वेब पर खोजता है, कोई कोड जाँचता है। रोज़ के काम का शॉर्टकट भी जोड़ सकते हो। समय बचता है, खुद कोड नहीं लिखना पड़ता।",
+      "text_caption": "Isi tarah koi tool web par khojta hai, koi code jaanchta hai. Roz ke kaam ka shortcut bhi jod sakte ho. Samay bachta hai, khud code nahi likhna padta.",
+      "visual": "Three tiles: magnifier, code check, shortcut button."
+    },
+    {
+      "index": 6,
+      "text_devanagari": "जोड़ने के तीन कदम हैं। सर्च में काम का नाम लिखो, इंस्टॉल दबाओ, फिर ऐक्टिवेट करो। ऐप कहे तो उसे दोबारा खोलो। अब पूछने पर असिस्टेंट टूल इस्तेमाल कर सकता है।",
+      "text_caption": "Jodne ke teen kadam hain. Search mein kaam ka naam likho, Install dabao, phir Activate karo. App kahe to use dobara kholo. Ab poochhne par assistant tool istemaal kar sakta hai.",
+      "visual": "Search → Install → Activate; a small Restart if prompted note sits below."
+    },
+    {
+      "index": 7,
+      "text_devanagari": "कहाँ से लो? ऐप का आधिकारिक मार्केटप्लेस या एक्सटेंशन्स टैब देखो। किसी भरोसेमंद क्रिएटर की असली वेबसाइट से भी ले सकते हो। वहीं से उसका गिटहब लिंक खोलो।",
+      "text_caption": "Kahaan se lo? App ka aadhikaarik marketplace ya Extensions tab dekho. Kisi bharosemand creator ki asli website se bhi le sakte ho. Wahin se uska GitHub link kholo.",
+      "visual": "Official store and verified creator site; follow the creator link to GitHub."
+    },
+    {
+      "index": 8,
+      "text_devanagari": "गिटहब पर प्रोजेक्ट का पन्ना रेपो कहलाता है। पहले रीडमी पढ़ो। ज़िप चाहिए तो कोड बटन दबाओ, फिर डाउनलोड ज़िप चुनो। टर्मिनल चलाते हो तो गिट क्लोन भी कर सकते हो।",
+      "text_caption": "GitHub par project ka panna repo kehlaata hai. Pehle README padho. ZIP chahiye to Code button dabao, phir Download ZIP chuno. Terminal chalaate ho to git clone bhi kar sakte ho.",
+      "visual": "Highlight README.md, then Code → Download ZIP; git clone as alternate branch."
+    },
+    {
+      "index": 9,
+      "text_devanagari": "ज़िप को एक्सट्रैक्ट करो, यानी अंदर की फ़ाइलें निकालो। रीडमी में कहा हो तभी उन्हें ऐप के प्लगइन्स या एक्सटेंशन्स फ़ोल्डर में रखो।",
+      "text_caption": "ZIP ko extract karo, yaani andar ki files nikaalo. README mein kaha ho tabhi unhein app ke plugins ya extensions folder mein rakho.",
+      "visual": "Open archive beside README instructions; arrow to the specified folder."
+    },
+    {
+      "index": 10,
+      "text_devanagari": "क्लॉड डेस्कटॉप की सेटिंग्स में एक्सटेंशन्स देखो। एंटीग्रैविटी में एक्सटेंशन्स खोलो। मनचाहा टूल खोजो, देखो उसे क्या इस्तेमाल करने की अनुमति चाहिए, फिर इंस्टॉल दबाओ।",
+      "text_caption": "Claude Desktop ki settings mein Extensions dekho. Antigravity mein Extensions kholo. Manchaaha tool khojo, dekho use kya istemaal karne ki anumati chahiye, phir Install dabao.",
+      "visual": "Two labeled app cards converge on a permission prompt and Install button."
+    },
+    {
+      "index": 11,
+      "text_devanagari": "ओपनकोड में ओपनकोड डॉट जेसन सेटिंग्स की फ़ाइल है। उसकी प्लगइन्स सूची में टूल का नाम या उसके फ़ोल्डर का पता लिखकर सेव करो।",
+      "text_caption": "OpenCode mein opencode.json settings ki file hai. Uski plugins soochi mein tool ka naam ya uske folder ka pata likhkar save karo.",
+      "visual": "Zoom into opencode.json, highlight plugins then show a Save checkmark."
+    },
+    {
+      "index": 12,
+      "text_devanagari": "तो प्लगइन मतलब, आपके एआई का इंस्टेंट अपग्रेड! आप सबसे पहले कौन सा प्लगइन ट्राय करोगे? कमेंट में बताइए और ऐसे टेक एक्सप्लेनर्स के लिए फ़ॉलो करें!",
+      "text_caption": "To plugin matlab, aapke AI ka instant upgrade! Aap sabse pehle kaun sa plugin try karoge? Comment mein bataiye aur aise tech explainers ke liye follow karein!",
+      "visual": "PDF and web search tiles hover above a comment field."
+    }
+  ],
+  "text_devanagari": "एआई की सुपरपावर? कभी सोचा है कि एआई ऐप को नई ताकत कैसे मिलती है? एक जवाब है, प्लगइन। जैसे फ़ोन में नक्शे वाला ऐप डालते ही वही फ़ोन रास्ता दिखाने लगता है। प्लगइन एक छोटा औज़ार है जो आपके एआई असिस्टेंट को नया काम करने देता है। गेम का पावर अप समझो। खिलाड़ी वही, बस अब ऊँची छलाँग भी लगा सकता है। मान लो स्कूल की पिकनिक का नोटिस पीडीएफ़ में आया। पीडीएफ़ पढ़ने वाला टूल जोड़ो और पूछो, बस कितने बजे चलेगी? अब पूरा नोटिस खुद छानने की ज़रूरत नहीं। इसी तरह कोई टूल वेब पर खोजता है, कोई कोड जाँचता है। रोज़ के काम का शॉर्टकट भी जोड़ सकते हो। समय बचता है, खुद कोड नहीं लिखना पड़ता। जोड़ने के तीन कदम हैं। सर्च में काम का नाम लिखो, इंस्टॉल दबाओ, फिर ऐक्टिवेट करो। ऐप कहे तो उसे दोबारा खोलो। अब पूछने पर असिस्टेंट टूल इस्तेमाल कर सकता है। कहाँ से लो? ऐप का आधिकारिक मार्केटप्लेस या एक्सटेंशन्स टैब देखो। किसी भरोसेमंद क्रिएटर की असली वेबसाइट से भी ले सकते हो। वहीं से उसका गिटहब लिंक खोलो। गिटहब पर प्रोजेक्ट का पन्ना रेपो कहलाता है। पहले रीडमी पढ़ो। ज़िप चाहिए तो कोड बटन दबाओ, फिर डाउनलोड ज़िप चुनो। टर्मिनल चलाते हो तो गिट क्लोन भी कर सकते हो। ज़िप को एक्सट्रैक्ट करो, यानी अंदर की फ़ाइलें निकालो। रीडमी में कहा हो तभी उन्हें ऐप के प्लगइन्स या एक्सटेंशन्स फ़ोल्डर में रखो। क्लॉड डेस्कटॉप की सेटिंग्स में एक्सटेंशन्स देखो। एंटीग्रैविटी में एक्सटेंशन्स खोलो। मनचाहा टूल खोजो, देखो उसे क्या इस्तेमाल करने की अनुमति चाहिए, फिर इंस्टॉल दबाओ। ओपनकोड में ओपनकोड डॉट जेसन सेटिंग्स की फ़ाइल है। उसकी प्लगइन्स सूची में टूल का नाम या उसके फ़ोल्डर का पता लिखकर सेव करो। तो प्लगइन मतलब, आपके एआई का इंस्टेंट अपग्रेड! आप सबसे पहले कौन सा प्लगइन ट्राय करोगे? कमेंट में बताइए और ऐसे टेक एक्सप्लेनर्स के लिए फ़ॉलो करें!",
+  "text_caption": "AI ki superpower? Kabhi socha hai ki AI app ko nayi taakat kaise milti hai? Ek jawaab hai, plugin. Jaise phone mein nakshe wala app daalte hi wahi phone raasta dikhane lagta hai. Plugin ek chhota auzaar hai jo aapke AI assistant ko naya kaam karne deta hai. Game ka power up samjho. Khiladi wahi, bas ab oonchi chhalaang bhi laga sakta hai. Maan lo school ki picnic ka notice PDF mein aaya. PDF padhne wala tool jodo aur poochho, bus kitne baje chalegi? Ab poora notice khud chhaanne ki zaroorat nahi. Isi tarah koi tool web par khojta hai, koi code jaanchta hai. Roz ke kaam ka shortcut bhi jod sakte ho. Samay bachta hai, khud code nahi likhna padta. Jodne ke teen kadam hain. Search mein kaam ka naam likho, Install dabao, phir Activate karo. App kahe to use dobara kholo. Ab poochhne par assistant tool istemaal kar sakta hai. Kahaan se lo? App ka aadhikaarik marketplace ya Extensions tab dekho. Kisi bharosemand creator ki asli website se bhi le sakte ho. Wahin se uska GitHub link kholo. GitHub par project ka panna repo kehlaata hai. Pehle README padho. ZIP chahiye to Code button dabao, phir Download ZIP chuno. Terminal chalaate ho to git clone bhi kar sakte ho. ZIP ko extract karo, yaani andar ki files nikaalo. README mein kaha ho tabhi unhein app ke plugins ya extensions folder mein rakho. Claude Desktop ki settings mein Extensions dekho. Antigravity mein Extensions kholo. Manchaaha tool khojo, dekho use kya istemaal karne ki anumati chahiye, phir Install dabao. OpenCode mein opencode.json settings ki file hai. Uski plugins soochi mein tool ka naam ya uske folder ka pata likhkar save karo. To plugin matlab, aapke AI ka instant upgrade! Aap sabse pehle kaun sa plugin try karoge? Comment mein bataiye aur aise tech explainers ke liye follow karein!"
+}

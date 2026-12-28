@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 09 — RAG Explained</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="9" data-duration="10.82">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 9 • STEP 2: AUGMENTED</span>
+    <span class="count"><b>09</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Question plus matched chunks snapped into Context box">
+      <!-- Top Row: Question + Plus + Chunks -->
+      <g id="s9-q" class="pop">
+        <rect x="88" y="420" width="380" height="170" rx="34" fill="#2B2130" stroke="#FBBF24" stroke-width="5"/>
+        <text x="278" y="486" font-size="26" font-weight="800" fill="#FBBF24" text-anchor="middle">USER QUESTION</text>
+        <text x="278" y="536" font-size="30" font-weight="700" fill="#F8FAFC" text-anchor="middle">“Aapka Sawal?”</text>
+      </g>
+      <g id="s9-plus" class="pop">
+        <circle cx="540" cy="505" r="36" fill="#34D399"/>
+        <path d="M524 505 H556 M540 489 V521" stroke="#141016" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      <g id="s9-ch" class="pop">
+        <rect x="612" y="420" width="380" height="170" rx="34" fill="#2B2130" stroke="#38BDF8" stroke-width="5"/>
+        <text x="802" y="486" font-size="26" font-weight="800" fill="#38BDF8" text-anchor="middle">MATCHED CHUNKS</text>
+        <text x="802" y="536" font-size="30" font-weight="700" fill="#F8FAFC" text-anchor="middle">Selected Paragraphs</text>
+      </g>
+      <!-- Down Arrows -->
+      <path id="s9-arr" d="M278 606 V674 L540 674 V716 M802 606 V674 L540 674" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Combined Context Box -->
+      <g id="s9-ctx" class="pop">
+        <rect x="148" y="726" width="784" height="292" rx="46" fill="#231A27" stroke="#38BDF8" stroke-width="6"/>
+        <rect x="200" y="766" width="250" height="50" rx="25" fill="#38BDF8" opacity=".18"/>
+        <text x="325" y="800" font-size="24" font-weight="900" fill="#38BDF8" text-anchor="middle">CONTEXT PROMPT</text>
+        <text x="540" y="878" font-size="40" font-weight="900" fill="#F8FAFC" text-anchor="middle">“Sirf isi page se jawab do!”</text>
+        <rect x="280" y="920" width="520" height="56" rx="28" fill="#2B2130" stroke="#34D399" stroke-width="3"/>
+        <text x="540" y="957" font-size="26" font-weight="800" fill="#34D399" text-anchor="middle">Sawal + Pakki Jaankari → AI Core</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">STEP 2 · AUGMENTED</div>
+    <div class="caption xs">Chune hue paragraphs aapke sawal ke saath AI ko <span class="c">context</span> ban kar diye jaate hain — <span class="a">“Sirf isi page se jawab do!”</span></div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-09"></b></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("rag-scene-09", 10.82, function (tl) {
+    tl.from("#s9-q", { x: -45, opacity: 0, duration: .55, ease: "back.out(1.5)" }, .2)
+      .from("#s9-plus", { scale: 0, opacity: 0, duration: .4, ease: "back.out(2.2)" }, .8)
+      .from("#s9-ch", { x: 45, opacity: 0, duration: .55, ease: "back.out(1.5)" }, 1.1)
+      .from("#s9-arr", { opacity: 0, duration: .45, ease: "power2.out" }, 2.2)
+      .from("#s9-ctx", { y: 46, scale: .9, opacity: 0, duration: .65, ease: "back.out(1.6)" }, 2.6)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .1)
+      .from(".caption", { y: 32, opacity: 0, duration: .5, ease: "power3.out" }, .25)
+      .to("#s9-ctx", { y: -10, duration: 1.0, yoyo: true, repeat: 2, ease: "sine.inOut" }, 4.2);
+  });
+</script>
+</body>
+</html>

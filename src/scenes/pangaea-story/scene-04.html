@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 04 — Tectonic Plates</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="4" data-duration="9.06">
+  <div class="sky"></div>
+  <svg class="bathy" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="540" cy="760" r="720" stroke="#F97316" stroke-width="1.2" stroke-dasharray="10 14" opacity=".5"/>
+    <circle cx="540" cy="760" r="540" stroke="#2DD4BF" stroke-width="1.2" opacity=".5"/>
+  </svg>
+  <div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 4 • NEECHE KI TAQAT</span>
+    <span class="count"><b>04</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="s4glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <clipPath id="s4clip">
+          <circle cx="540" cy="495" r="320"/>
+        </clipPath>
+      </defs>
+
+      <!-- Cracked Earth Puzzle Sphere -->
+      <circle cx="540" cy="495" r="348" stroke="#323E50" stroke-width="3" stroke-dasharray="12 14"/>
+      <circle cx="540" cy="495" r="322" fill="#212936" stroke="#F8FAFC" stroke-width="5"/>
+
+      <g clip-path="url(#s4clip)">
+        <!-- Plate 1 (Top Left) -->
+        <path id="s4-p1" d="M210 160 L540 160 L510 385 L370 430 L210 370 Z" fill="#2A384A" stroke="#F97316" stroke-width="6"/>
+        <!-- Plate 2 (Top Right) -->
+        <path id="s4-p2" d="M540 160 L870 160 L870 440 L670 465 L510 385 Z" fill="#1F2F3F" stroke="#F97316" stroke-width="6"/>
+        <!-- Plate 3 (Bottom Left) -->
+        <path id="s4-p3" d="M210 370 L370 430 L485 595 L380 830 L210 830 Z" fill="#263445" stroke="#F97316" stroke-width="6"/>
+        <!-- Plate 4 (Center Right) -->
+        <path id="s4-p4" d="M370 430 L510 385 L670 465 L695 620 L485 595 Z" fill="#324256" stroke="#FF7A59" stroke-width="7"/>
+        <!-- Plate 5 (Far Right) -->
+        <path id="s4-p5" d="M670 465 L870 440 L870 830 L640 830 L695 620 Z" fill="#1E2C3B" stroke="#F97316" stroke-width="6"/>
+        <!-- Plate 6 (Bottom Center) -->
+        <path id="s4-p6" d="M380 830 L485 595 L695 620 L640 830 Z" fill="#253242" stroke="#F97316" stroke-width="6"/>
+        <!-- Glowing Magma Seam Lines -->
+        <g id="s4-cracks" filter="url(#s4glow)" stroke="#FACC15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M540 175 L510 385 L370 430 L220 374"/>
+          <path d="M510 385 L670 465 L860 442"/>
+          <path d="M370 430 L485 595 L386 815"/>
+          <path d="M485 595 L695 620 L642 815"/>
+          <path d="M670 465 L695 620"/>
+        </g>
+      </g>
+
+      <!-- Plate Labels -->
+      <g id="s4-labels">
+        <text x="382" y="308" font-size="22" font-weight="800" text-anchor="middle" fill="#94A3B8">PLATE 1</text>
+        <text x="664" y="328" font-size="22" font-weight="800" text-anchor="middle" fill="#94A3B8">PLATE 2</text>
+        <text x="536" y="518" font-size="24" font-weight="900" text-anchor="middle" fill="#FACC15">CRUST</text>
+        <text x="342" y="616" font-size="22" font-weight="800" text-anchor="middle" fill="#94A3B8">PLATE 3</text>
+        <text x="772" y="646" font-size="22" font-weight="800" text-anchor="middle" fill="#94A3B8">PLATE 4</text>
+      </g>
+
+      <!-- Callout Pill -->
+      <g id="s4-pill" class="pop" transform="translate(260, 846)">
+        <rect width="560" height="68" rx="34" fill="#212936" stroke="#F97316" stroke-width="3"/>
+        <text x="280" y="44" font-size="26" font-weight="800" text-anchor="middle" fill="#FF7A59" letter-spacing="1.8">TECTONIC PLATES = PUZZLE</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">DHARTI KI UPARI SATAH</div>
+    <div class="caption">Par ye toot kaise gaya? Kyunki dharti ki upari satah solid nahi, balki bade-bade puzzle tukdon — <span class="a">tectonic plates</span> — se bani hai!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-04"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("pangaea-scene-04", 9.06, function (tl) {
+    tl.from("#s4-p1", { x: -24, y: -24, opacity: 0, duration: .5, ease: "back.out(1.5)" }, .15)
+      .from("#s4-p2", { x: 24, y: -24, opacity: 0, duration: .5, ease: "back.out(1.5)" }, .3)
+      .from("#s4-p3", { x: -28, y: 20, opacity: 0, duration: .5, ease: "back.out(1.5)" }, .45)
+      .from("#s4-p4", { scale: .85, opacity: 0, duration: .55, ease: "back.out(1.8)", transformOrigin: "center" }, .65)
+      .from("#s4-p5", { x: 28, y: 16, opacity: 0, duration: .5, ease: "back.out(1.5)" }, .8)
+      .from("#s4-p6", { y: 30, opacity: 0, duration: .5, ease: "back.out(1.5)" }, .95)
+      .from("#s4-cracks", { opacity: 0, duration: .6, ease: "power2.out" }, 1.4)
+      .from("#s4-labels", { opacity: 0, duration: .45 }, 1.8)
+      .from("#s4-pill", { y: 30, opacity: 0, duration: .45, ease: "back.out(1.6)" }, 2.3)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .1)
+      .from(".caption", { y: 30, opacity: 0, duration: .45, ease: "power3.out" }, .18)
+      .to("#s4-cracks", { opacity: .45, duration: 1.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.2)
+      .to("#s4-p4", { x: 6, y: -6, duration: 2.0, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.0);
+  });
+</script>
+</body>
+</html>

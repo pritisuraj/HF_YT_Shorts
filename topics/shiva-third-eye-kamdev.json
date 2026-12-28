@@ -1,0 +1,67 @@
+{
+  "topic": "shiva-third-eye-kamdev",
+  "title": "Shiv Ka Teesra Netra",
+  "language": "hi-IN",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "क्या आप जानते हैं, शिव जी ने अपना तीसरा नेत्र क्यों खोला था? कहानी शुरू होती है कामदेव से। तारकासुर का वध केवल शिव जी के पुत्र से संभव था, इसलिए शिव और पार्वती का मिलन ज़रूरी था। लेकिन शिव जी गहरी तपस्या में थे। तब इंद्र ने कामदेव को भेजा, ताकि तपस्या भंग हो सके। कामदेव रति के साथ कैलाश के देवदारु वन में पहुँचे। वसंत ऋतु में उन्होंने पुष्प बाण शिव जी की ओर चलाया। बाण लगते ही शिव जी की समाधि टूट गई। क्रोध में उन्होंने तीसरा नेत्र खोला, और कामदेव तुरंत भस्म हो गए। शरीर भस्म हुआ, इसीलिए कामदेव अनंग कहलाए, यानी बिना शरीर वाला। लेकिन यह कहानी सिर्फ घटना नहीं, एक संकेत है। कामदेव यानी अनियंत्रित इच्छा, मोह और भटकाने वाला आकर्षण। और तीसरा नेत्र? भौंहों के बीच स्थित आज्ञा चक्र, जो जागृत होते ही अज्ञान, भ्रम और इच्छाओं को भस्म कर देता है। इसलिए तीसरा नेत्र सिर्फ कहानी नहीं, अपनी इच्छाओं के ऊपर जागरूकता का प्रतीक है। क्या आप अपनी इच्छाओं पर जागरूकता रख पाते हैं? कमेंट में बताइए, और ऐसे ज्ञान के लिए फॉलो करें।",
+  "text_caption": "Kya aap jaante hain, Shiv ji ne apna teesra netra kyun khola tha? Kahani shuru hoti hai Kamdev se. Tarkasur ka vadh keval Shiv ji ke putra se sambhav tha, isliye Shiv aur Parvati ka milan zaroori tha. Lekin Shiv ji gehri tapasya mein the. Tab Indra ne Kamdev ko bheja, taaki tapasya bhang ho sake. Kamdev Rati ke saath Kailash ke Devdaruvan mein pahunche. Vasant ritu mein unhone pushp baan Shiv ji ki ore chalaya. Baan lagte hi Shiv ji ki samadhi toot gayi. Krodh mein unhone teesra netra khola, aur Kamdev turant bhasm ho gaye. Sharir bhasm hua, isiliye Kamdev Anang kahlaye, yani bina sharir wala. Lekin yeh kahani sirf ghatna nahi, ek sanket hai. Kamdev yani aniyantrit ichha, moh aur bhatkane wala aakarshan. Aur teesra netra? Bhaunhon ke beech sthit Agya Chakra, jo jagrit hote hi agyan, bhram aur ichhaon ko bhasm kar deta hai. Isliye teesra netra sirf kahani nahi, apni ichhaon ke upar jagrukta ka prateek hai. Kya aap apni ichhaon par jagrukta rakh paate hain? Comment mein bataiye, aur aise gyan ke liye follow karein.",
+  "palette": {
+    "ground": "#060e20",
+    "ink": "#eef5ff",
+    "accent": "#ff3d8e",
+    "accent2": "#ff9b2e",
+    "glow": "#35dcff",
+    "muted": "#8fa9cb",
+    "midnight": "#0b1730",
+    "cosmic": "#142a52",
+    "saffron": "#ffb84d",
+    "ash": "#c7d6ea"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "text_devanagari": "क्या आप जानते हैं, शिव जी ने अपना तीसरा नेत्र क्यों खोला था?",
+      "text_caption": "Kya aap jaante hain, Shiv ji ne apna teesra netra kyun khola tha?"
+    },
+    {
+      "index": 2,
+      "text_devanagari": "कहानी शुरू होती है कामदेव से। तारकासुर का वध केवल शिव जी के पुत्र से संभव था, इसलिए शिव और पार्वती का मिलन ज़रूरी था।",
+      "text_caption": "Kahani shuru hoti hai Kamdev se. Tarkasur ka vadh keval Shiv ji ke putra se sambhav tha, isliye Shiv aur Parvati ka milan zaroori tha."
+    },
+    {
+      "index": 3,
+      "text_devanagari": "लेकिन शिव जी गहरी तपस्या में थे। तब इंद्र ने कामदेव को भेजा, ताकि तपस्या भंग हो सके।",
+      "text_caption": "Lekin Shiv ji gehri tapasya mein the. Tab Indra ne Kamdev ko bheja, taaki tapasya bhang ho sake."
+    },
+    {
+      "index": 4,
+      "text_devanagari": "कामदेव रति के साथ कैलाश के देवदारु वन में पहुँचे। वसंत ऋतु में उन्होंने पुष्प बाण शिव जी की ओर चलाया।",
+      "text_caption": "Kamdev Rati ke saath Kailash ke Devdaruvan mein pahunche. Vasant ritu mein unhone pushp baan Shiv ji ki ore chalaya."
+    },
+    {
+      "index": 5,
+      "text_devanagari": "बाण लगते ही शिव जी की समाधि टूट गई। क्रोध में उन्होंने तीसरा नेत्र खोला, और कामदेव तुरंत भस्म हो गए।",
+      "text_caption": "Baan lagte hi Shiv ji ki samadhi toot gayi. Krodh mein unhone teesra netra khola, aur Kamdev turant bhasm ho gaye."
+    },
+    {
+      "index": 6,
+      "text_devanagari": "शरीर भस्म हुआ, इसीलिए कामदेव अनंग कहलाए, यानी बिना शरीर वाला।",
+      "text_caption": "Sharir bhasm hua, isiliye Kamdev Anang kahlaye, yani bina sharir wala."
+    },
+    {
+      "index": 7,
+      "text_devanagari": "लेकिन यह कहानी सिर्फ घटना नहीं, एक संकेत है। कामदेव यानी अनियंत्रित इच्छा, मोह और भटकाने वाला आकर्षण।",
+      "text_caption": "Lekin yeh kahani sirf ghatna nahi, ek sanket hai. Kamdev yani aniyantrit ichha, moh aur bhatkane wala aakarshan."
+    },
+    {
+      "index": 8,
+      "text_devanagari": "और तीसरा नेत्र? भौंहों के बीच स्थित आज्ञा चक्र, जो जागृत होते ही अज्ञान, भ्रम और इच्छाओं को भस्म कर देता है।",
+      "text_caption": "Aur teesra netra? Bhaunhon ke beech sthit Agya Chakra, jo jagrit hote hi agyan, bhram aur ichhaon ko bhasm kar deta hai."
+    },
+    {
+      "index": 9,
+      "text_devanagari": "इसलिए तीसरा नेत्र सिर्फ कहानी नहीं, अपनी इच्छाओं के ऊपर जागरूकता का प्रतीक है। क्या आप अपनी इच्छाओं पर जागरूकता रख पाते हैं? कमेंट में बताइए, और ऐसे ज्ञान के लिए फॉलो करें।",
+      "text_caption": "Isliye teesra netra sirf kahani nahi, apni ichhaon ke upar jagrukta ka prateek hai. Kya aap apni ichhaon par jagrukta rakh paate hain? Comment mein bataiye, aur aise gyan ke liye follow karein."
+    }
+  ]
+}

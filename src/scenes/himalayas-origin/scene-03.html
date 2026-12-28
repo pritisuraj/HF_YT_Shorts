@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 03 — The Ancient Tethys Sea</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="3" data-duration="7.14">
+  <div class="sky"></div>
+  <svg class="contours" viewBox="0 0 1080 1920" fill="none"><path d="M-60 440 Q280 360 540 440 T1140 420" stroke="#06B6D4" stroke-width="1.5" opacity=".55"/><path d="M-60 1280 Q280 1200 540 1280 T1140 1250" stroke="#7DD3FC" stroke-width="1.3" stroke-dasharray="10 14" opacity=".45"/></svg>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">ANCIENT OCEAN BASIN</span>
+    <span class="count"><b>03</b> / 13</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Wide Tethys Sea between India and Eurasia">
+      <defs>
+        <linearGradient id="s3Sea" x1="540" y1="350" x2="540" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#22D3EE" stop-opacity=".95"/><stop offset=".5" stop-color="#06B6D4" stop-opacity=".9"/><stop offset="1" stop-color="#0E4B63"/></linearGradient>
+      </defs>
+      <!-- Header Comparison Badge -->
+      <g id="s3-top" class="pop">
+        <rect x="290" y="138" width="500" height="72" rx="36" fill="#1B314A" stroke="#7DD3FC" stroke-width="3"/>
+        <text x="540" y="185" font-size="28" font-weight="800" fill="#E0F2FE" text-anchor="middle" letter-spacing="2">NO MOUNTAINS YET!</text>
+      </g>
+      <!-- Sea Basin -->
+      <g id="s3-sea" class="pop">
+        <path d="M236 420 Q340 390 440 420 T640 420 T844 420 L844 686 L236 686 Z" fill="url(#s3Sea)"/>
+        <path d="M258 468 Q350 446 440 468 T620 468 T822 468" stroke="#CFFAFE" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/>
+        <path d="M278 526 Q370 504 460 526 T640 526 T800 526" stroke="#CFFAFE" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".45"/>
+        <text x="540" y="616" font-size="48" font-weight="900" fill="#E0F2FE" text-anchor="middle" letter-spacing="3">TETHYS SEA</text>
+        <text x="540" y="658" font-size="23" font-weight="700" fill="#CFFAFE" text-anchor="middle" letter-spacing="2">VISHAL · GAHRA SAMUNDAR</text>
+      </g>
+      <!-- Left: India Land Block -->
+      <g id="s3-left" class="pop">
+        <path d="M70 432 L248 432 L308 688 L70 688 Z" fill="#F59E0B" stroke="#FEF3C7" stroke-width="4.5" stroke-linejoin="round"/>
+        <rect x="70" y="638" width="238" height="50" fill="#92400E" opacity=".6"/>
+        <text x="164" y="548" font-size="32" font-weight="900" fill="#0A1624" text-anchor="middle">INDIA</text>
+      </g>
+      <!-- Right: Eurasia Land Block -->
+      <g id="s3-right" class="pop">
+        <path d="M1010 432 L832 432 L772 688 L1010 688 Z" fill="#2B4B6B" stroke="#E0F2FE" stroke-width="4.5" stroke-linejoin="round"/>
+        <rect x="772" y="638" width="238" height="50" fill="#14263B" opacity=".75"/>
+        <text x="914" y="548" font-size="29" font-weight="900" fill="#E0F2FE" text-anchor="middle">EURASIA</text>
+      </g>
+      <!-- Deep Mantle Base -->
+      <g id="s3-base" class="pop">
+        <rect x="70" y="688" width="940" height="84" rx="22" fill="#1B314A" stroke="#2C4968" stroke-width="4"/>
+        <text x="540" y="741" font-size="25" font-weight="700" fill="#94A3B8" text-anchor="middle" letter-spacing="4">OCEANIC CRUST · SAMUNDAR KA FLOOR</text>
+      </g>
+      <!-- Distance Brackets -->
+      <g id="s3-dim" stroke="#F8FAFC" stroke-width="3" opacity=".8">
+        <line x1="258" y1="320" x2="822" y2="320" stroke-dasharray="10 8"/>
+        <line x1="258" y1="298" x2="258" y2="342"/>
+        <line x1="822" y1="298" x2="822" y2="342"/>
+        <rect x="430" y="294" width="220" height="52" rx="26" fill="#0A1624" stroke="#06B6D4" stroke-width="3"/>
+        <text x="540" y="329" font-size="23" font-weight="800" fill="#67E8F9" text-anchor="middle">WIDE OCEAN</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">BETWEEN TWO GIANTS</div>
+    <div class="caption">India aur Eurasia ke beech koi pahad nahi tha — wahan faila tha ek gahra samundar: <span class="s">Tethys Sea</span>!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i><b id="bar-03"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("himalayas-scene-03", 7.14, function (tl) {
+    tl.from("#s3-top", { y: -28, opacity: 0, duration: .45, ease: "back.out(1.7)" }, .1)
+      .from("#s3-base", { y: 40, opacity: 0, duration: .5, ease: "power3.out" }, .15)
+      .from("#s3-left", { x: -80, opacity: 0, duration: .55, ease: "back.out(1.4)" }, .35)
+      .from("#s3-right", { x: 80, opacity: 0, duration: .55, ease: "back.out(1.4)" }, .35)
+      .from("#s3-sea", { scaleY: .2, opacity: 0, duration: .7, ease: "power3.out", transformOrigin: "center bottom" }, .8)
+      .from("#s3-dim", { opacity: 0, duration: .5, ease: "power2.out" }, 1.6)
+      .to("#s3-sea", { y: -8, duration: 1.8, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.2)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .16);
+  });
+</script>
+</body>
+</html>

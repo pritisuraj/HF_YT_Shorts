@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "historyId": "f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c",
+  "currentRevision": "779c83c3-51de-4a03-a3f4-6f735f21fcb0",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8",
+      "content": "C:\\Users\\mahil\\.cache\\hyperframes\\history\\f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c\\blobs\\7a\\7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8"
+    },
+    "CLAUDE.md": {
+      "hash": "90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc",
+      "content": "C:\\Users\\mahil\\.cache\\hyperframes\\history\\f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c\\blobs\\90\\90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\mahil\\.cache\\hyperframes\\history\\f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "96e0abe7b80f040f4ffdee543c27608c49fa567e7cfeb093ac966017e9e0a48b",
+      "content": "C:\\Users\\mahil\\.cache\\hyperframes\\history\\f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c\\blobs\\96\\96e0abe7b80f040f4ffdee543c27608c49fa567e7cfeb093ac966017e9e0a48b"
+    },
+    "meta.json": {
+      "hash": "ec7f41650971af7b85bbf4f1086ac4fe3d6286220e9e32e380edc57da21f400c",
+      "content": "C:\\Users\\mahil\\.cache\\hyperframes\\history\\f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c\\blobs\\ec\\ec7f41650971af7b85bbf4f1086ac4fe3d6286220e9e32e380edc57da21f400c"
+    },
+    "package.json": {
+      "hash": "cefbd20c05783fcf1d6e6fa0b08e8ca0208a7e155381e6a72cfa2a3bec6df8c5",
+      "content": "C:\\Users\\mahil\\.cache\\hyperframes\\history\\f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c\\blobs\\ce\\cefbd20c05783fcf1d6e6fa0b08e8ca0208a7e155381e6a72cfa2a3bec6df8c5"
+    },
+    "vendor/gsap.min.js": {
+      "hash": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+      "content": "C:\\Users\\mahil\\.cache\\hyperframes\\history\\f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c\\blobs\\3d\\3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b"
+    }
+  },
+  "revisions": {
+    "6c39ddbc-b2c2-4e00-ba54-a0590b1aec5a": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798007224069,
+      "endedAt": 1798007224071,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\mahil\\.cache\\hyperframes\\history\\f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c\\blobs\\ce\\cea74909196b798b43898492e9c2e0cb3ad92f6ad966bd8a83b7ec1298f5a167",
+          "after": "C:\\Users\\mahil\\.cache\\hyperframes\\history\\f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c\\blobs\\5d\\5d6603d3b3acfcadf17c8211fe628dbfd746dd2540268bc1b653a3d26216a7c0"
+        }
+      }
+    },
+    "779c83c3-51de-4a03-a3f4-6f735f21fcb0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798007252594,
+      "endedAt": 1798007252597,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\mahil\\.cache\\hyperframes\\history\\f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c\\blobs\\5d\\5d6603d3b3acfcadf17c8211fe628dbfd746dd2540268bc1b653a3d26216a7c0",
+          "after": "C:\\Users\\mahil\\.cache\\hyperframes\\history\\f3b0a6b8-a540-4eb1-b747-0a880e1ecd4c\\blobs\\96\\96e0abe7b80f040f4ffdee543c27608c49fa567e7cfeb093ac966017e9e0a48b"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "779c83c3-51de-4a03-a3f4-6f735f21fcb0",
+      "id": "88c6ebcc-4665-4704-bfec-689a5dcb11b2"
+    },
+    "revisions": {
+      "6c39ddbc-b2c2-4e00-ba54-a0590b1aec5a": [
+        {
+          "id": "0b5f02ef-3a3c-4424-8bed-e4eb19a5a88d",
+          "scope": "project",
+          "report": "D:\\HyperFrames-Shorts\\src\\.hyperframes\\artifacts\\checks\\0b5f02ef-3a3c-4424-8bed-e4eb19a5a88d.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798007227860,
+          "contentHash": "4fdc506d98460f116c9e9ebd629c240918e41724bcd9262eceb277d8d347ad84",
+          "revision": "6c39ddbc-b2c2-4e00-ba54-a0590b1aec5a",
+          "inputFingerprint": "e4936fbefc042b31e7238dbb07ae3ac8b00bf1e7d0be3a7641f2383f92867082",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "779c83c3-51de-4a03-a3f4-6f735f21fcb0": [
+        {
+          "id": "88c6ebcc-4665-4704-bfec-689a5dcb11b2",
+          "scope": "project",
+          "report": "D:\\HyperFrames-Shorts\\src\\.hyperframes\\artifacts\\checks\\88c6ebcc-4665-4704-bfec-689a5dcb11b2.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798007254861,
+          "contentHash": "4aebfdd59a0a126916fa17418b0503c22e3520c3a3d7942a1162470c89605251",
+          "revision": "779c83c3-51de-4a03-a3f4-6f735f21fcb0",
+          "inputFingerprint": "27974ed13829322a760b0dc7a3b9798a6e53313773db4c017ea949d2aedd89fb",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "8df3b0e1-78a8-46d9-85e9-dfd177dfc74c",
+        "scope": "project",
+        "report": "D:\\HyperFrames-Shorts\\src\\.hyperframes\\artifacts\\checks\\8df3b0e1-78a8-46d9-85e9-dfd177dfc74c.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1798007208665,
+        "contentHash": "a9b871439b03020bb58841fc3d3dda1116b8abca8859fe08928473a5f70d9a1b",
+        "revision": null,
+        "inputFingerprint": "4d96a7169d73d623ed6104329f63fb4ae32f8c800d61ad32623fd73f663e5c76",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  }
+}

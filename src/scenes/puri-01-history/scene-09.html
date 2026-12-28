@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-01-history — Scene 09</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+  <style>
+    .cta-binary {
+      position: absolute;
+      z-index: 7;
+      left: 56px;
+      right: 56px;
+      top: 370px;
+      bottom: auto;
+      padding: 58px 46px;
+      background: rgba(22, 27, 38, 0.95);
+      border: 3px solid rgba(245, 176, 65, 0.72);
+      border-radius: 42px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58), 0 0 46px rgba(245, 176, 65, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      text-align: center;
+    }
+    .cta-kicker {
+      align-self: center;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: rgba(224, 82, 82, 0.18);
+      border: 2px solid var(--coral);
+      color: var(--coral);
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .cta-question {
+      font-size: 54px;
+      line-height: 1.22;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .cta-question span.gold { color: var(--gold); }
+    .cta-options {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .cta-option {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 28px 34px;
+      border-radius: 26px;
+      background: #0D0F14;
+      border: 3px solid var(--gold);
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: left;
+    }
+    .cta-option.b {
+      border-color: var(--coral);
+    }
+    .cta-option .opt-key {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: var(--gold);
+      color: #0D0F14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .cta-option.b .opt-key {
+      background: var(--coral);
+      color: #F4F4F5;
+    }
+    .cta-comment-hint {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" data-scene="9" data-duration="12.33" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="500" stroke="#F5B041" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.34"/>
+        <circle cx="540" cy="740" r="410" stroke="#E05252" stroke-width="1.4" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HISTORY</span>
+    </div>
+
+    <div id="cta-card" class="cta-binary">
+      <span class="cta-kicker">OPSC QUICK QUIZ</span>
+      <div class="cta-question">Puri temple ka <span class="gold">STARTING</span> ruler kaun tha?</div>
+      <div class="cta-options">
+        <div id="opt-a" class="cta-option">
+          <span class="opt-key">A</span>
+          <span>Chodaganga Deva</span>
+        </div>
+        <div id="opt-b" class="cta-option b">
+          <span class="opt-key">B</span>
+          <span>Anangabhima Deva III</span>
+        </div>
+      </div>
+      <div id="cta-hint" class="cta-comment-hint">COMMENT A YA B</div>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Ab aapka test. Puri temple ka STARTING ruler kaun tha? A: Chodaganga Deva ya B: Anangabhima Deva III. Comment mein A ya B likhiye."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-01-scene-09", 12.33, function (tl, ctx) {
+      tl.from("#cta-card", { scale: 0.88, opacity: 0, duration: 0.65, ease: "back.out(1.4)" }, 0.08);
+      tl.from("#opt-a", { x: -45, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.55);
+      tl.from("#opt-b", { x: 45, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.85);
+      tl.from("#cta-hint", { y: 18, opacity: 0, duration: 0.45 }, 1.25);
+      ctx.ambient.pulse(tl, "#cta-hint", 12.33, 1.09, 1.8);
+      ctx.ambient.float(tl, "#cta-card", 12.33, -7, 4.0);
+    }, {
+      heroMode: "svg"
+    });
+  </script>
+</body>
+</html>

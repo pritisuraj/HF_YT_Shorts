@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 08 — Birth of Fold Mountains</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="8" data-duration="11.61">
+  <div class="sky"></div>
+  <svg class="contours" viewBox="0 0 1080 1920" fill="none"><path d="M-80 340 Q280 220 540 340 T1160 300" stroke="#7DD3FC" stroke-width="1.5" opacity=".48"/><path d="M-80 1280 Q280 1190 540 1280 T1160 1240" stroke="#06B6D4" stroke-width="1.3" stroke-dasharray="10 14" opacity=".42"/></svg>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">FOLD MOUNTAINS</span>
+    <span class="count"><b>08</b> / 13</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Tethys sediments folded up into Himalayan peaks">
+      <defs>
+        <linearGradient id="s8Snow" x1="540" y1="140" x2="540" y2="390" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset=".65" stop-color="#E0F2FE"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient>
+        <linearGradient id="s8Rock" x1="540" y1="220" x2="540" y2="660" gradientUnits="userSpaceOnUse"><stop stop-color="#35587B"/><stop offset="1" stop-color="#192F47"/></linearGradient>
+      </defs>
+      <!-- Label pill -->
+      <g id="s8-top" class="pop">
+        <rect x="270" y="64" width="540" height="68" rx="34" fill="#1B314A" stroke="#7DD3FC" stroke-width="3.5"/>
+        <text x="540" y="109" font-size="27" font-weight="900" fill="#E0F2FE" text-anchor="middle" letter-spacing="2">HIMALAYAS · FOLD MOUNTAINS</text>
+      </g>
+      <!-- Mountain Peaks -->
+      <g id="s8-range" class="pop">
+        <polygon points="150,656 320,308 490,656" fill="url(#s8Rock)" stroke="#F8FAFC" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M320 308 L266 418 L298 408 L320 436 L346 406 L376 420 Z" fill="url(#s8Snow)"/>
+        <polygon points="590,656 760,296 930,656" fill="url(#s8Rock)" stroke="#F8FAFC" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M760 296 L706 408 L738 398 L760 426 L786 396 L816 410 Z" fill="url(#s8Snow)"/>
+        <polygon points="310,656 540,176 770,656" fill="url(#s8Rock)" stroke="#E0F2FE" stroke-width="5.5" stroke-linejoin="round"/>
+        <path d="M540 176 L462 340 L500 326 L536 364 L574 322 L616 338 Z" fill="url(#s8Snow)"/>
+      </g>
+      <!-- Crumpled Sedimentary Strata Ribbons -->
+      <g id="s8-strata" fill="none" stroke-linecap="round">
+        <path d="M180 638 Q300 448 420 558 T660 546 T900 638" stroke="#F59E0B" stroke-width="14"/>
+        <path d="M210 644 Q320 492 435 588 T650 578 T870 644" stroke="#06B6D4" stroke-width="11"/>
+        <path d="M240 650 Q340 540 445 616 T640 608 T840 650" stroke="#7DD3FC" stroke-width="9"/>
+      </g>
+      <!-- Colliding Slabs -->
+      <g id="s8-plates" class="pop">
+        <rect x="86" y="656" width="448" height="92" rx="18" fill="#D97706" stroke="#FEF3C7" stroke-width="4"/>
+        <line x1="146" y1="702" x2="386" y2="702" stroke="#FEF3C7" stroke-width="10" stroke-linecap="round"/>
+        <polygon points="418,702 376,678 376,726" fill="#FEF3C7"/>
+        <rect x="546" y="656" width="448" height="92" rx="18" fill="#2B4B6B" stroke="#E0F2FE" stroke-width="4"/>
+        <line x1="934" y1="702" x2="694" y2="702" stroke="#E0F2FE" stroke-width="10" stroke-linecap="round"/>
+        <polygon points="662,702 704,678 704,726" fill="#E0F2FE"/>
+      </g>
+      <!-- Bottom Legend Pill -->
+      <g id="s8-pill" class="pop">
+        <rect x="230" y="794" width="620" height="72" rx="36" fill="#0A1624" stroke="#06B6D4" stroke-width="3.5"/>
+        <text x="540" y="841" font-size="26" font-weight="800" fill="#67E8F9" text-anchor="middle">Tethys Sediments Dabkar Pahad Ban Gaye!</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">MOUNTAIN BIRTH</div>
+    <div class="caption s">Tethys Sea ki zameen aur <span class="o">sediments</span> plates ke beech dabkar upar uth gaye — aur khade hue <span class="i">Himalayas</span>!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-08"></b></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("himalayas-scene-08", 11.61, function (tl) {
+    tl.from("#s8-top", { y: -26, opacity: 0, duration: .45, ease: "back.out(1.7)" }, .1)
+      .from("#s8-plates", { y: 46, opacity: 0, duration: .55, ease: "power3.out" }, .25)
+      .from("#s8-range", { scaleY: .15, y: 120, opacity: 0, duration: 1.0, ease: "back.out(1.4)", transformOrigin: "center bottom" }, .65)
+      .from("#s8-strata path", { opacity: 0, y: 34, stagger: .2, duration: .65, ease: "power3.out" }, 1.45)
+      .from("#s8-pill", { y: 34, opacity: 0, duration: .5, ease: "power3.out" }, 2.2)
+      .to("#s8-range", { y: -12, duration: 2.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.0)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .16);
+  });
+</script>
+</body>
+</html>

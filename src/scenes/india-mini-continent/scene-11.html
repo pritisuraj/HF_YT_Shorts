@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 11 — Subcontinent vs Continent</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="11" data-duration="15.98">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 11 • SUBCONTINENT</span>
+    <span class="count"><b>11</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Area comparison and Eurasia connection">
+      <!-- Top Box: Full Continent (Eurasia) + Connected India -->
+      <g id="s11-eu" class="pop">
+        <rect x="108" y="424" width="864" height="330" rx="48" fill="#1D2E47" stroke="#38BDF8" stroke-width="5"/>
+        <text x="540" y="514" font-size="42" font-weight="900" fill="#38BDF8" text-anchor="middle">EURASIA LANDMASS</text>
+        <text x="540" y="560" font-size="25" font-weight="700" fill="#94A3B8" text-anchor="middle">Full Continent — North se Juda Hua</text>
+        <!-- Connected India lobe -->
+        <g id="s11-in">
+          <path d="M402 652 L678 652 L540 886 Z" fill="#F97316" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="440" y="618" width="200" height="54" rx="27" fill="#0B1320" stroke="#FBBF24" stroke-width="3.5"/>
+          <text x="540" y="654" font-size="22" font-weight="900" fill="#FBBF24" text-anchor="middle">JOINED HERE</text>
+          <text x="540" y="746" font-size="34" font-weight="900" fill="#0B1320" text-anchor="middle">INDIA</text>
+        </g>
+      </g>
+      <!-- Comparison Chips -->
+      <g id="s11-c1" class="pop" transform="translate(88, 926)">
+        <rect width="424" height="104" rx="30" fill="#1D2E47" stroke="#FBBF24" stroke-width="3.5"/>
+        <text x="212" y="48" font-size="28" font-weight="900" fill="#FBBF24" text-anchor="middle">Smaller Area</text>
+        <text x="212" y="82" font-size="22" font-weight="700" fill="#94A3B8" text-anchor="middle">~3.28M sq km</text>
+      </g>
+      <g id="s11-c2" class="pop" transform="translate(568, 926)">
+        <rect width="424" height="104" rx="30" fill="#1D2E47" stroke="#38BDF8" stroke-width="3.5"/>
+        <text x="212" y="48" font-size="28" font-weight="900" fill="#38BDF8" text-anchor="middle">Not Separate</text>
+        <text x="212" y="82" font-size="22" font-weight="700" fill="#94A3B8" text-anchor="middle">Connected to Eurasia</text>
+      </g>
+      <!-- Final Verdict Pill -->
+      <g id="s11-verdict" class="pop">
+        <rect x="200" y="1062" width="680" height="84" rx="42" fill="#F97316" stroke="#F8FAFC" stroke-width="4"/>
+        <text x="540" y="1116" font-size="34" font-weight="900" fill="#0B1320" text-anchor="middle">SUBCONTINENT = MINI CONTINENT</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">ISLIYE SUBCONTINENT</div>
+    <div class="caption s">Area chhota hai aur north mein <span class="c">Eurasia</span> se juda hai — isliye ise <span class="a">Subcontinent (Mini Continent)</span> kehte hain!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-11"></b></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("india-scene-11", 15.98, function (tl) {
+    tl.from("#s11-eu", { y: -40, opacity: 0, duration: .55, ease: "back.out(1.5)" }, .12)
+      .from("#s11-in", { y: 40, scale: .84, opacity: 0, duration: .55, ease: "back.out(1.6)" }, .65)
+      .from("#s11-c1", { x: -45, opacity: 0, duration: .45, ease: "power3.out" }, 1.65)
+      .from("#s11-c2", { x: 45, opacity: 0, duration: .45, ease: "power3.out" }, 2.2)
+      .from("#s11-verdict", { scale: .6, opacity: 0, duration: .55, ease: "back.out(2)" }, 3.0)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .18);
+  });
+</script>
+</body>
+</html>

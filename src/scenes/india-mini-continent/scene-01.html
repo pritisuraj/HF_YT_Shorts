@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 01 — India: Mini Continent?</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="1" data-duration="4.5">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 1 • THE HOOK</span>
+    <span class="count"><b>01</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="India biome diversity map">
+      <defs>
+        <radialGradient id="s1g"><stop stop-color="#F97316" stop-opacity=".30"/><stop offset=".6" stop-color="#38BDF8" stop-opacity=".12"/><stop offset="1" stop-color="#0B1320" stop-opacity="0"/></radialGradient>
+        <linearGradient id="s1Fill" x1="360" y1="390" x2="660" y2="1040" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#FB923C"/><stop offset=".5" stop-color="#F97316"/><stop offset="1" stop-color="#EA580C"/>
+        </linearGradient>
+        <clipPath id="s1Clip">
+          <path d="M510 410 L548 415 L574 446 L568 484 L602 514 L638 540 L686 566 L726 576 L754 560 L796 548 L814 570 L794 600 L778 638 L748 640 L730 610 L708 628 L690 670 L702 702 L678 740 L634 788 L596 848 L572 916 L554 988 L536 1048 L522 1050 L502 998 L474 932 L456 864 L438 800 L424 754 L382 746 L350 714 L366 684 L404 674 L392 636 L424 594 L464 558 L488 518 L470 472 L488 432 Z"/>
+        </clipPath>
+      </defs>
+      <circle cx="540" cy="740" r="440" fill="url(#s1g)"/>
+      <g id="s1-rings">
+        <circle cx="540" cy="740" r="395" fill="none" stroke="#314869" stroke-width="3" stroke-dasharray="10 14"/>
+        <circle cx="540" cy="740" r="295" fill="none" stroke="#38BDF8" stroke-width="2" opacity=".28"/>
+      </g>
+      <!-- India Silhouette -->
+      <g id="s1-map" class="pop">
+        <g clip-path="url(#s1Clip)">
+          <rect x="320" y="380" width="520" height="700" fill="url(#s1Fill)"/>
+          <path d="M450 390 L620 390 L608 510 L548 528 L452 504 Z" fill="#F8FAFC" opacity=".92"/>
+          <path d="M438 564 L578 538 L696 582 L708 646 L598 668 L458 650 L424 602 Z" fill="#10B981" opacity=".9"/>
+          <path d="M446 776 Q536 756 614 816 L554 986 L526 1052 L470 920 Z" fill="#C2410C" opacity=".36"/>
+        </g>
+        <path d="M510 410 L548 415 L574 446 L568 484 L602 514 L638 540 L686 566 L726 576 L754 560 L796 548 L814 570 L794 600 L778 638 L748 640 L730 610 L708 628 L690 670 L702 702 L678 740 L634 788 L596 848 L572 916 L554 988 L536 1048 L522 1050 L502 998 L474 932 L456 864 L438 800 L424 754 L382 746 L350 714 L366 684 L404 674 L392 636 L424 594 L464 558 L488 518 L470 472 L488 432 Z" fill="none" stroke="#F8FAFC" stroke-width="7" stroke-linejoin="round"/>
+        <!-- Islands -->
+        <circle cx="412" cy="968" r="9" fill="#F97316" stroke="#F8FAFC" stroke-width="2.5"/>
+        <circle cx="400" cy="994" r="6" fill="#F97316" stroke="#F8FAFC" stroke-width="2.5"/>
+        <ellipse cx="716" cy="872" rx="9" ry="22" transform="rotate(-12 716 872)" fill="#10B981" stroke="#F8FAFC" stroke-width="2.5"/>
+        <ellipse cx="726" cy="928" rx="8" ry="18" transform="rotate(-8 726 928)" fill="#10B981" stroke="#F8FAFC" stroke-width="2.5"/>
+      </g>
+      <!-- Dashed connectors -->
+      <g id="s1-lines" opacity=".7">
+        <line x1="468" y1="484" x2="294" y2="472" stroke="#F8FAFC" stroke-width="3" stroke-dasharray="7 9"/>
+        <line x1="786" y1="538" x2="862" y2="488" stroke="#38BDF8" stroke-width="3" stroke-dasharray="7 9"/>
+        <line x1="378" y1="692" x2="262" y2="788" stroke="#F97316" stroke-width="3" stroke-dasharray="7 9"/>
+        <line x1="600" y1="898" x2="824" y2="858" stroke="#38BDF8" stroke-width="3" stroke-dasharray="7 9"/>
+      </g>
+      <!-- Biome 1: Snow Peak -->
+      <g id="s1-b1" class="pop" transform="translate(152, 404)">
+        <rect width="142" height="142" rx="36" fill="#1D2E47" stroke="#F8FAFC" stroke-width="4.5"/>
+        <path d="M24 106 L60 40 L92 96 L108 68 L120 106 Z" fill="#94A3B8"/>
+        <path d="M60 40 L44 68 L58 62 L68 72 L76 64 Z" fill="#F8FAFC"/>
+        <text x="71" y="129" font-size="20" font-weight="800" text-anchor="middle" fill="#F8FAFC">BARF</text>
+      </g>
+      <!-- Biome 2: Monsoon Cloud -->
+      <g id="s1-b2" class="pop" transform="translate(812, 402)">
+        <rect width="142" height="142" rx="36" fill="#1D2E47" stroke="#38BDF8" stroke-width="4.5"/>
+        <path d="M40 72 C26 72 22 58 30 48 C34 32 50 26 64 32 C72 18 94 22 98 38 C110 40 116 54 108 66 C104 72 96 72 88 72 Z" fill="#38BDF8"/>
+        <line x1="50" y1="82" x2="42" y2="98" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+        <line x1="72" y1="82" x2="64" y2="98" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+        <line x1="94" y1="82" x2="86" y2="98" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+        <text x="71" y="129" font-size="20" font-weight="800" text-anchor="middle" fill="#38BDF8">JUNGLE</text>
+      </g>
+      <!-- Biome 3: Desert Sun -->
+      <g id="s1-b3" class="pop" transform="translate(122, 742)">
+        <rect width="142" height="142" rx="36" fill="#1D2E47" stroke="#F97316" stroke-width="4.5"/>
+        <circle cx="71" cy="50" r="22" fill="#FBBF24"/>
+        <path d="M18 96 Q48 66 78 90 Q102 74 124 96 L124 108 L18 108 Z" fill="#F97316"/>
+        <text x="71" y="129" font-size="18" font-weight="800" text-anchor="middle" fill="#F97316">REGISTAN</text>
+      </g>
+      <!-- Biome 4: Ocean Waves -->
+      <g id="s1-b4" class="pop" transform="translate(806, 790)">
+        <rect width="142" height="142" rx="36" fill="#1D2E47" stroke="#38BDF8" stroke-width="4.5"/>
+        <path d="M22 48 Q42 30 62 48 T102 48 T122 48" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M22 72 Q42 54 62 72 T102 72 T122 72" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M22 96 Q42 78 62 96 T102 96 T122 96" stroke="#10B981" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <text x="71" y="129" font-size="18" font-weight="800" text-anchor="middle" fill="#10B981">SAMUNDAR</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">CLASS 10 GEOGRAPHY ATLAS</div>
+    <div class="hero-title">Barf, registan, jungle<br>aur <span class="a">samundar</span> — sab ek desh!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i><b id="bar-01"></b></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("india-scene-01", 4.5, function (tl) {
+    tl.from("#s1-rings", { scale: .84, opacity: 0, duration: .6, ease: "power3.out", transformOrigin: "center" }, 0)
+      .from("#s1-map", { scale: .82, y: 40, opacity: 0, duration: .65, ease: "back.out(1.6)" }, .08)
+      .from("#s1-lines", { opacity: 0, duration: .45, ease: "power2.out" }, .55)
+      .from("#s1-b1", { x: -46, scale: .75, opacity: 0, duration: .45, ease: "back.out(1.9)" }, .55)
+      .from("#s1-b3", { x: -46, scale: .75, opacity: 0, duration: .45, ease: "back.out(1.9)" }, .95)
+      .from("#s1-b2", { x: 46, scale: .75, opacity: 0, duration: .45, ease: "back.out(1.9)" }, 1.35)
+      .from("#s1-b4", { x: 46, scale: .75, opacity: 0, duration: .45, ease: "back.out(1.9)" }, 1.75)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .08)
+      .from(".hero-title", { y: 36, opacity: 0, duration: .45, ease: "power3.out" }, .16)
+      .to("#s1-map", { y: -12, duration: 1.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.2);
+  });
+</script>
+</body>
+</html>

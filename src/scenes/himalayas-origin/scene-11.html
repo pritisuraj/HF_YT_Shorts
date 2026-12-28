@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 11 — Still Pushing North</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="11" data-duration="7.88">
+  <div class="sky"></div>
+  <svg class="contours" viewBox="0 0 1080 1920" fill="none"><path d="M-60 400 Q280 320 540 400 T1140 370" stroke="#F59E0B" stroke-width="1.3" opacity=".32"/></svg>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">THE TWIST • STILL MOVING</span>
+    <span class="count"><b>11</b> / 13</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 0 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="Indian plate still moving north every year">
+      <!-- Top Twist Banner -->
+      <g id="s11-top" class="pop">
+        <rect x="260" y="136" width="560" height="72" rx="36" fill="#1B314A" stroke="#F59E0B" stroke-width="3.5"/>
+        <text x="540" y="182" font-size="28" font-weight="900" fill="#F59E0B" text-anchor="middle" letter-spacing="2">INDIAN PLATE RUKI NAHI HAI!</text>
+      </g>
+      <!-- Moving Plate Track -->
+      <rect x="96" y="456" width="888" height="22" rx="11" fill="#1B314A" stroke="#2C4968" stroke-width="3"/>
+      <!-- Indian Plate -->
+      <g id="s11-ind" class="pop">
+        <rect x="130" y="346" width="380" height="240" rx="36" fill="#D97706" stroke="#FEF3C7" stroke-width="5"/>
+        <text x="320" y="446" font-size="38" font-weight="900" fill="#FEF3C7" text-anchor="middle">INDIAN</text>
+        <text x="320" y="494" font-size="38" font-weight="900" fill="#FEF3C7" text-anchor="middle">PLATE</text>
+        <line x1="210" y1="538" x2="412" y2="538" stroke="#FEF3C7" stroke-width="10" stroke-linecap="round"/>
+        <polygon points="444,538 400,514 400,562" fill="#FEF3C7"/>
+      </g>
+      <!-- Eurasian Wall -->
+      <g id="s11-eur" class="pop">
+        <rect x="650" y="310" width="300" height="312" rx="36" fill="#2B4B6B" stroke="#7DD3FC" stroke-width="5"/>
+        <text x="800" y="460" font-size="34" font-weight="900" fill="#E0F2FE" text-anchor="middle">EURASIA</text>
+        <text x="800" y="508" font-size="24" font-weight="700" fill="#7DD3FC" text-anchor="middle" letter-spacing="2">PLATE</text>
+      </g>
+      <!-- Ruler Speed Badge -->
+      <g id="s11-ruler" class="pop">
+        <rect x="200" y="684" width="680" height="148" rx="36" fill="#1B314A" stroke="#06B6D4" stroke-width="4.5"/>
+        <g stroke="#7DD3FC" stroke-width="4">
+          <line x1="260" y1="684" x2="260" y2="718"/><line x1="330" y1="684" x2="330" y2="706"/>
+          <line x1="400" y1="684" x2="400" y2="718"/><line x1="470" y1="684" x2="470" y2="706"/>
+          <line x1="540" y1="684" x2="540" y2="718"/><line x1="610" y1="684" x2="610" y2="706"/>
+          <line x1="680" y1="684" x2="680" y2="718"/><line x1="750" y1="684" x2="750" y2="706"/>
+          <line x1="820" y1="684" x2="820" y2="718"/>
+        </g>
+        <text x="540" y="772" font-size="38" font-weight="900" fill="#E0F2FE" text-anchor="middle">Kuch cm / Saal — NORTH Push!</text>
+        <text x="540" y="812" font-size="22" font-weight="700" fill="#67E8F9" text-anchor="middle" letter-spacing="2">AAJ BHI CHALU HAI</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">KAHANI ABHI KHATAM NAHI</div>
+    <div class="caption s"><span class="o">Indian Plate</span> ab bhi ruki nahi — woh har saal kuch <span class="i">centimetres north</span> push kar rahi hai!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-11"></b></i><i></i><i></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("himalayas-scene-11", 7.88, function (tl) {
+    tl.from("#s11-top", { y: -26, opacity: 0, duration: .45, ease: "back.out(1.7)" }, .1)
+      .from("#s11-eur", { x: 60, opacity: 0, duration: .55, ease: "power3.out" }, .3)
+      .from("#s11-ind", { x: -100, opacity: 0, duration: .6, ease: "back.out(1.5)" }, .45)
+      .from("#s11-ruler", { y: 46, opacity: 0, duration: .55, ease: "back.out(1.5)" }, 1.1)
+      .to("#s11-ind", { x: 86, duration: 4.2, ease: "sine.inOut" }, 1.5)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35 }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .16);
+  });
+</script>
+</body>
+</html>

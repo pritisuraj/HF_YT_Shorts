@@ -1,0 +1,64 @@
+{
+  "topic": "ravan-10-heads",
+  "audio": "voice.wav",
+  "duration": 76.81,
+  "fps": 30,
+  "frames": 2304,
+  "generatedAt": "2026-12-23T10:21:43.376Z",
+  "alignment": {
+    "method": "whisper-text",
+    "model": "base",
+    "language": "hi",
+    "words": 168
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 4.64,
+      "duration": 4.64
+    },
+    {
+      "index": 2,
+      "start": 4.64,
+      "end": 19.76,
+      "duration": 15.12
+    },
+    {
+      "index": 3,
+      "start": 19.76,
+      "end": 31.82,
+      "duration": 12.06
+    },
+    {
+      "index": 4,
+      "start": 31.82,
+      "end": 42.22,
+      "duration": 10.4
+    },
+    {
+      "index": 5,
+      "start": 42.22,
+      "end": 54.81,
+      "duration": 12.59
+    },
+    {
+      "index": 6,
+      "start": 54.81,
+      "end": 63.99,
+      "duration": 9.18
+    },
+    {
+      "index": 7,
+      "start": 63.99,
+      "end": 68.9,
+      "duration": 4.91
+    },
+    {
+      "index": 8,
+      "start": 68.9,
+      "end": 76.81,
+      "duration": 7.91
+    }
+  ]
+}

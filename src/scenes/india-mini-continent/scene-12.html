@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Scene 12 — Summary & CTA</title>
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<div class="stage" data-scene="12" data-duration="19.84">
+  <div class="sky"></div><div class="grid"></div><div class="dots"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="vignette"></div>
+  <div class="topbar">
+    <span class="pill">SCENE 12 • SUMMARY</span>
+    <span class="count"><b>12</b> / 12</span>
+  </div>
+  <div class="art">
+    <svg class="hero" viewBox="0 260 1080 990" xmlns="http://www.w3.org/2000/svg" aria-label="4 out of 5 mini continent summary and CTA">
+      <defs>
+        <radialGradient id="s12g"><stop stop-color="#10B981" stop-opacity=".26"/><stop offset=".6" stop-color="#F97316" stop-opacity=".14"/><stop offset="1" stop-color="#0B1320" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="540" cy="700" r="420" fill="url(#s12g)"/>
+      <!-- Big Hero Badge -->
+      <g id="s12-badge" class="pop">
+        <rect x="148" y="420" width="784" height="304" rx="54" fill="#1D2E47" stroke="#10B981" stroke-width="6"/>
+        <rect x="366" y="460" width="348" height="60" rx="30" fill="#10B981"/>
+        <text x="540" y="500" font-size="30" font-weight="900" fill="#0B1320" text-anchor="middle">FINAL SCORE: 4 / 5</text>
+        <text x="540" y="616" font-size="72" font-weight="900" fill="#F97316" text-anchor="middle">MINI CONTINENT</text>
+        <text x="540" y="676" font-size="29" font-weight="700" fill="#F8FAFC" text-anchor="middle">Plate · Borders · Climate · Culture ✓</text>
+      </g>
+      <!-- CTA 1: Comment -->
+      <g id="s12-cta1" class="pop" transform="translate(130, 796)">
+        <rect width="820" height="122" rx="40" fill="#162338" stroke="#38BDF8" stroke-width="4.5"/>
+        <circle cx="76" cy="61" r="34" fill="#38BDF8"/>
+        <text x="76" y="73" font-size="36" font-weight="900" fill="#0B1320" text-anchor="middle">💬</text>
+        <text x="456" y="56" font-size="32" font-weight="900" fill="#F8FAFC" text-anchor="middle">Aap kis STATE se ho?</text>
+        <text x="456" y="94" font-size="26" font-weight="700" fill="#38BDF8" text-anchor="middle">Wahan ka best mausam comment karein!</text>
+      </g>
+      <!-- CTA 2: Follow -->
+      <g id="s12-cta2" class="pop" transform="translate(150, 962)">
+        <rect width="780" height="106" rx="53" fill="#F97316" stroke="#F8FAFC" stroke-width="4.5"/>
+        <text x="390" y="66" font-size="35" font-weight="900" fill="#0B1320" text-anchor="middle">FOLLOW FOR GEOGRAPHY SHORTS</text>
+      </g>
+    </svg>
+  </div>
+  <div class="copy">
+    <div class="kicker">COMMENT &amp; FOLLOW</div>
+    <div class="caption xs">Aap India ke kis <span class="c">state</span> se ho aur wahan ka <span class="m">best mausam</span> kaun-sa hai? Comment karein &amp; <span class="a">follow</span> karein!</div>
+  </div>
+  <div class="footer">
+    <div class="rail"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i><b id="bar-12"></b></i></div>
+    <div class="brand"><span>HYPERFRAMES SHORTS</span><span class="dots3"><span></span><span></span><span></span></span></div>
+  </div>
+</div>
+<script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="motion.js"></script>
+<script>
+  window.registerScene("india-scene-12", 19.84, function (tl) {
+    tl.from("#s12-badge", { scale: .78, opacity: 0, duration: .6, ease: "back.out(1.7)" }, .12)
+      .from("#s12-cta1", { y: 46, opacity: 0, duration: .5, ease: "back.out(1.6)" }, 1.25)
+      .from("#s12-cta2", { scale: .7, opacity: 0, duration: .52, ease: "back.out(2)" }, 2.25)
+      .to("#s12-cta2", { scale: 1.04, duration: .8, yoyo: true, repeat: 2, ease: "sine.inOut" }, 3.1)
+      .from(".copy .kicker", { x: -24, opacity: 0, duration: .35, ease: "power2.out" }, .08)
+      .from(".caption", { y: 32, opacity: 0, duration: .45, ease: "power3.out" }, .18);
+  });
+</script>
+</body>
+</html>

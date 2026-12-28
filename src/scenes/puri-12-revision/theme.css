@@ -1,0 +1,178 @@
+/* ============================================================================
+   puri-12-revision — Obsidian Royal Night Finale Palette Override
+   Inherits global v2 foundation (src/templates/v2/base.css).
+   Only overrides :root palette tokens & scene-specific image/card framing.
+   All typography minimums & max-2-line captions inherit from v2 base.css.
+   ============================================================================ */
+:root {
+  --ground: #0B0B10;
+  --ground-inner: #171722;
+  --surface: #171722;
+  --surface-hi: #222233;
+  --border: rgba(245, 158, 11, 0.45);
+
+  --ink: #FAFAFA;
+  --muted: #94A3B8;
+  --deep-ink: #0B0B10;
+
+  --cyan: #8B5CF6;
+  --coral: #F59E0B;
+  --gold: #F59E0B;
+  --mint: #8B5CF6;
+  --glow-warm: rgba(245, 158, 11, 0.28);
+  --glow-warm-soft: rgba(245, 158, 11, 0.16);
+  --glow-cool: rgba(139, 92, 246, 0.28);
+}
+
+.topic-pill {
+  background: rgba(23, 23, 34, 0.96);
+  border-color: rgba(245, 158, 11, 0.88);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.68), 0 0 36px rgba(245, 158, 11, 0.28);
+  color: var(--ink);
+  font-size: 46px;
+  letter-spacing: 0.11em;
+}
+/* Literal bullet is inside the pill text ("• OPSC REVISION") so hide pseudo-dot */
+.topic-pill::before {
+  display: none;
+}
+
+.finale-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.26) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.26) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
+}
+
+.callout-pill {
+  background: rgba(23, 23, 34, 0.96);
+}
+.callout-pill.gold,
+.callout-pill.coral {
+  border-color: rgba(245, 158, 11, 0.94);
+  color: #F59E0B;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58), 0 0 26px rgba(245, 158, 11, 0.30);
+}
+.callout-pill.cyan,
+.callout-pill.mint {
+  border-color: rgba(139, 92, 246, 0.94);
+  color: #C4B5FD;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58), 0 0 26px rgba(139, 92, 246, 0.34);
+}
+
+.hero-stage {
+  top: 230px;
+  height: 1020px;
+}
+
+.hero-img-wrap {
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.hero-img {
+  max-width: 920px;
+  max-height: 920px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 46px rgba(245, 158, 11, 0.24));
+}
+
+/* Full-width centered bottom captions — inherit 72px max-2-line rules from v2 base.css */
+.caption-zone {
+  bottom: 140px;
+}
+.caption-v2 {
+  text-align: center;
+}
+.caption-v2 .word.active {
+  color: #F59E0B;
+  text-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(245, 158, 11, 0.76);
+}
+
+.scene-sub-label {
+  position: absolute;
+  z-index: 6;
+  left: 56px;
+  right: 56px;
+  top: 1290px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scene-sub-label span.gold { color: #F59E0B; }
+.scene-sub-label span.violet { color: #C4B5FD; }
+.scene-sub-label span.ivory { color: #FAFAFA; }
+
+.compare-grid.topic-compare {
+  top: 390px;
+  bottom: auto;
+  height: auto;
+}
+.compare-grid.topic-compare .compare-card {
+  background: rgba(23, 23, 34, 0.96);
+  min-height: 520px;
+  padding: 46px 34px;
+  border-width: 3px;
+}
+.compare-grid.topic-compare .compare-card.left {
+  border-color: rgba(245, 158, 11, 0.92);
+}
+.compare-grid.topic-compare .compare-card.right {
+  border-color: rgba(139, 92, 246, 0.92);
+}
+.compare-grid.topic-compare .compare-card.left .compare-badge {
+  background: rgba(245, 158, 11, 0.16);
+  color: #F59E0B;
+}
+.compare-grid.topic-compare .compare-card.right .compare-badge {
+  background: rgba(139, 92, 246, 0.18);
+  color: #C4B5FD;
+}
+
+.cta-binary.topic-cta {
+  top: 460px;
+  bottom: auto;
+  padding: 58px 44px;
+  border-radius: 40px;
+  border: 2.5px solid rgba(245, 158, 11, 0.85);
+  background: rgba(23, 23, 34, 0.96);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68), 0 0 48px rgba(139, 92, 246, 0.28);
+}
+.cta-binary.topic-cta .cta-option {
+  background: #0B0B10;
+}
+.cta-binary.topic-cta .cta-option.a {
+  border-color: rgba(245, 158, 11, 0.92);
+}
+.cta-binary.topic-cta .cta-option.b {
+  border-color: rgba(139, 92, 246, 0.92);
+}
+.cta-binary.topic-cta .cta-option.a .opt-key {
+  background: #F59E0B;
+  color: #0B0B10;
+}
+.cta-binary.topic-cta .cta-option.b .opt-key {
+  background: #8B5CF6;
+  color: #FAFAFA;
+}
+.cta-binary.topic-cta .cta-comment-hint {
+  background: rgba(139, 92, 246, 0.18);
+  border-color: rgba(139, 92, 246, 0.82);
+  color: #F59E0B;
+}

@@ -1,0 +1,157 @@
+{
+  "topic": "puri-12-revision",
+  "title": "Complete OPSC Revision — 10 Rapid-Fire Exam Facts & Master Summary",
+  "series": "OPSC Puri Jagannath Temple Mini-Series (Part 12 — Finale)",
+  "language": "hi-IN",
+  "pipeline": "v2",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "ओपीएससी एएसओ और प्रीलिम्स में पुरी जगन्नाथ मंदिर से ये दस फैक्ट्स बार-बार पूछे जाते हैं — साठ सेकंड में पूरा रैपिड-फायर रिवीज़न! नंबर एक फाउंडर: अनंतवर्मन चोडगंगा देव, ईस्टर्न गंगा डायनेस्टी, बारहवीं सदी। नंबर दो ट्राइबल ओरिजिन: सवर जनजाति के विश्वावसु और नीलमाधव — जिनकी परंपरा आज दैतापति निभाते हैं। नंबर तीन गोवर्धन मठ: आदि शंकराचार्य का पूर्व आम्नाय पीठ; पहले आचार्य पद्मपादाचार्य और वेद ऋग्वेद। नंबर चार आर्किटेक्चर: पंचरथ कलिंग शैली, दो सौ चौदह फीट ऊंचा रेखा देउल, बिना चूना या लोहे की कील के, चार द्वार — पूर्व में सिंहद्वार। नंबर पांच नवकलेवर: जोड़ा आषाढ़ में पवित्र नीम दारु से पुनर्जन्म — आठ, बारह या उन्नीस साल में, समाधि कोइली वैकुंठ में। नंबर छह रथ यात्रा रथ: नंदीघोष सोलह पहिए जगन्नाथ जी, तालध्वज चौदह बलभद्र जी, और दर्पदलन बारह सुभद्रा जी। नंबर सात छेरा पहंरा: गजपति महाराज सोने की झाड़ू से रथ साफ करते हैं — समानता का प्रतीक। नंबर आठ महाप्रसाद: रोष घर में सात सौ बावन चूल्हे और सात मटके, और आनंद बाज़ार में बिना जाति-भेद के प्रसाद। नंबर नौ गवर्नेंस: श्री जगन्नाथ मंदिर एक्ट उन्नीस सौ पचपन और एसजेटीए; गजपति महाराज आद्य सेवक हैं। नंबर दस कल्चर और हेरिटेज: बड़शृंगार में जयदेव का गीत गोविंद, ओडिसी व महारी, पट्टचित्र, और पचहत्तर मीटर परिक्रमा कॉरिडोर। इस पूरे बारह-पार्ट सीरीज़ का सबसे फेवरेट टॉपिक कौन सा था? कमेंट में नंबर लिखो एक से बारह, और अगली ओडिशा सीरीज़ सजेस्ट करो!",
+  "text_caption": "OPSC ASO aur Prelims mein Puri Jagannath Mandir se ye 10 facts baar-baar pooche jaate hain — 60 seconds mein poora rapid-fire revision! 1. Founder: Anantavarman Chodaganga Deva, Eastern Ganga dynasty, 12th century CE. 2. Tribal Origin: Savara tribe ke Viswavasu aur Nilamadhaba — jinki lineage Daitapatis nibhaate hain. 3. Govardhana Matha: Adi Shankaracharya ka Purva Amnaya Peetha; first head Padmapadacharya aur Rigveda. 4. Architecture: Pancharatha Kalinga style, 214 ft Rekha Deula, zero mortar ya iron nails, 4 Dwaras — East mein Singhadwara. 5. Nabakalebara: Joda Ashadha mein sacred Daru Neem re-embodiment — 8, 12 ya 19 saal mein, burial Koili Vaikuntha mein. 6. Rath Yatra chariots: Nandighosha 16 wheels Jagannath, Taladhwaja 14 Balabhadra, aur Darpadalana 12 Subhadra. 7. Chhera Pahanra: Gajapati King golden broom se rath sweep karte hain — equality ka symbol. 8. Mahaprasad: Rosha Ghara mein 752 hearths aur 7 stacked clay pots, aur Anand Bazar mein caste-free sacred dining. 9. Governance: Shri Jagannath Temple Act 1955 aur SJTA; Gajapati Maharaja Adya Sevaka hain. 10. Culture aur Heritage: Badasinghara mein Jayadeva ka Gita Govinda, Odissi Mahari, Pattachitra, aur 75m Parikrama Corridor. Is poore 12-part series ka sabse favourite topic kaunsa tha? Comment mein number likho 1 se 12 aur next Odisha series suggest karo!",
+  "palette": {
+    "bg": "#0B0B10",
+    "surface": "#171722",
+    "primary": "#F59E0B",
+    "secondary": "#8B5CF6",
+    "text": "#FAFAFA",
+    "muted": "#94A3B8"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "topicPill": "• OPSC REVISION",
+      "heroMode": "image",
+      "heroAsset": "./assets/1.png",
+      "visualCue": "Royal obsidian-night finale medallion with glowing golden Puri Shikhara crest surrounded by 10 numbered orbital fact nodes, imperial violet revision arcs, and non-crossing dashed leader lines",
+      "text_devanagari": "ओपीएससी एएसओ और प्रीलिम्स में पुरी जगन्नाथ मंदिर से ये दस फैक्ट्स बार-बार पूछे जाते हैं — साठ सेकंड में पूरा रैपिड-फायर रिवीज़न!",
+      "text_caption": "OPSC ASO aur Prelims mein Puri Jagannath Mandir se ye 10 facts baar-baar pooche jaate hain — 60 seconds mein poora rapid-fire revision!",
+      "callouts": [
+        { "label": "10 EXAM FACTS", "color": "gold", "from": [220, 290], "to": [420, 415] },
+        { "label": "MASTER FINALE", "color": "cyan", "from": [860, 295], "to": [650, 420] }
+      ]
+    },
+    {
+      "index": 2,
+      "topicPill": "• OPSC REVISION",
+      "heroMode": "svg",
+      "visualCue": "2-column .compare-grid / .compare-card rapid-fire recap covering Fact 1 (Founder: Anantavarman Chodaganga Deva, Eastern Ganga, 12th c. CE) and Fact 2 (Tribal Origin: Savara tribe, Nilamadhaba/Viswavasu & Daitapatis)",
+      "text_devanagari": "नंबर एक फाउंडर: अनंतवर्मन चोडगंगा देव, ईस्टर्न गंगा डायनेस्टी, बारहवीं सदी। नंबर दो ट्राइबल ओरिजिन: सवर जनजाति के विश्वावसु और नीलमाधव — जिनकी परंपरा आज दैतापति निभाते हैं।",
+      "text_caption": "1. Founder: Anantavarman Chodaganga Deva, Eastern Ganga dynasty, 12th century CE. 2. Tribal Origin: Savara tribe ke Viswavasu aur Nilamadhaba — jinki lineage Daitapatis nibhaate hain.",
+      "compareCards": [
+        {
+          "badge": "FACT 01 · FOUNDER",
+          "title": "Chodaganga Deva",
+          "desc": "Eastern Ganga dynasty · 12th century CE"
+        },
+        {
+          "badge": "FACT 02 · TRIBAL ORIGIN",
+          "title": "Savara & Nilamadhaba",
+          "desc": "Viswavasu lineage carried by Daitapatis"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "topicPill": "• OPSC REVISION",
+      "heroMode": "svg",
+      "visualCue": "Compass-rose diagram of India highlighting the East (Purva Amnaya) Govardhana Matha Peetha founded by Adi Shankaracharya, with glowing gold badge for Padmapadacharya and Rigveda",
+      "text_devanagari": "नंबर तीन गोवर्धन मठ: आदि शंकराचार्य का पूर्व आम्नाय पीठ; पहले आचार्य पद्मपादाचार्य और वेद ऋग्वेद।",
+      "text_caption": "3. Govardhana Matha: Adi Shankaracharya ka Purva Amnaya Peetha; first head Padmapadacharya aur Rigveda.",
+      "callouts": [
+        { "label": "PURVA AMNAYA", "color": "gold", "from": [225, 300], "to": [430, 430] },
+        { "label": "RIGVEDA PEETHA", "color": "cyan", "from": [855, 300], "to": [645, 430] }
+      ]
+    },
+    {
+      "index": 4,
+      "topicPill": "• OPSC REVISION",
+      "heroMode": "image",
+      "heroAsset": "./assets/4.png",
+      "visualCue": "Architectural elevation blueprint of the 214 ft Pancharatha Kalinga Rekha Deula with zero mortar/iron-nails callout icon and 4 cardinal Dwaras highlighting East Singhadwara",
+      "text_devanagari": "नंबर चार आर्किटेक्चर: पंचरथ कलिंग शैली, दो सौ चौदह फीट ऊंचा रेखा देउल, बिना चूना या लोहे की कील के, चार द्वार — पूर्व में सिंहद्वार।",
+      "text_caption": "4. Architecture: Pancharatha Kalinga style, 214 ft Rekha Deula, zero mortar ya iron nails, 4 Dwaras — East mein Singhadwara.",
+      "callouts": [
+        { "label": "214 FT REKHA DEULA", "color": "gold", "from": [220, 290], "to": [425, 420] },
+        { "label": "EAST: SINGHADWARA", "color": "cyan", "from": [860, 300], "to": [650, 435] }
+      ]
+    },
+    {
+      "index": 5,
+      "topicPill": "• OPSC REVISION",
+      "heroMode": "svg",
+      "visualCue": "Cyclic Nabakalebara timeline ring showing Joda Ashadha lunar trigger, sacred Daru (Neem) log, 8/12/19-year interval badges, and Koili Vaikuntha burial node",
+      "text_devanagari": "नंबर पांच नवकलेवर: जोड़ा आषाढ़ में पवित्र नीम दारु से पुनर्जन्म — आठ, बारह या उन्नीस साल में, समाधि कोइली वैकुंठ में।",
+      "text_caption": "5. Nabakalebara: Joda Ashadha mein sacred Daru Neem re-embodiment — 8, 12 ya 19 saal mein, burial Koili Vaikuntha mein.",
+      "callouts": [
+        { "label": "JODA ASHADHA", "color": "gold", "from": [225, 300], "to": [430, 430] },
+        { "label": "KOILI VAIKUNTHA", "color": "cyan", "from": [855, 305], "to": [640, 445] }
+      ]
+    },
+    {
+      "index": 6,
+      "topicPill": "• OPSC REVISION",
+      "heroMode": "image",
+      "heroAsset": "./assets/6.png",
+      "visualCue": "3-chariot Rath Yatra recap graphic (Nandighosha 16w Jagannath, Taladhwaja 14w Balabhadra, Darpadalana 12w Subhadra) paired with golden broom emblem for Chhera Pahanra equality ritual",
+      "text_devanagari": "नंबर छह रथ यात्रा रथ: नंदीघोष सोलह पहिए जगन्नाथ जी, तालध्वज चौदह बलभद्र जी, और दर्पदलन बारह सुभद्रा जी। नंबर सात छेरा पहंरा: गजपति महाराज सोने की झाड़ू से रथ साफ करते हैं — समानता का प्रतीक।",
+      "text_caption": "6. Rath Yatra chariots: Nandighosha 16 wheels Jagannath, Taladhwaja 14 Balabhadra, aur Darpadalana 12 Subhadra. 7. Chhera Pahanra: Gajapati King golden broom se rath sweep karte hain — equality ka symbol.",
+      "callouts": [
+        { "label": "16W · 14W · 12W", "color": "gold", "from": [220, 295], "to": [425, 425] },
+        { "label": "CHHERA PAHANRA", "color": "cyan", "from": [860, 295], "to": [650, 425] }
+      ]
+    },
+    {
+      "index": 7,
+      "topicPill": "• OPSC REVISION",
+      "heroMode": "svg",
+      "visualCue": "Stacked 7 clay pots rising over glowing Rosha Ghara hearth counter (~752 hearths) beside a clean Anand Bazar caste-free dining emblem",
+      "text_devanagari": "नंबर आठ महाप्रसाद: रोष घर में सात सौ बावन चूल्हे और सात मटके, और आनंद बाज़ार में बिना जाति-भेद के प्रसाद।",
+      "text_caption": "8. Mahaprasad: Rosha Ghara mein 752 hearths aur 7 stacked clay pots, aur Anand Bazar mein caste-free sacred dining.",
+      "compareCards": [
+        {
+          "badge": "ROSHA GHARA",
+          "title": "752 Hearths · 7 Pots",
+          "desc": "World's largest traditional sacred kitchen"
+        },
+        {
+          "badge": "ANAND BAZAR",
+          "title": "Caste-Free Dining",
+          "desc": "Shared Mahaprasad symbolizing unity"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "topicPill": "• OPSC REVISION",
+      "heroMode": "svg",
+      "visualCue": "2-column .compare-grid / .compare-card summarizing Fact 9 (Governance: Shri Jagannath Temple Act 1955, SJTA, Gajapati Maharaja as Adya Sevaka) and Fact 10 (Culture & Heritage: Gita Govinda, Odissi/Mahari, Pattachitra, 75m Parikrama Corridor)",
+      "text_devanagari": "नंबर नौ गवर्नेंस: श्री जगन्नाथ मंदिर एक्ट उन्नीस सौ पचपन और एसजेटीए; गजपति महाराज आद्य सेवक हैं। नंबर दस कल्चर और हेरिटेज: बड़शृंगार में जयदेव का गीत गोविंद, ओडिसी व महारी, पट्टचित्र, और पचहत्तर मीटर परिक्रमा कॉरिडोर।",
+      "text_caption": "9. Governance: Shri Jagannath Temple Act 1955 aur SJTA; Gajapati Maharaja Adya Sevaka hain. 10. Culture aur Heritage: Badasinghara mein Jayadeva ka Gita Govinda, Odissi Mahari, Pattachitra, aur 75m Parikrama Corridor.",
+      "compareCards": [
+        {
+          "badge": "FACT 09 · GOVERNANCE",
+          "title": "1955 Act & SJTA",
+          "desc": "Gajapati Maharaja serves as Adya Sevaka"
+        },
+        {
+          "badge": "FACT 10 · HERITAGE",
+          "title": "Arts & 75m Corridor",
+          "desc": "Gita Govinda, Odissi/Mahari & Pattachitra"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "topicPill": "• OPSC REVISION",
+      "heroMode": "svg",
+      "visualCue": "Grand finale .cta-binary card celebrating completion of the 12-part Puri Jagannath OPSC series and prompting viewers to comment their favourite episode number (1–12) and suggest the next Odisha series",
+      "text_devanagari": "इस पूरे बारह-पार्ट सीरीज़ का सबसे फेवरेट टॉपिक कौन सा था? कमेंट में नंबर लिखो एक से बारह, और अगली ओडिशा सीरीज़ सजेस्ट करो!",
+      "text_caption": "Is poore 12-part series ka sabse favourite topic kaunsa tha? Comment mein number likho 1 se 12 aur next Odisha series suggest karo!",
+      "ctaBinary": {
+        "question": "12-Part Series mein aapka favourite topic kaunsa tha?",
+        "optionA": "Comment No. (1–12)",
+        "optionB": "Next Odisha Series",
+        "hint": "FINALE COMMENT CHALLENGE"
+      }
+    }
+  ]
+}

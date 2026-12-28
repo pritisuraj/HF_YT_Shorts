@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-12-revision — Scene 08</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="8" data-duration="15.95" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="finale-grid"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#8B5CF6" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="370" stroke="#F59E0B" stroke-width="1.3" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">• OPSC REVISION</span>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 215px;">FACT 09</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 215px;">FACT 10</div>
+    </div>
+
+    <div class="compare-grid topic-compare">
+      <div id="card-left" class="compare-card left">
+        <span class="compare-badge">GOVERNANCE</span>
+        <div class="compare-title">1955 Act &amp; SJTA</div>
+        <div class="compare-desc">Shri Jagannath Temple Act 1955 · Gajapati Maharaja serves as Adya Sevaka</div>
+      </div>
+      <div id="card-right" class="compare-card right">
+        <span class="compare-badge">CULTURE &amp; HERITAGE</span>
+        <div class="compare-title">Arts &amp; 75m Corridor</div>
+        <div class="compare-desc">Gita Govinda (Badasinghara), Odissi/Mahari, Pattachitra &amp; Parikrama Prakalpa</div>
+      </div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1030px;">
+      <span class="gold">TEMPLE POLITY</span> • <span class="violet">LIVING HERITAGE</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="9. Governance: Shri Jagannath Temple Act 1955 aur SJTA; Gajapati Maharaja Adya Sevaka hain. 10. Culture aur Heritage: Badasinghara mein Jayadeva ka Gita Govinda, Odissi Mahari, Pattachitra, aur 75m Parikrama Corridor."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-12-scene-08", 15.95, function (tl, ctx) {
+      tl.from("#card-left", { x: -46, opacity: 0, duration: 0.55, ease: "back.out(1.5)" }, 0.3);
+      tl.from("#card-right", { x: 46, opacity: 0, duration: 0.55, ease: "back.out(1.5)" }, 6.8);
+      ctx.ambient.float(tl, "#card-left", 15.95, -8, 3.8);
+      ctx.ambient.float(tl, "#card-right", 15.95, 8, 3.8);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.2);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 6.6);
+      tl.from("#sub-lbl", { y: 18, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.2);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

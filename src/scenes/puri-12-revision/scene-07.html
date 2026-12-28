@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-12-revision — Scene 07</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="7" data-duration="8.4" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="finale-grid"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="370" stroke="#8B5CF6" stroke-width="1.3" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">• OPSC REVISION</span>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 215px;">FACT 08</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 215px;">MAHAPRASAD</div>
+    </div>
+
+    <div class="compare-grid topic-compare">
+      <div id="card-left" class="compare-card left">
+        <span class="compare-badge">ROSHA GHARA</span>
+        <div class="compare-title">752 Hearths · 7 Pots</div>
+        <div class="compare-desc">World's largest traditional sacred kitchen with stacked clay pots cooked by steam</div>
+      </div>
+      <div id="card-right" class="compare-card right">
+        <span class="compare-badge">ANAND BAZAR</span>
+        <div class="compare-title">Caste-Free Dining</div>
+        <div class="compare-desc">Shared Mahaprasad symbolizing social equality &amp; sacred unity for all devotees</div>
+      </div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1030px;">
+      <span class="gold">SACRED KITCHEN</span> • <span class="violet">EQUALITY IN PRASAD</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="8. Mahaprasad: Rosha Ghara mein 752 hearths aur 7 stacked clay pots, aur Anand Bazar mein caste-free sacred dining."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-12-scene-07", 8.4, function (tl, ctx) {
+      tl.from("#card-left", { x: -46, opacity: 0, duration: 0.55, ease: "back.out(1.5)" }, 0.3);
+      tl.from("#card-right", { x: 46, opacity: 0, duration: 0.55, ease: "back.out(1.5)" }, 2.6);
+      ctx.ambient.float(tl, "#card-left", 8.4, -8, 3.6);
+      ctx.ambient.float(tl, "#card-right", 8.4, 8, 3.6);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.2);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.45);
+      tl.from("#sub-lbl", { y: 18, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.0);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

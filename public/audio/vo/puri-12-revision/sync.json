@@ -1,0 +1,70 @@
+{
+  "topic": "puri-12-revision",
+  "audio": "voice.wav",
+  "duration": 94.15,
+  "fps": 30,
+  "frames": 2825,
+  "generatedAt": "2026-12-28T12:12:38.552Z",
+  "alignment": {
+    "method": "whisper-text",
+    "model": "base",
+    "language": "hi",
+    "words": 232
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 9.33,
+      "duration": 9.33
+    },
+    {
+      "index": 2,
+      "start": 9.33,
+      "end": 22.38,
+      "duration": 13.05
+    },
+    {
+      "index": 3,
+      "start": 22.38,
+      "end": 29.9,
+      "duration": 7.52
+    },
+    {
+      "index": 4,
+      "start": 29.9,
+      "end": 39,
+      "duration": 9.1
+    },
+    {
+      "index": 5,
+      "start": 39,
+      "end": 47.53,
+      "duration": 8.53
+    },
+    {
+      "index": 6,
+      "start": 47.53,
+      "end": 62.46,
+      "duration": 14.93
+    },
+    {
+      "index": 7,
+      "start": 62.46,
+      "end": 70.86,
+      "duration": 8.4
+    },
+    {
+      "index": 8,
+      "start": 70.86,
+      "end": 86.81,
+      "duration": 15.95
+    },
+    {
+      "index": 9,
+      "start": 86.81,
+      "end": 94.15,
+      "duration": 7.34
+    }
+  ]
+}

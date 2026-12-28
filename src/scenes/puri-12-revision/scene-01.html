@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-12-revision — Scene 01</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="1" data-duration="9.33" data-hero-mode="image">
+    <div class="sky"></div>
+    <div class="finale-grid"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="468" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.34"/>
+        <circle cx="540" cy="740" r="382" stroke="#8B5CF6" stroke-width="1.5" opacity="0.28"/>
+        <circle cx="540" cy="740" r="548" stroke="#FAFAFA" stroke-width="1.2" stroke-dasharray="6 18" opacity="0.14"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">• OPSC REVISION</span>
+    </div>
+
+    <div class="hero-stage" style="top: 220px; height: 1030px;">
+      <div class="hero-img-wrap">
+        <img class="hero-img" style="max-width: 940px; max-height: 980px;" src="./assets/1.png" alt="Puri Jagannath Temple 10 Exam Facts Royal Finale Medallion" />
+      </div>
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="540" cy="490" r="240" fill="#171722" stroke="#F59E0B" stroke-width="6"/>
+        <text x="540" y="504" text-anchor="middle" fill="#F59E0B" font-size="38" font-weight="800">10 EXAM FACTS</text>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M210 288 L302 368" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-left" cx="302" cy="368" r="8" fill="#F59E0B"/>
+      <path id="ld-right" d="M870 288 L778 368" stroke="#8B5CF6" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-right" cx="778" cy="368" r="8" fill="#8B5CF6"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">10 EXAM FACTS</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 204px;">MASTER FINALE</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1295px;">
+      <span class="gold">OPSC ASO &amp; PRELIMS</span> • <span class="violet">60S RAPID-FIRE REVISION</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="OPSC ASO aur Prelims mein Puri Jagannath Mandir se ye 10 facts baar-baar pooche jaate hain — 60 seconds mein poora rapid-fire revision!"></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-12-scene-01", 9.33, function (tl, ctx) {
+      tl.from(".hero-img-wrap", { scale: 0.88, opacity: 0, duration: 0.7, ease: "back.out(1.4)" }, 0);
+      tl.from("#co-left", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.35);
+      tl.from("#co-right", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.6);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.4, 0.45);
+      tl.from("#dot-left", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 0.8);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.65, 0.45);
+      tl.from("#dot-right", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 1.05);
+      tl.from("#sub-lbl", { y: 18, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.9);
+    }, { heroMode: "image", heroAsset: "./assets/1.png" });
+  </script>
+</body>
+</html>

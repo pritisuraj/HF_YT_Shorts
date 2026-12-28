@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-12-revision — Scene 05</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="5" data-duration="8.53" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="finale-grid"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="370" stroke="#8B5CF6" stroke-width="1.4" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">• OPSC REVISION</span>
+    </div>
+
+    <div class="hero-stage" style="top: 250px; height: 960px;">
+      <svg class="hero-svg" viewBox="0 0 1080 960" width="1080" height="960" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="nabaGlow" cx="50%" cy="50%" r="48%">
+            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.26"/>
+            <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#0B0B10" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <circle cx="540" cy="480" r="390" fill="url(#nabaGlow)"/>
+
+        <!-- Cyclic Nabakalebara Ring -->
+        <g id="naba-ring">
+          <circle cx="540" cy="480" r="290" fill="#171722" stroke="#F59E0B" stroke-width="5" stroke-dasharray="22 14"/>
+          <circle cx="540" cy="480" r="230" fill="none" stroke="#8B5CF6" stroke-width="2.5" opacity="0.72"/>
+        </g>
+
+        <!-- Interval Pill Badges (Top, Right, Bottom, Left) -->
+        <g id="step-1" transform="translate(540,185)">
+          <rect x="-150" y="-44" width="300" height="88" rx="44" fill="#0B0B10" stroke="#F59E0B" stroke-width="3.5"/>
+          <text y="-4" text-anchor="middle" fill="#F59E0B" font-size="24" font-weight="800">TRIGGER</text>
+          <text y="28" text-anchor="middle" fill="#FAFAFA" font-size="28" font-weight="800">Joda Ashadha</text>
+        </g>
+
+        <g id="step-2" transform="translate(835,480)">
+          <rect x="-135" y="-50" width="270" height="100" rx="28" fill="#0B0B10" stroke="#8B5CF6" stroke-width="3.5"/>
+          <text y="-8" text-anchor="middle" fill="#C4B5FD" font-size="24" font-weight="800">SACRED WOOD</text>
+          <text y="26" text-anchor="middle" fill="#FAFAFA" font-size="28" font-weight="800">Daru (Neem)</text>
+        </g>
+
+        <g id="step-3" transform="translate(540,775)">
+          <rect x="-165" y="-46" width="330" height="92" rx="46" fill="#0B0B10" stroke="#F59E0B" stroke-width="3.5"/>
+          <text y="-6" text-anchor="middle" fill="#F59E0B" font-size="24" font-weight="800">BURIAL SITE</text>
+          <text y="28" text-anchor="middle" fill="#FAFAFA" font-size="28" font-weight="800">Koili Vaikuntha</text>
+        </g>
+
+        <g id="step-4" transform="translate(245,480)">
+          <rect x="-135" y="-50" width="270" height="100" rx="28" fill="#0B0B10" stroke="#8B5CF6" stroke-width="3.5"/>
+          <text y="-8" text-anchor="middle" fill="#C4B5FD" font-size="24" font-weight="800">INTERVAL</text>
+          <text y="26" text-anchor="middle" fill="#FAFAFA" font-size="30" font-weight="900">8 · 12 · 19 YRS</text>
+        </g>
+
+        <!-- Center Core (outer g holds translate, inner g animates cleanly around center) -->
+        <g transform="translate(540,480)">
+          <g id="naba-core">
+            <circle r="118" fill="#0B0B10" stroke="#F59E0B" stroke-width="4"/>
+            <text y="-14" text-anchor="middle" fill="#C4B5FD" font-size="22" font-weight="800" letter-spacing="2">FACT 05</text>
+            <text y="22" text-anchor="middle" fill="#FAFAFA" font-size="30" font-weight="900">Nabakalebara</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">JODA ASHADHA</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 204px;">KOILI VAIKUNTHA</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1255px;">
+      <span class="gold">RE-EMBODIMENT CYCLE</span> • <span class="violet">8, 12 OR 19 YEARS</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="5. Nabakalebara: Joda Ashadha mein sacred Daru Neem re-embodiment — 8, 12 ya 19 saal mein, burial Koili Vaikuntha mein."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-12-scene-05", 8.53, function (tl, ctx) {
+      tl.from("#naba-core", { scale: 0.8, opacity: 0, transformOrigin: "center center", duration: 0.5, ease: "back.out(1.6)" }, 0);
+      tl.from("#step-1", { opacity: 0, duration: 0.45, ease: "power2.out" }, 0.4);
+      tl.from("#step-2", { opacity: 0, duration: 0.45, ease: "power2.out" }, 0.9);
+      tl.from("#step-4", { opacity: 0, duration: 0.45, ease: "power2.out" }, 1.4);
+      tl.from("#step-3", { opacity: 0, duration: 0.45, ease: "power2.out" }, 2.0);
+      tl.to("#naba-ring", { rotation: 36, transformOrigin: "center center", duration: 8.53, ease: "none" }, 0);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.25);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.5);
+      tl.from("#sub-lbl", { y: 18, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.0);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

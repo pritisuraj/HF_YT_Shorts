@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-12-revision — Scene 02</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="2" data-duration="13.05" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="finale-grid"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="370" stroke="#8B5CF6" stroke-width="1.3" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">• OPSC REVISION</span>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 215px;">FACT 01</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 215px;">FACT 02</div>
+    </div>
+
+    <div class="compare-grid topic-compare">
+      <div id="card-left" class="compare-card left">
+        <span class="compare-badge">FOUNDER &amp; DYNASTY</span>
+        <div class="compare-title">Chodaganga Deva</div>
+        <div class="compare-desc">Anantavarman Chodaganga Deva · Eastern Ganga dynasty · 12th century CE</div>
+      </div>
+      <div id="card-right" class="compare-card right">
+        <span class="compare-badge">TRIBAL ORIGIN</span>
+        <div class="compare-title">Savara &amp; Nilamadhaba</div>
+        <div class="compare-desc">Viswavasu worshipped Nilamadhaba · Daitapatis carry the lineage today</div>
+      </div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1030px;">
+      <span class="gold">ROYAL PATRONAGE</span> • <span class="violet">TRIBAL LINEAGE</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="1. Founder: Anantavarman Chodaganga Deva, Eastern Ganga dynasty, 12th century CE. 2. Tribal Origin: Savara tribe ke Viswavasu aur Nilamadhaba — jinki lineage Daitapatis nibhaate hain."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-12-scene-02", 13.05, function (tl, ctx) {
+      tl.from("#card-left", { x: -46, opacity: 0, duration: 0.55, ease: "back.out(1.5)" }, 0.3);
+      tl.from("#card-right", { x: 46, opacity: 0, duration: 0.55, ease: "back.out(1.5)" }, 5.6);
+      ctx.ambient.float(tl, "#card-left", 13.05, -8, 3.8);
+      ctx.ambient.float(tl, "#card-right", 13.05, 8, 3.8);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.2);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 5.4);
+      tl.from("#sub-lbl", { y: 18, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.1);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

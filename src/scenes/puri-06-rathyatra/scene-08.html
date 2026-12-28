@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-06-rathyatra — Scene 08</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="8" data-duration="10.01" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="760" r="465" stroke="#F43F5E" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="760" r="380" stroke="#FACC15" stroke-width="1.4" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC FESTIVALS</span>
+    </div>
+
+    <div class="hero-stage" style="top: 260px; height: 960px;">
+      <svg class="hero-svg" viewBox="0 0 1080 960" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <!-- Connecting Timeline Spine -->
+        <line id="tl-spine" x1="220" y1="180" x2="220" y2="780" stroke="#FACC15" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round"/>
+
+        <!-- Step 1: Hera Panchami -->
+        <g id="step-1">
+          <circle cx="220" cy="210" r="52" fill="#241313" stroke="#F43F5E" stroke-width="5"/>
+          <text x="220" y="222" text-anchor="middle" fill="#F43F5E" font-size="36" font-weight="800">01</text>
+          <rect x="315" y="135" width="665" height="150" rx="28" fill="#241313" stroke="#F43F5E" stroke-width="3"/>
+          <text x="360" y="198" fill="#F43F5E" font-size="38" font-weight="800">Hera Panchami</text>
+          <text x="360" y="246" fill="#FFFBEB" font-size="28" font-weight="600">5th day ritual at Gundicha Temple</text>
+        </g>
+
+        <!-- Step 2: Bahuda Yatra -->
+        <g id="step-2">
+          <circle cx="220" cy="480" r="52" fill="#241313" stroke="#FFFBEB" stroke-width="5"/>
+          <text x="220" y="492" text-anchor="middle" fill="#FFFBEB" font-size="36" font-weight="800">02</text>
+          <rect x="315" y="405" width="665" height="150" rx="28" fill="#241313" stroke="#FFFBEB" stroke-opacity="0.65" stroke-width="3"/>
+          <text x="360" y="468" fill="#FFFBEB" font-size="38" font-weight="800">Bahuda Yatra</text>
+          <text x="360" y="516" fill="#A8A29E" font-size="28" font-weight="600">Grand return journey to Srimandir</text>
+        </g>
+
+        <!-- Step 3: Suna Besha -->
+        <g id="step-3">
+          <circle cx="220" cy="750" r="52" fill="#241313" stroke="#FACC15" stroke-width="5"/>
+          <text x="220" y="762" text-anchor="middle" fill="#FACC15" font-size="36" font-weight="800">03</text>
+          <rect x="315" y="675" width="665" height="150" rx="28" fill="#241313" stroke="#FACC15" stroke-width="3.5"/>
+          <text x="360" y="738" fill="#FACC15" font-size="38" font-weight="800">Suna Besha</text>
+          <text x="360" y="786" fill="#FFFBEB" font-size="28" font-weight="600">Golden attire adornment on chariots</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill coral" style="left: 44px; top: 204px;">BAHUDA YATRA</div>
+      <div id="co-right" class="callout-pill gold" style="right: 44px; top: 204px;">SUNA BESHA</div>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Gundicha mein Hera Panchami hoti hai, phir waapsi ki Bahuda Yatra — aur rathon par hi deities ka bhavya Suna Besha yaani golden attire."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-06-scene-08", 10.01, function (tl, ctx) {
+      ctx.ambient.drawLine(tl, document.getElementById("tl-spine"), 0.15, 0.9);
+      tl.from("#step-1", { x: 48, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.35);
+      tl.from("#step-2", { x: 48, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 2.6);
+      tl.from("#step-3", { x: 48, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 5.1);
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.4);
+      tl.from("#co-right", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.7);
+      ctx.ambient.pulse(tl, "#step-3", 10.01, 1.02, 2.8);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

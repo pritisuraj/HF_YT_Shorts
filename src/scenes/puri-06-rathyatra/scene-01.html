@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-06-rathyatra — Scene 01</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="1" data-duration="7.62" data-hero-mode="image">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="750" r="460" stroke="#F43F5E" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.34"/>
+        <circle cx="540" cy="750" r="375" stroke="#FACC15" stroke-width="1.4" opacity="0.24"/>
+        <circle cx="540" cy="750" r="545" stroke="#FFFBEB" stroke-width="1.2" stroke-dasharray="6 18" opacity="0.16"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC FESTIVALS</span>
+    </div>
+
+    <div class="hero-stage" style="top: 205px; height: 1060px;">
+      <div class="hero-img-wrap">
+        <img class="hero-img" style="max-width: 960px; max-height: 1040px;" src="./assets/1.png" alt="Nandighosha Chariot of Lord Jagannath" />
+      </div>
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="540" cy="490" r="220" fill="#241313" stroke="#FACC15" stroke-width="6"/>
+        <text x="540" y="504" text-anchor="middle" fill="#FACC15" font-size="38" font-weight="800">RATH YATRA</text>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M235 288 L375 430" stroke="#FACC15" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-left" cx="375" cy="430" r="8" fill="#FACC15"/>
+      <path id="ld-right" d="M845 288 L715 445" stroke="#F43F5E" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-right" cx="715" cy="445" r="8" fill="#F43F5E"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">BUILT YEARLY</div>
+      <div id="co-right" class="callout-pill coral" style="right: 44px; top: 204px;">NO IRON NAILS</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1295px;">
+      <span class="gold">PURI RATH YATRA</span> • <span class="crimson">SACRED CHARIOTS</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Kya aap jaante hain Puri ki Rath Yatra mein Lord Jagannath ka rath har saal bilkul naya banta hai — bina ek bhi iron nail ke?"></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-06-scene-01", 7.62, function (tl, ctx) {
+      tl.from(".hero-img-wrap", { scale: 0.88, opacity: 0, duration: 0.7, ease: "back.out(1.4)" }, 0);
+      tl.from("#co-left", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.35);
+      tl.from("#co-right", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.6);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.4, 0.45);
+      tl.from("#dot-left", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 0.8);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.65, 0.45);
+      tl.from("#dot-right", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 1.05);
+      tl.from("#sub-lbl", { y: 18, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.9);
+    }, { heroMode: "image", heroAsset: "./assets/1.png" });
+  </script>
+</body>
+</html>

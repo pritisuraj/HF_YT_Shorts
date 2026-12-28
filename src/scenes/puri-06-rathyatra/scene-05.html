@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-06-rathyatra — Scene 05</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="5" data-duration="11.5" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#F43F5E" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="380" stroke="#FACC15" stroke-width="1.2" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC FESTIVALS</span>
+    </div>
+
+    <div class="compare-grid topic-compare">
+      <div id="cmp-left" class="compare-card left">
+        <span class="compare-badge">BALABHADRA</span>
+        <div class="compare-media">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M58 128 Q120 46 182 128 Z" fill="#166534" stroke="#F43F5E" stroke-width="5"/>
+            <rect x="46" y="128" width="148" height="44" rx="8" fill="#140B0B" stroke="#FACC15" stroke-width="4"/>
+            <circle cx="82" cy="196" r="24" fill="#241313" stroke="#34D399" stroke-width="5"/>
+            <circle cx="158" cy="196" r="24" fill="#241313" stroke="#34D399" stroke-width="5"/>
+          </svg>
+        </div>
+        <div class="compare-title">Taladhwaja</div>
+        <div class="compare-desc">
+          14 Wheels • ~45 ft<br/>
+          Red &amp; Green Cloth
+        </div>
+      </div>
+
+      <div id="cmp-right" class="compare-card right">
+        <span class="compare-badge">SUBHADRA</span>
+        <div class="compare-media">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M62 132 Q120 56 178 132 Z" fill="#1C1917" stroke="#F43F5E" stroke-width="5"/>
+            <rect x="48" y="132" width="144" height="42" rx="8" fill="#140B0B" stroke="#F43F5E" stroke-width="4"/>
+            <circle cx="84" cy="196" r="22" fill="#241313" stroke="#F43F5E" stroke-width="5"/>
+            <circle cx="156" cy="196" r="22" fill="#241313" stroke="#F43F5E" stroke-width="5"/>
+          </svg>
+        </div>
+        <div class="compare-title">Darpadalana</div>
+        <div class="compare-desc">
+          12 Wheels • ~44.6 ft<br/>
+          Red &amp; Black Cloth
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">14 WHEELS • 45 FT</div>
+      <div id="co-right" class="callout-pill coral" style="right: 44px; top: 204px;">12 WHEELS • 44.6 FT</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      ALSO CALLED <span class="crimson">DEVADALANA</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Balabhadra ka Taladhwaja — 14 wheels, ~45 ft, red aur green cloth. Aur Subhadra ka Darpadalana yaani Devadalana — 12 wheels, ~44.6 ft, red aur black cloth."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-06-scene-05", 11.5, function (tl, ctx) {
+      tl.from("#cmp-left", { x: -50, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 0.25);
+      tl.from("#cmp-right", { x: 50, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 4.6);
+      ctx.ambient.pulse(tl, "#cmp-left", 11.5, 1.02, 3.0);
+      ctx.ambient.pulse(tl, "#cmp-right", 11.5, 1.02, 3.4);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.6);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 4.9);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 5.4);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

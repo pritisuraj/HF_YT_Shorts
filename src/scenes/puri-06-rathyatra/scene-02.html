@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-06-rathyatra — Scene 02</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="2" data-duration="10.64" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="760" r="465" stroke="#FACC15" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="760" r="375" stroke="#F43F5E" stroke-width="1.4" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC FESTIVALS</span>
+    </div>
+
+    <div class="hero-stage" style="top: 260px; height: 960px;">
+      <svg class="hero-svg" viewBox="0 0 1080 960" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <!-- Date Banner -->
+        <g id="date-pill">
+          <rect x="240" y="60" width="600" height="86" rx="43" fill="#241313" stroke="#FACC15" stroke-width="3"/>
+          <text x="540" y="114" text-anchor="middle" fill="#FACC15" font-size="34" font-weight="800" letter-spacing="1.5">ASHADHA SHUKLA DWITIYA</text>
+        </g>
+
+        <!-- Grand Road (Bada Danda) Route Bar -->
+        <g id="route-base">
+          <rect x="120" y="420" width="840" height="120" rx="60" fill="#241313" stroke="#F43F5E" stroke-width="3.5"/>
+          <line id="route-dash" x1="250" y1="480" x2="830" y2="480" stroke="#FACC15" stroke-width="6" stroke-dasharray="22 18" stroke-linecap="round"/>
+        </g>
+
+        <!-- Srimandir Start Node -->
+        <g id="node-start">
+          <circle cx="210" cy="480" r="92" fill="#140B0B" stroke="#FACC15" stroke-width="5"/>
+          <!-- Temple silhouette -->
+          <path d="M180 512 L195 438 L210 418 L225 438 L240 512 Z" fill="#F43F5E" stroke="#FACC15" stroke-width="2.5"/>
+          <line x1="210" y1="400" x2="210" y2="418" stroke="#FACC15" stroke-width="3"/>
+          <circle cx="210" cy="396" r="5" fill="#FACC15"/>
+          <text x="210" y="618" text-anchor="middle" fill="#FFFBEB" font-size="34" font-weight="800">SRIMANDIR</text>
+          <text x="210" y="656" text-anchor="middle" fill="#A8A29E" font-size="26" font-weight="700">Puri Main Temple</text>
+        </g>
+
+        <!-- 3 Chariot dots traveling along the road -->
+        <g id="chariot-marker">
+          <circle cx="540" cy="480" r="34" fill="#F43F5E" stroke="#FFFBEB" stroke-width="4"/>
+          <circle cx="540" cy="480" r="14" fill="#FACC15"/>
+        </g>
+
+        <!-- Distance badge -->
+        <g id="dist-badge">
+          <rect x="370" y="295" width="340" height="72" rx="36" fill="#241313" stroke="#F43F5E" stroke-width="3"/>
+          <text x="540" y="342" text-anchor="middle" fill="#FFFBEB" font-size="32" font-weight="800">~3 KM • BADA DANDA</text>
+        </g>
+
+        <!-- Gundicha Temple End Node -->
+        <g id="node-end">
+          <circle cx="870" cy="480" r="92" fill="#140B0B" stroke="#F43F5E" stroke-width="5"/>
+          <path d="M840 512 L855 446 L870 426 L885 446 L900 512 Z" fill="#FACC15" stroke="#F43F5E" stroke-width="2.5"/>
+          <rect x="850" y="486" width="40" height="26" fill="#241313"/>
+          <text x="870" y="618" text-anchor="middle" fill="#FFFBEB" font-size="34" font-weight="800">GUNDICHA</text>
+          <text x="870" y="656" text-anchor="middle" fill="#FACC15" font-size="26" font-weight="700">Mausi Ma Mandir</text>
+        </g>
+
+        <!-- Return journey arc (Bahuda hint) -->
+        <path id="return-arc" d="M840 695 Q540 835 240 695" stroke="#FACC15" stroke-width="3.5" stroke-dasharray="12 12" fill="none" opacity="0.72"/>
+        <text x="540" y="810" text-anchor="middle" fill="#A8A29E" font-size="28" font-weight="800" letter-spacing="1.5">3 DEITIES • GRAND ROAD JOURNEY</text>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">BADA DANDA • 3 KM</div>
+      <div id="co-right" class="callout-pill coral" style="right: 44px; top: 204px;">GUNDICHA TEMPLE</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      <span class="gold">JAGANNATH</span> • <span class="cream">BALABHADRA</span> • <span class="crimson">SUBHADRA</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Ashadha Shukla Dwitiya ko Jagannath, Balabhadra aur Subhadra Bada Danda yaani Grand Road se 3 km door Gundicha Temple, yaani Mausi Ma Mandir, jaate hain."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-06-scene-02", 10.64, function (tl, ctx) {
+      tl.from("#date-pill", { y: -26, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.15);
+      tl.from("#node-start", { scale: 0.7, opacity: 0, transformOrigin: "210px 480px", duration: 0.5, ease: "back.out(1.5)" }, 0.45);
+      tl.from("#route-base", { scaleX: 0, transformOrigin: "left center", duration: 0.7, ease: "power2.out" }, 0.75);
+      tl.from("#node-end", { scale: 0.7, opacity: 0, transformOrigin: "870px 480px", duration: 0.5, ease: "back.out(1.5)" }, 1.2);
+      tl.from("#dist-badge", { y: 18, opacity: 0, duration: 0.45, ease: "back.out(1.6)" }, 1.45);
+      tl.fromTo("#chariot-marker", { x: -240, opacity: 0 }, { x: 240, opacity: 1, duration: 5.2, ease: "power1.inOut" }, 1.8);
+      ctx.ambient.drawLine(tl, document.getElementById("return-arc"), 5.5, 1.4);
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.4);
+      tl.from("#co-right", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.7);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.0);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "topic": "puri-06-rathyatra",
+  "audio": "voice.wav",
+  "duration": 77.08,
+  "fps": 30,
+  "frames": 2312,
+  "generatedAt": "2026-12-28T11:15:24.642Z",
+  "alignment": {
+    "method": "whisper-text",
+    "model": "base",
+    "language": "hi",
+    "words": 209
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 7.62,
+      "duration": 7.62
+    },
+    {
+      "index": 2,
+      "start": 7.62,
+      "end": 18.26,
+      "duration": 10.64
+    },
+    {
+      "index": 3,
+      "start": 18.26,
+      "end": 23.95,
+      "duration": 5.69
+    },
+    {
+      "index": 4,
+      "start": 23.95,
+      "end": 31,
+      "duration": 7.05
+    },
+    {
+      "index": 5,
+      "start": 31,
+      "end": 42.5,
+      "duration": 11.5
+    },
+    {
+      "index": 6,
+      "start": 42.5,
+      "end": 49.66,
+      "duration": 7.16
+    },
+    {
+      "index": 7,
+      "start": 49.66,
+      "end": 59.34,
+      "duration": 9.68
+    },
+    {
+      "index": 8,
+      "start": 59.34,
+      "end": 69.35,
+      "duration": 10.01
+    },
+    {
+      "index": 9,
+      "start": 69.35,
+      "end": 77.08,
+      "duration": 7.73
+    }
+  ]
+}

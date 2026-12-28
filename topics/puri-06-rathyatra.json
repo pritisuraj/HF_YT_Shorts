@@ -1,0 +1,147 @@
+{
+  "topic": "puri-06-rathyatra",
+  "title": "Rath Yatra — Chariots, Wheels & Sacred Symbolism",
+  "series": "OPSC Puri Jagannath Temple Mini-Series (Part 6)",
+  "language": "hi-IN",
+  "pipeline": "v2",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "क्या आप जानते हैं पुरी की रथ यात्रा में लॉर्ड जगन्नाथ का रथ हर साल बिल्कुल नया बनता है — बिना एक भी आयरन नेल के? आषाढ़ शुक्ल द्वितीया को जगन्नाथ, बलभद्र और सुभद्रा बड़ दांड यानी ग्रैंड रोड से तीन किलोमीटर दूर गुंडिचा मंदिर, यानी मौसी मां मंदिर, जाते हैं। इनके तीन विशाल लकड़ी के रथ ओपीएससी प्रीलिम्स का फेवरेट टॉपिक हैं — आइए तीनों देखें। लॉर्ड जगन्नाथ का रथ नंदीघोष सबसे ऊंचा है — सोलह पहिए, लगभग पैंतालीस दशमलव छह फीट, लाल-पीला कपड़ा। बलभद्र का तालध्वज — चौदह पहिए, पैंतालीस फीट, लाल-हरा कपड़ा। और सुभद्रा का दर्पदलन यानी देवदलन — बारह पहिए, चौवालीस दशमलव छह फीट, लाल-काला कपड़ा। रथ पर बैठने से पहले होता है पहंडी — भक्तों के बीच झूमते हुए देवताओं की भव्य और लयबद्ध शोभायात्रा। फिर आती है छेरा पहांरा — पुरी के गजपति राजा सोने की झाड़ू से रथ साफ करते हैं, जो ईश्वर के सामने बराबरी का प्रतीक है। गुंडिचा में हेरा पंचमी होती है, फिर वापसी की बहुड़ा यात्रा — और रथों पर ही देवताओं का भव्य सुना बेश यानी स्वर्ण श्रृंगार। लॉर्ड जगन्नाथ के रथ का नाम क्या है? ऑप्शन ए नंदीघोष, या ऑप्शन बी तालध्वज? कमेंट में अपना जवाब बताइए।",
+  "text_caption": "Kya aap jaante hain Puri ki Rath Yatra mein Lord Jagannath ka rath har saal bilkul naya banta hai — bina ek bhi iron nail ke? Ashadha Shukla Dwitiya ko Jagannath, Balabhadra aur Subhadra Bada Danda yaani Grand Road se 3 km door Gundicha Temple, yaani Mausi Ma Mandir, jaate hain. Inke teen vishaal lakdi ke rath OPSC Prelims ka favourite topic hain — aaiye teenon dekhein. Lord Jagannath ka rath Nandighosha sabse ooncha hai — 16 wheels, ~45.6 ft, red aur yellow cloth. Balabhadra ka Taladhwaja — 14 wheels, ~45 ft, red aur green cloth. Aur Subhadra ka Darpadalana yaani Devadalana — 12 wheels, ~44.6 ft, red aur black cloth. Rath par baithne se pehle hota hai Pahandi — bhakton ke beech jhoomte hue deities ki bhavya aur rhythmic procession. Phir aati hai Chhera Pahanra — Puri ke Gajapati King sone ki jhadu se rath saaf karte hain, jo Ishwar ke saamne equality ka prateek hai. Gundicha mein Hera Panchami hoti hai, phir waapsi ki Bahuda Yatra — aur rathon par hi deities ka bhavya Suna Besha yaani golden attire. Lord Jagannath ke rath ka naam kya hai? A: Nandighosha, ya B: Taladhwaja? Comment mein apna jawab batayein.",
+  "palette": {
+    "bg": "#140B0B",
+    "surface": "#241313",
+    "primary": "#F43F5E",
+    "secondary": "#FACC15",
+    "text": "#FFFBEB",
+    "muted": "#A8A29E"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "topicPill": "OPSC FESTIVALS",
+      "heroMode": "image",
+      "heroAsset": "./assets/1.png",
+      "visualCue": "Towering crimson-and-gold Nandighosha chariot silhouette against a deep maroon festival night sky with glowing wooden wheels, concentric orbital rings, and NO IRON NAILS / BUILT YEARLY callout pills",
+      "text_devanagari": "क्या आप जानते हैं पुरी की रथ यात्रा में लॉर्ड जगन्नाथ का रथ हर साल बिल्कुल नया बनता है — बिना एक भी आयरन नेल के?",
+      "text_caption": "Kya aap jaante hain Puri ki Rath Yatra mein Lord Jagannath ka rath har saal bilkul naya banta hai — bina ek bhi iron nail ke?",
+      "callouts": [
+        { "label": "BUILT YEARLY", "color": "gold", "from": [225, 285], "to": [415, 390] },
+        { "label": "NO IRON NAILS", "color": "coral", "from": [855, 290], "to": [665, 470] }
+      ]
+    },
+    {
+      "index": 2,
+      "topicPill": "OPSC FESTIVALS",
+      "heroMode": "svg",
+      "visualCue": "Top-down route map vector along Bada Danda (Grand Road) connecting Srimandir to Gundicha Temple (~3 km) with glowing Ashadha Shukla Dwitiya milestone pin",
+      "text_devanagari": "आषाढ़ शुक्ल द्वितीया को जगन्नाथ, बलभद्र और सुभद्रा बड़ दांड यानी ग्रैंड रोड से तीन किलोमीटर दूर गुंडिचा मंदिर, यानी मौसी मां मंदिर, जाते हैं।",
+      "text_caption": "Ashadha Shukla Dwitiya ko Jagannath, Balabhadra aur Subhadra Bada Danda yaani Grand Road se 3 km door Gundicha Temple, yaani Mausi Ma Mandir, jaate hain.",
+      "callouts": [
+        { "label": "BADA DANDA • 3 KM", "color": "gold", "from": [240, 295], "to": [430, 445] },
+        { "label": "GUNDICHA TEMPLE", "color": "coral", "from": [840, 295], "to": [660, 445] }
+      ]
+    },
+    {
+      "index": 3,
+      "topicPill": "OPSC FESTIVALS",
+      "heroMode": "svg",
+      "visualCue": "Side-by-side silhouette lineup of the 3 sacred chariots (Taladhwaja, Darpadalana, Nandighosha) with glowing wheel badges and height markers",
+      "text_devanagari": "इनके तीन विशाल लकड़ी के रथ ओपीएससी प्रीलिम्स का फेवरेट टॉपिक हैं — आइए तीनों देखें।",
+      "text_caption": "Inke teen vishaal lakdi ke rath OPSC Prelims ka favourite topic hain — aaiye teenon dekhein.",
+      "callouts": [
+        { "label": "3 SACRED CHARIOTS", "color": "gold", "from": [245, 290], "to": [425, 440] },
+        { "label": "OPSC PRELIMS KEY", "color": "coral", "from": [840, 290], "to": [665, 440] }
+      ]
+    },
+    {
+      "index": 4,
+      "topicPill": "OPSC FESTIVALS",
+      "heroMode": "image",
+      "heroAsset": "./assets/4.png",
+      "visualCue": "Detailed Nandighosha chariot of Lord Jagannath wrapped in vibrant red & yellow canopy cloth with circular zoom-in loupe highlighting the 16 carved wooden wheels",
+      "text_devanagari": "लॉर्ड जगन्नाथ का रथ नंदीघोष सबसे ऊंचा है — सोलह पहिए, लगभग पैंतालीस दशमलव छह फीट, लाल-पीला कपड़ा।",
+      "text_caption": "Lord Jagannath ka rath Nandighosha sabse ooncha hai — 16 wheels, ~45.6 ft, red aur yellow cloth.",
+      "loupe": {
+        "enabled": true,
+        "label": "16 wheels",
+        "target": [540, 620]
+      },
+      "callouts": [
+        { "label": "16 WHEELS • 45.6 FT", "color": "gold", "from": [235, 290], "to": [425, 420] },
+        { "label": "RED & YELLOW", "color": "coral", "from": [845, 290], "to": [655, 410] }
+      ]
+    },
+    {
+      "index": 5,
+      "topicPill": "OPSC FESTIVALS",
+      "heroMode": "svg",
+      "visualCue": "2-column .compare-grid / .compare-card comparing Taladhwaja (Balabhadra: 14 wheels, ~45 ft, red & green) and Darpadalana/Devadalana (Subhadra: 12 wheels, ~44.6 ft, red & black)",
+      "text_devanagari": "बलभद्र का तालध्वज — चौदह पहिए, पैंतालीस फीट, लाल-हरा कपड़ा। और सुभद्रा का दर्पदलन यानी देवदलन — बारह पहिए, चौवालीस दशमलव छह फीट, लाल-काला कपड़ा।",
+      "text_caption": "Balabhadra ka Taladhwaja — 14 wheels, ~45 ft, red aur green cloth. Aur Subhadra ka Darpadalana yaani Devadalana — 12 wheels, ~44.6 ft, red aur black cloth.",
+      "compareCards": [
+        {
+          "badge": "BALABHADRA",
+          "title": "Taladhwaja",
+          "desc": "14 Wheels • ~45 ft • Red & Green Cloth"
+        },
+        {
+          "badge": "SUBHADRA",
+          "title": "Darpadalana",
+          "desc": "12 Wheels • ~44.6 ft • Red & Black Cloth"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "topicPill": "OPSC FESTIVALS",
+      "heroMode": "image",
+      "heroAsset": "./assets/6.png",
+      "visualCue": "Festive Pahandi procession scene showing radiant floral deity crowns swaying rhythmically above a sea of devotees and glowing festival torches toward the chariots",
+      "text_devanagari": "रथ पर बैठने से पहले होता है पहंडी — भक्तों के बीच झूमते हुए देवताओं की भव्य और लयबद्ध शोभायात्रा।",
+      "text_caption": "Rath par baithne se pehle hota hai Pahandi — bhakton ke beech jhoomte hue deities ki bhavya aur rhythmic procession.",
+      "callouts": [
+        { "label": "PAHANDI RITUAL", "color": "gold", "from": [235, 290], "to": [420, 440] },
+        { "label": "RHYTHMIC WALK", "color": "coral", "from": [845, 290], "to": [660, 450] }
+      ]
+    },
+    {
+      "index": 7,
+      "topicPill": "OPSC FESTIVALS",
+      "heroMode": "image",
+      "heroAsset": "./assets/7.png",
+      "visualCue": "Gajapati King of Puri performing Chhera Pahanra on the chariot platform with a glowing golden broom, symbolizing equality and humility before God",
+      "text_devanagari": "फिर आती है छेरा पहांरा — पुरी के गजपति राजा सोने की झाड़ू से रथ साफ करते हैं, जो ईश्वर के सामने बराबरी का प्रतीक है।",
+      "text_caption": "Phir aati hai Chhera Pahanra — Puri ke Gajapati King sone ki jhadu se rath saaf karte hain, jo Ishwar ke saamne equality ka prateek hai.",
+      "callouts": [
+        { "label": "GOLDEN BROOM", "color": "gold", "from": [235, 290], "to": [430, 450] },
+        { "label": "EQUALITY SYMBOL", "color": "coral", "from": [845, 290], "to": [655, 450] }
+      ]
+    },
+    {
+      "index": 8,
+      "topicPill": "OPSC FESTIVALS",
+      "heroMode": "svg",
+      "visualCue": "3-step luminous festival timeline arc connecting Hera Panchami (5th Day), Bahuda Yatra (Return Journey), and Suna Besha (Golden Attire on Chariots)",
+      "text_devanagari": "गुंडिचा में हेरा पंचमी होती है, फिर वापसी की बहुड़ा यात्रा — और रथों पर ही देवताओं का भव्य सुना बेश यानी स्वर्ण श्रृंगार।",
+      "text_caption": "Gundicha mein Hera Panchami hoti hai, phir waapsi ki Bahuda Yatra — aur rathon par hi deities ka bhavya Suna Besha yaani golden attire.",
+      "callouts": [
+        { "label": "BAHUDA YATRA", "color": "coral", "from": [235, 310], "to": [390, 490] },
+        { "label": "SUNA BESHA", "color": "gold", "from": [845, 310], "to": [690, 490] }
+      ]
+    },
+    {
+      "index": 9,
+      "topicPill": "OPSC FESTIVALS",
+      "heroMode": "svg",
+      "visualCue": "Ending binary-choice CTA quiz card asking the name of Lord Jagannath's chariot between Nandighosha and Taladhwaja",
+      "text_devanagari": "लॉर्ड जगन्नाथ के रथ का नाम क्या है? ऑप्शन ए नंदीघोष, या ऑप्शन बी तालध्वज? कमेंट में अपना जवाब बताइए।",
+      "text_caption": "Lord Jagannath ke rath ka naam kya hai? A: Nandighosha, ya B: Taladhwaja? Comment mein apna jawab batayein.",
+      "ctaBinary": {
+        "question": "Lord Jagannath ke rath ka naam kya hai?",
+        "optionA": "Nandighosha",
+        "optionB": "Taladhwaja",
+        "hint": "COMMENT A YA B"
+      }
+    }
+  ]
+}

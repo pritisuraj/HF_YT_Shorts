@@ -1,0 +1,141 @@
+{
+  "topic": "puri-03-shankaracharya",
+  "title": "Adi Shankaracharya, Govardhana Matha & Char Dham",
+  "series": "OPSC Puri Jagannath Temple Mini-Series (Part 3)",
+  "language": "hi-IN",
+  "pipeline": "v2",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "क्या आप जानते हैं कि इंडिया के चार धाम में से सिर्फ पुरी ही वो जगह है जिसे आदि शंकराचार्य ने अपना ईस्ट पीठ चुना? आठवीं सदी में महान दार्शनिक आदि शंकराचार्य पुरी आए। उनका मिशन था अद्वैत वेदांत को फिर से जगाना और सनातन परंपरा को एकजुट करना। पुरी में उन्होंने गोवर्धन मठ की स्थापना की। यह चार मठों में से पूर्वाम्नाय पीठ, यानी पूर्व दिशा की प्रमुख गद्दी है। गोवर्धन मठ के पहले शंकराचार्य बने पद्मपादाचार्य, जो आदि शंकराचार्य के सीधे और सबसे प्रमुख शिष्यों में से एक थे। यहीं से पूरा चार धाम सर्किट जुड़ा: उत्तर में बद्रीनाथ, पश्चिम में द्वारका, पूर्व में पुरी, और दक्षिण में रामेश्वरम। गोवर्धन मठ का सीधा संबंध ऋग्वेद से है। इसका महावाक्य है प्रज्ञानं ब्रह्म, यानी सच्ची चेतना ही परम ब्रह्म है। पूर्व में पुरी का गोवर्धन मठ ऋग्वेद संभालता है, जबकि उत्तर, पश्चिम और दक्षिण के बाकी तीन मठ अन्य तीनों वेदों से जुड़े हैं। उन्होंने पुरी में लॉर्ड जगन्नाथ की पूजा को पुनर्जीवित किया। इस चार दिशा नेटवर्क ने पूरे भारत को एक सांस्कृतिक सूत्र में बांध दिया। अब आपका सवाल। गोवर्धन मठ किस दिशा का पीठ है? ऑप्शन ए ईस्ट, या ऑप्शन बी साउथ? कमेंट में बताइए।",
+  "text_caption": "Kya aap jaante hain ki India ke Char Dham mein se sirf Puri hi wo jagah hai jise Adi Shankaracharya ne apna East Peetha chuna? 8th century CE mein mahan darshanik Adi Shankaracharya Puri aaye. Unka mission tha Advaita Vedanta ko phir se jagana aur Sanatana parampara ko ekjut karna. Puri mein unhone Govardhana Matha ki sthapna ki. Yeh char mathon mein se Purva Amnaya Peetha, yaani Eastern seat ki pramukh gaddi hai. Govardhana Matha ke pehle Shankaracharya bane Padmapadacharya, jo Adi Shankaracharya ke direct aur sabse pramukh shishyon mein se ek the. Yahin se pura Char Dham circuit juda: North mein Badrinath, West mein Dwarka, East mein Puri, aur South mein Rameswaram. Govardhana Matha ka seedha sambandh Rigveda se hai. Iska Mahavakya hai Prajnanam Brahma, yaani sacchi chetna hi param Brahma hai. East mein Puri ka Govardhana Matha Rigveda sambhalta hai, jabki North, West aur South ke baaki teen math anya teenon Vedon se jude hain. Unhone Puri mein Lord Jagannath ki pooja ko punarjeevit kiya. Is Char Disha network ne poore India ko ek cultural sutra mein baandh diya. Ab aapka sawal. Govardhana Matha kis direction ka Peetha hai? A: East (Purva), ya B: South (Dakshina)? Comment mein batayein.",
+  "palette": {
+    "bg": "#0E0B16",
+    "surface": "#191428",
+    "primary": "#FF8C42",
+    "secondary": "#38BDF8",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Stylized India compass map with 4 glowing Char Dham nodes (Badrinath, Dwarka, Rameswaram) converging spotlight onto Puri East Peetha with sacred saffron halo and concentric orbital rings",
+      "text_devanagari": "क्या आप जानते हैं कि इंडिया के चार धाम में से सिर्फ पुरी ही वो जगह है जिसे आदि शंकराचार्य ने अपना ईस्ट पीठ चुना?",
+      "text_caption": "Kya aap jaante hain ki India ke Char Dham mein se sirf Puri hi wo jagah hai jise Adi Shankaracharya ne apna East Peetha chuna?",
+      "callouts": [
+        { "label": "CHAR DHAM", "color": "cyan", "from": [240, 290], "to": [430, 340] },
+        { "label": "EAST PEETHA", "color": "coral", "from": [840, 290], "to": [665, 455] }
+      ]
+    },
+    {
+      "index": 2,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "image",
+      "heroAsset": "./assets/2.png",
+      "visualCue": "Adi Shankaracharya arriving in Puri (8th century CE) with glowing Advaita Vedanta halo and timeline badge",
+      "text_devanagari": "आठवीं सदी में महान दार्शनिक आदि शंकराचार्य पुरी आए। उनका मिशन था अद्वैत वेदांत को फिर से जगाना और सनातन परंपरा को एकजुट करना।",
+      "text_caption": "8th century CE mein mahan darshanik Adi Shankaracharya Puri aaye. Unka mission tha Advaita Vedanta ko phir se jagana aur Sanatana parampara ko ekjut karna.",
+      "callouts": [
+        { "label": "8TH CENTURY CE", "color": "coral", "from": [230, 300], "to": [410, 440] },
+        { "label": "ADVAITA VEDANTA", "color": "cyan", "from": [850, 300], "to": [670, 440] }
+      ]
+    },
+    {
+      "index": 3,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "image",
+      "heroAsset": "./assets/3.png",
+      "visualCue": "Govardhana Matha monastic architecture illustration with Eastern compass crest marking Purva Amnaya Peetha",
+      "text_devanagari": "पुरी में उन्होंने गोवर्धन मठ की स्थापना की। यह चार मठों में से पूर्वाम्नाय पीठ, यानी पूर्व दिशा की प्रमुख गद्दी है।",
+      "text_caption": "Puri mein unhone Govardhana Matha ki sthapna ki. Yeh char mathon mein se Purva Amnaya Peetha, yaani Eastern seat ki pramukh gaddi hai.",
+      "callouts": [
+        { "label": "GOVARDHANA MATHA", "color": "coral", "from": [240, 290], "to": [420, 450] },
+        { "label": "PURVA AMNAYA", "color": "cyan", "from": [840, 290], "to": [665, 450] }
+      ]
+    },
+    {
+      "index": 4,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "image",
+      "heroAsset": "./assets/4.png",
+      "visualCue": "First Shankaracharya lineage icon: Padmapadacharya receiving sacred baton/danda from Adi Shankaracharya",
+      "text_devanagari": "गोवर्धन मठ के पहले शंकराचार्य बने पद्मपादाचार्य, जो आदि शंकराचार्य के सीधे और सबसे प्रमुख शिष्यों में से एक थे।",
+      "text_caption": "Govardhana Matha ke pehle Shankaracharya bane Padmapadacharya, jo Adi Shankaracharya ke direct aur sabse pramukh shishyon mein se ek the.",
+      "callouts": [
+        { "label": "1ST ACHARYA", "color": "coral", "from": [230, 300], "to": [410, 440] },
+        { "label": "PADMAPADACHARYA", "color": "cyan", "from": [850, 300], "to": [670, 440] }
+      ]
+    },
+    {
+      "index": 5,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Animated India Char Dham circuit map tracing glowing sky-blue arc lines connecting Badrinath (North), Dwarka (West), Puri (East), and Rameswaram (South)",
+      "text_devanagari": "यहीं से पूरा चार धाम सर्किट जुड़ा: उत्तर में बद्रीनाथ, पश्चिम में द्वारका, पूर्व में पुरी, और दक्षिण में रामेश्वरम।",
+      "text_caption": "Yahin se pura Char Dham circuit juda: North mein Badrinath, West mein Dwarka, East mein Puri, aur South mein Rameswaram.",
+      "callouts": [
+        { "label": "4 DIRECTIONS", "color": "cyan", "from": [230, 300], "to": [410, 440] },
+        { "label": "PURI • EAST", "color": "coral", "from": [850, 300], "to": [670, 440] }
+      ]
+    },
+    {
+      "index": 6,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Illuminated Rigveda palm-leaf scroll & glowing mandala emblem displaying the Mahavakya 'Prajnanam Brahma'",
+      "text_devanagari": "गोवर्धन मठ का सीधा संबंध ऋग्वेद से है। इसका महावाक्य है प्रज्ञानं ब्रह्म, यानी सच्ची चेतना ही परम ब्रह्म है।",
+      "text_caption": "Govardhana Matha ka seedha sambandh Rigveda se hai. Iska Mahavakya hai Prajnanam Brahma, yaani sacchi chetna hi param Brahma hai.",
+      "callouts": [
+        { "label": "RIGVEDA", "color": "coral", "from": [230, 300], "to": [410, 440] },
+        { "label": "MAHAVAKYA", "color": "cyan", "from": [850, 300], "to": [670, 440] }
+      ]
+    },
+    {
+      "index": 7,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Side-by-side compare-grid contrasting Govardhana Matha (East / Rigveda) vs the other 3 Amnaya Peethas (North, West, South)",
+      "text_devanagari": "पूर्व में पुरी का गोवर्धन मठ ऋग्वेद संभालता है, जबकि उत्तर, पश्चिम और दक्षिण के बाकी तीन मठ अन्य तीनों वेदों से जुड़े हैं।",
+      "text_caption": "East mein Puri ka Govardhana Matha Rigveda sambhalta hai, jabki North, West aur South ke baaki teen math anya teenon Vedon se jude hain.",
+      "compareCards": [
+        {
+          "badge": "EAST • PURVA",
+          "title": "Govardhana Matha",
+          "desc": "Puri • Rigveda • Prajnanam Brahma"
+        },
+        {
+          "badge": "OTHER 3 PEETHAS",
+          "title": "N • W • S Seats",
+          "desc": "Jyotirmath, Dwarka & Sringeri (3 Vedas)"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Glowing Jagannath temple silhouette united with 4 golden-saffron energy arcs radiating across the cultural map of India",
+      "text_devanagari": "उन्होंने पुरी में लॉर्ड जगन्नाथ की पूजा को पुनर्जीवित किया। इस चार दिशा नेटवर्क ने पूरे भारत को एक सांस्कृतिक सूत्र में बांध दिया।",
+      "text_caption": "Unhone Puri mein Lord Jagannath ki pooja ko punarjeevit kiya. Is Char Disha network ne poore India ko ek cultural sutra mein baandh diya.",
+      "callouts": [
+        { "label": "REVIVAL", "color": "coral", "from": [230, 300], "to": [410, 440] },
+        { "label": "CULTURAL UNITY", "color": "cyan", "from": [850, 300], "to": [670, 440] }
+      ]
+    },
+    {
+      "index": 9,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Ending binary-choice CTA quiz card driving A vs B comments",
+      "text_devanagari": "अब आपका सवाल। गोवर्धन मठ किस दिशा का पीठ है? ऑप्शन ए ईस्ट, या ऑप्शन बी साउथ? कमेंट में बताइए।",
+      "text_caption": "Ab aapka sawal. Govardhana Matha kis direction ka Peetha hai? A: East (Purva), ya B: South (Dakshina)? Comment mein batayein.",
+      "ctaBinary": {
+        "question": "Govardhana Matha kis direction ka Peetha hai?",
+        "optionA": "East (Purva)",
+        "optionB": "South (Dakshina)",
+        "hint": "COMMENT A YA B"
+      }
+    }
+  ]
+}

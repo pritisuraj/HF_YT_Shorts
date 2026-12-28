@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-03-shankaracharya — Scene 07</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="7" data-duration="8.98" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#FF8C42" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.3"/>
+        <circle cx="540" cy="740" r="380" stroke="#38BDF8" stroke-width="1.2" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HERITAGE</span>
+    </div>
+
+    <div class="compare-grid topic-compare">
+      <div id="cmp-left" class="compare-card left">
+        <span class="compare-badge">EAST • PURVA</span>
+        <div class="compare-title">Govardhana Matha</div>
+        <div class="compare-desc">
+          • Puri, Odisha<br/><br/>
+          • Rigveda<br/><br/>
+          • Prajnanam Brahma
+        </div>
+      </div>
+      <div id="cmp-right" class="compare-card right">
+        <span class="compare-badge">OTHER 3 PEETHAS</span>
+        <div class="compare-title">N • W • S Seats</div>
+        <div class="compare-desc">
+          • Jyotirmath (N)<br/><br/>
+          • Dwarka (W)<br/><br/>
+          • Sringeri (S)
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill coral" style="left: 44px; top: 214px;">RIGVEDA SEAT</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 214px;">4 AMNAYA PEETHAS</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      <span class="saffron">4 PEETHAS</span> • 4 VEDAS • 1 ADVAITA NETWORK
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="East mein Puri ka Govardhana Matha Rigveda sambhalta hai, jabki North, West aur South ke baaki teen math anya teenon Vedon se jude hain."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-03-scene-07", 8.98, function (tl, ctx) {
+      tl.from("#cmp-left", { x: -50, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 0.6);
+      tl.from("#cmp-right", { x: 50, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 3.4);
+      ctx.ambient.pulse(tl, "#cmp-left", 8.98, 1.02, 3.0);
+      ctx.ambient.pulse(tl, "#cmp-right", 8.98, 1.02, 3.4);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.2);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.4);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.7);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

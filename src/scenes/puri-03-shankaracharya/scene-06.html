@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-03-shankaracharya — Scene 06</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="6" data-duration="7.72" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#FF8C42" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.34"/>
+        <circle cx="540" cy="740" r="375" stroke="#38BDF8" stroke-width="1.3" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HERITAGE</span>
+    </div>
+
+    <div class="hero-stage">
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="vedaGlow6" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FF8C42" stop-opacity="0.42"/>
+            <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#0E0B16" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="540" cy="490" r="390" fill="url(#vedaGlow6)"/>
+
+        <!-- Sacred Mandala Rings -->
+        <g id="mandala-6">
+          <circle cx="540" cy="490" r="300" stroke="#FF8C42" stroke-width="2.5" stroke-dasharray="14 10" opacity="0.58"/>
+          <circle cx="540" cy="490" r="248" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 12" opacity="0.48"/>
+          <polygon points="540,210 782,630 298,630" stroke="#FF8C42" stroke-width="2.5" fill="#FF8C42" fill-opacity="0.04"/>
+          <polygon points="540,770 782,350 298,350" stroke="#38BDF8" stroke-width="2.5" fill="#38BDF8" fill-opacity="0.04"/>
+        </g>
+
+        <!-- Palm-Leaf Manuscript Card (Pothi) -->
+        <g id="scroll-6">
+          <rect x="148" y="344" width="784" height="292" rx="40" fill="#191428" stroke="#FF8C42" stroke-width="4"/>
+          <rect x="174" y="370" width="732" height="240" rx="28" fill="#0E0B16" stroke="#38BDF8" stroke-width="2" stroke-dasharray="8 8" opacity="0.72"/>
+          <!-- Binding dots -->
+          <circle cx="232" cy="490" r="14" fill="#FF8C42"/>
+          <circle cx="848" cy="490" r="14" fill="#FF8C42"/>
+          <!-- Text content -->
+          <text x="540" y="438" text-anchor="middle" fill="#38BDF8" font-family="Consolas, monospace" font-size="26" font-weight="700" letter-spacing="0.16em">RIGVEDA • MAHAVAKYA</text>
+          <text x="540" y="514" text-anchor="middle" fill="#FF8C42" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="0.02em">Prajnanam Brahma</text>
+          <text x="540" y="566" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600">Consciousness is Brahman</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill coral" style="left: 44px; top: 214px;">RIGVEDA</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 214px;">MAHAVAKYA</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      GOVARDHANA MATHA • <span class="saffron">SACCHI CHETNA HI BRAHMA</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Govardhana Matha ka seedha sambandh Rigveda se hai. Iska Mahavakya hai Prajnanam Brahma, yaani sacchi chetna hi param Brahma hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-03-scene-06", 7.72, function (tl, ctx) {
+      tl.from("#mandala-6", { scale: 0.78, opacity: 0, duration: 0.65, ease: "power2.out", transformOrigin: "540px 490px" }, 0);
+      tl.from("#scroll-6", { y: 40, scale: 0.9, opacity: 0, duration: 0.6, ease: "back.out(1.5)", transformOrigin: "540px 490px" }, 0.35);
+      ctx.ambient.rotate(tl, "#mandala-6", 7.72, 16);
+      ctx.ambient.pulse(tl, "#scroll-6", 7.72, 1.025, 2.8);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.25);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.45);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.7);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

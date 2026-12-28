@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-11-heritage — Scene 06</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="6" data-duration="8.76" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="blueprint-grid"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="370" stroke="#38BDF8" stroke-width="1.3" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HERITAGE</span>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 215px;">ANCIENT SANCTITY</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 215px;">MODERN SYNTHESIS</div>
+    </div>
+
+    <div class="compare-grid topic-compare">
+      <div id="card-left" class="compare-card left">
+        <span class="compare-badge">TRADITIONAL PRESERVATION</span>
+        <div class="compare-title">Rituals &amp; Stone Care</div>
+        <div class="compare-desc">Unchanged daily seva, Khondalite de-plastering, lime-free conservation &amp; living sanctity</div>
+      </div>
+      <div id="card-right" class="compare-card right">
+        <span class="compare-badge">MODERN PARIKRAMA</span>
+        <div class="compare-title">Civic Infrastructure</div>
+        <div class="compare-desc">75m open buffer, shaded pilgrim queues, clean sanitation &amp; emergency access</div>
+      </div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1030px;">
+      <span class="gold">FAITH &amp; TRADITION</span> • <span class="cyan">SAFETY &amp; AMENITIES</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Yahan ancient aur modern ka synthesis hai — ek taraf traditional rituals, doosri taraf pilgrim amenities, sanitation aur crowd safety."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-11-scene-06", 8.76, function (tl, ctx) {
+      tl.from("#card-left", { x: -46, opacity: 0, duration: 0.55, ease: "back.out(1.5)" }, 0.35);
+      tl.from("#card-right", { x: 46, opacity: 0, duration: 0.55, ease: "back.out(1.5)" }, 0.85);
+      ctx.ambient.float(tl, "#card-left", 8.76, -8, 3.6);
+      ctx.ambient.float(tl, "#card-right", 8.76, 8, 3.6);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.25);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.45);
+      tl.from("#sub-lbl", { y: 18, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.2);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

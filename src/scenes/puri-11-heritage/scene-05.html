@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-11-heritage — Scene 05</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="5" data-duration="9.38" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="blueprint-grid"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.30"/>
+        <circle cx="540" cy="740" r="375" stroke="#F59E0B" stroke-width="1.3" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HERITAGE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 230px; height: 1000px;">
+      <svg class="hero-svg" viewBox="0 0 1080 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="cycAura" cx="50%" cy="48%" r="46%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+            <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#0A1118" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="540" cy="485" r="365" fill="url(#cycAura)"/>
+
+        <!-- Spinning Cyclone Spiral (Left) -->
+        <g id="cyclone" transform="translate(265, 455)">
+          <circle cx="0" cy="0" r="118" stroke="#38BDF8" stroke-width="3" stroke-dasharray="16 12" opacity="0.72"/>
+          <path d="M-85 -22 C-40 -95, 70 -75, 82 5 C92 72, 12 104, -46 66 C-80 42, -72 -18, -22 -28 C12 -34, 38 -8, 24 22" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="0" cy="0" r="18" fill="#0A1118" stroke="#38BDF8" stroke-width="5"/>
+        </g>
+        <text x="265" y="623" text-anchor="middle" fill="#38BDF8" font-size="26" font-weight="800" letter-spacing="1.5">FANI 2019</text>
+
+        <!-- Deflected Wind Arrows -->
+        <g id="wind-vecs" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 10">
+          <path d="M398 378 Q456 356 492 318"/>
+          <path d="M398 455 L468 455"/>
+          <path d="M398 532 Q456 554 492 592"/>
+        </g>
+
+        <!-- Resilient Temple Shikhara + Lightning Arrester (Center-Right) -->
+        <g id="shikhara-resilient" transform="translate(650, 680)">
+          <!-- Lightning pulse rings -->
+          <g id="sensor-rings">
+            <circle cx="0" cy="-350" r="34" stroke="#F59E0B" stroke-width="3" opacity="0.75"/>
+            <circle cx="0" cy="-350" r="62" stroke="#F59E0B" stroke-width="2" stroke-dasharray="8 10" opacity="0.52"/>
+          </g>
+          <!-- Arrester mast -->
+          <line x1="0" y1="-350" x2="0" y2="-308" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="0" cy="-350" r="10" fill="#F59E0B"/>
+          <!-- Tower -->
+          <path d="M-86 0 L-80 -145 Q-72 -245 -34 -296 L34 -296 Q72 -245 80 -145 L86 0 Z" fill="#F59E0B" stroke="#F8FAFC" stroke-width="4"/>
+          <path d="M-136 0 L-130 -72 L-82 -102 L-82 0 Z" fill="#B45309" stroke="#F8FAFC" stroke-width="3"/>
+          <path d="M82 0 L82 -102 L130 -72 L136 0 Z" fill="#B45309" stroke="#F8FAFC" stroke-width="3"/>
+          <rect x="-150" y="0" width="300" height="30" rx="8" fill="#13202C" stroke="#38BDF8" stroke-width="3"/>
+        </g>
+
+        <!-- Live Structural Monitoring Bar Panel -->
+        <g id="monitor-panel" transform="translate(540, 868)">
+          <rect x="-390" y="-58" width="780" height="116" rx="28" fill="#13202C" stroke="#38BDF8" stroke-width="3"/>
+          <text x="-346" y="-12" fill="#94A3B8" font-size="23" font-weight="800" letter-spacing="1">STRUCTURAL HEALTH</text>
+          <rect x="-346" y="10" width="290" height="20" rx="10" fill="#0A1118" stroke="#38BDF8" stroke-width="2"/>
+          <rect id="bar-struct" x="-344" y="12" width="266" height="16" rx="8" fill="#38BDF8"/>
+
+          <text x="46" y="-12" fill="#94A3B8" font-size="23" font-weight="800" letter-spacing="1">LIGHTNING SHIELD</text>
+          <rect x="46" y="10" width="290" height="20" rx="10" fill="#0A1118" stroke="#F59E0B" stroke-width="2"/>
+          <rect id="bar-light" x="48" y="12" width="258" height="16" rx="8" fill="#F59E0B"/>
+        </g>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M235 288 L265 555" stroke="#38BDF8" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-left" cx="265" cy="555" r="8" fill="#38BDF8"/>
+      <path id="ld-right" d="M845 288 L680 510" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-right" cx="680" cy="510" r="8" fill="#F59E0B"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill cyan" style="left: 44px; top: 204px;">CYCLONE FANI 2019</div>
+      <div id="co-right" class="callout-pill gold" style="right: 44px; top: 204px;">LIVE SENSORS</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1285px;">
+      <span class="cyan">BAY OF BENGAL RESILIENCE</span> • <span class="gold">24×7 MONITORING</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Bay of Bengal cyclones — jaise Fani 2019 — jhelkar bhi mandir khada raha. Ab continuous lightning aur structural monitoring hoti hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-11-scene-05", 9.38, function (tl, ctx) {
+      tl.from("#cyclone", { scale: 0.6, opacity: 0, duration: 0.65, ease: "back.out(1.4)" }, 0.15);
+      tl.from("#shikhara-resilient", { y: 40, opacity: 0, duration: 0.65, ease: "back.out(1.4)" }, 0.35);
+      tl.from("#wind-vecs path", { opacity: 0, x: -24, stagger: 0.12, duration: 0.45, ease: "power2.out" }, 0.65);
+      tl.from("#monitor-panel", { y: 30, opacity: 0, duration: 0.5, ease: "power2.out" }, 1.1);
+      ctx.ambient.rotate(tl, "#cyclone", 9.38, 120);
+      ctx.ambient.pulse(tl, "#sensor-rings", 9.38, 1.14, 1.8);
+      ctx.ambient.meterFill(tl, "#bar-struct", 1, 1.35, 1.2);
+      ctx.ambient.meterFill(tl, "#bar-light", 1, 1.55, 1.2);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.3);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.55);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.35, 0.45);
+      tl.from("#dot-left", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 0.75);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.6, 0.45);
+      tl.from("#dot-right", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 1.0);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.0);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

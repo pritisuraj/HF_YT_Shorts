@@ -1,0 +1,141 @@
+{
+  "topic": "puri-11-heritage",
+  "title": "Srimandir Heritage Corridor, Conservation & Living Heritage",
+  "series": "OPSC Puri Jagannath Temple Mini-Series (Part 11)",
+  "language": "hi-IN",
+  "pipeline": "v2",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "क्या आप जानते हैं कि बारहवीं सदी के पुरी जगन्नाथ मंदिर को नमक भरी हवा और चक्रवात से बचाने के लिए आज क्या मॉडर्न कंजर्वेशन हो रहा है? सबसे बड़ा कदम है श्रीमंदिर परिक्रमा प्रकल्प — बाईस फीट ऊंची मेघनाद प्राचीर के चारों ओर पचहत्तर मीटर का खुला बफर ज़ोन। इससे मंदिर का साफ नज़ारा, व्यवस्थित श्रद्धालु कतारें, और इमरजेंसी में तेज़ पहुंच सुनिश्चित होती है। दूसरा है एएसआई कंजर्वेशन। खोंडालाइट पत्थर को नमकीन समुद्री हवा और नमी से बचाने के लिए पुराना चूना-प्लास्टर हटाकर वैज्ञानिक संरक्षण किया जाता है। बंगाल की खाड़ी के चक्रवातों — जैसे दो हज़ार उन्नीस का फानी — को झेलकर भी मंदिर खड़ा रहा। अब लगातार लाइटनिंग और स्ट्रक्चरल मॉनिटरिंग होती है। यहां प्राचीन और आधुनिक का संतुलन है — एक तरफ पारंपरिक अनुष्ठान, दूसरी तरफ आधुनिक सुविधाएं, साफ-सफाई और भीड़ सुरक्षा। ओपीएससी मेन्स जीएस-वन के लिए यही मुख्य मॉडल है — लिविंग हेरिटेज, अर्बन इंफ्रास्ट्रक्चर, और सस्टेनेबल पिलग्रिमेज टूरिज़्म का संतुलन। यानी पुरी सिर्फ अतीत की धरोहर नहीं, बल्कि संरक्षण और आधुनिक योजना से सुरक्षित एक जीवंत आध्यात्मिक केंद्र है। अब आपका सवाल — पुरी मंदिर के आसपास परिक्रमा कॉरिडोर में कितने मीटर का बफर ज़ोन बनाया गया है? ऑप्शन ए पचहत्तर मीटर, या ऑप्शन बी डेढ़ सौ मीटर? कमेंट करें।",
+  "text_caption": "Kya aap jaante hain ki 12th century ke Puri Jagannath Mandir ko salt air aur cyclone se bachane ke liye aaj kya modern conservation ho raha hai? Sabse bada kadam hai Srimandir Parikrama Prakalpa — 22 ft Meghanada Prachira wall ke chaaron taraf 75-meter ka open buffer zone. Isse temple ka unobstructed view, pilgrim queue management, aur emergency access sunishchit hota hai. Doosra hai ASI conservation. Khondalite stone ko coastal saline wind aur humidity se bachane ke liye lime-plaster hata kar scientific protection hota hai. Bay of Bengal cyclones — jaise Fani 2019 — jhelkar bhi mandir khada raha. Ab continuous lightning aur structural monitoring hoti hai. Yahan ancient aur modern ka synthesis hai — ek taraf traditional rituals, doosri taraf pilgrim amenities, sanitation aur crowd safety. OPSC Mains GS-I ke liye yehi core model hai — Living Heritage, Urban Infrastructure, aur Sustainable Pilgrimage Tourism ka balance. Yaani Puri sirf past ki dharohar nahi, balki conservation aur modern planning se protected ek living spiritual center hai. Puri Mandir ke aas-paas Parikrama Corridor mein kitne meter ka buffer zone banaya gaya hai? A: 75 meters | B: 150 meters. Comment karein.",
+  "palette": {
+    "bg": "#0A1118",
+    "surface": "#13202C",
+    "primary": "#38BDF8",
+    "secondary": "#F59E0B",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "image",
+      "heroAsset": "./assets/1.png",
+      "visualCue": "Architectural blueprint steel-blue medallion featuring the 12th-century Puri Jagannath Shikhara wrapped inside a glowing 75m cyan conservation ring, coastal wind/salt-spray arrows deflected by a sandstone-gold shield, and orbital blueprint telemetry arcs with non-crossing dashed leader lines",
+      "text_devanagari": "क्या आप जानते हैं कि बारहवीं सदी के पुरी जगन्नाथ मंदिर को नमक भरी हवा और चक्रवात से बचाने के लिए आज क्या मॉडर्न कंजर्वेशन हो रहा है?",
+      "text_caption": "Kya aap jaante hain ki 12th century ke Puri Jagannath Mandir ko salt air aur cyclone se bachane ke liye aaj kya modern conservation ho raha hai?",
+      "callouts": [
+        { "label": "75M BUFFER ZONE", "color": "cyan", "from": [220, 290], "to": [420, 415] },
+        { "label": "ASI PROTECTION", "color": "gold", "from": [860, 295], "to": [650, 420] }
+      ]
+    },
+    {
+      "index": 2,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "image",
+      "heroAsset": "./assets/2.png",
+      "visualCue": "Top-down architectural blueprint diagram of Srimandir complex highlighting the ~22 ft Meghanada Prachira outer wall surrounded by a glowing cyan 75-meter Parikrama Prakalpa buffer ring",
+      "text_devanagari": "सबसे बड़ा कदम है श्रीमंदिर परिक्रमा प्रकल्प — बाईस फीट ऊंची मेघनाद प्राचीर के चारों ओर पचहत्तर मीटर का खुला बफर ज़ोन।",
+      "text_caption": "Sabse bada kadam hai Srimandir Parikrama Prakalpa — 22 ft Meghanada Prachira wall ke chaaron taraf 75-meter ka open buffer zone.",
+      "callouts": [
+        { "label": "MEGHANADA WALL", "color": "gold", "from": [225, 300], "to": [430, 435] },
+        { "label": "75M CORRIDOR", "color": "cyan", "from": [855, 305], "to": [645, 445] }
+      ]
+    },
+    {
+      "index": 3,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Animated blueprint zoning diagram showing 3 functional rings around the temple: unobstructed sightline arc, organized pilgrim queue lanes, and dedicated emergency access corridor",
+      "text_devanagari": "इससे मंदिर का साफ नज़ारा, व्यवस्थित श्रद्धालु कतारें, और इमरजेंसी में तेज़ पहुंच सुनिश्चित होती है।",
+      "text_caption": "Isse temple ka unobstructed view, pilgrim queue management, aur emergency access sunishchit hota hai.",
+      "callouts": [
+        { "label": "QUEUE MANAGEMENT", "color": "cyan", "from": [225, 300], "to": [430, 430] },
+        { "label": "EMERGENCY LANE", "color": "gold", "from": [855, 305], "to": [640, 445] }
+      ]
+    },
+    {
+      "index": 4,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "image",
+      "heroAsset": "./assets/4.png",
+      "visualCue": "Close-up scientific conservation illustration of weathered Khondalite temple stone with coastal saline wind droplets deflected, humidity meter bar, and heavy lime-plaster layer peeling away cleanly",
+      "text_devanagari": "दूसरा है एएसआई कंजर्वेशन। खोंडालाइट पत्थर को नमकीन समुद्री हवा और नमी से बचाने के लिए पुराना चूना-प्लास्टर हटाकर वैज्ञानिक संरक्षण किया जाता है।",
+      "text_caption": "Doosra hai ASI conservation. Khondalite stone ko coastal saline wind aur humidity se bachane ke liye lime-plaster hata kar scientific protection hota hai.",
+      "callouts": [
+        { "label": "KHONDALITE STONE", "color": "gold", "from": [225, 295], "to": [430, 420] },
+        { "label": "DE-PLASTERING", "color": "cyan", "from": [855, 300], "to": [640, 450] }
+      ]
+    },
+    {
+      "index": 5,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Bay of Bengal cyclone spiral (Fani 2019) pushing wind vectors toward the resilient Shikhara silhouette equipped with lightning-arrester pulse rings and live structural health monitoring bars",
+      "text_devanagari": "बंगाल की खाड़ी के चक्रवातों — जैसे दो हज़ार उन्नीस का फानी — को झेलकर भी मंदिर खड़ा रहा। अब लगातार लाइटनिंग और स्ट्रक्चरल मॉनिटरिंग होती है।",
+      "text_caption": "Bay of Bengal cyclones — jaise Fani 2019 — jhelkar bhi mandir khada raha. Ab continuous lightning aur structural monitoring hoti hai.",
+      "callouts": [
+        { "label": "CYCLONE FANI 2019", "color": "cyan", "from": [225, 300], "to": [430, 435] },
+        { "label": "LIVE SENSORS", "color": "gold", "from": [855, 300], "to": [640, 435] }
+      ]
+    },
+    {
+      "index": 6,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "2-column .compare-grid / .compare-card contrasting Traditional Preservation (ancient rituals, sanctity, classic stone care) vs Modern Parikrama (pilgrim amenities, sanitation, crowd safety, emergency access)",
+      "text_devanagari": "यहां प्राचीन और आधुनिक का संतुलन है — एक तरफ पारंपरिक अनुष्ठान, दूसरी तरफ आधुनिक सुविधाएं, साफ-सफाई और भीड़ सुरक्षा।",
+      "text_caption": "Yahan ancient aur modern ka synthesis hai — ek taraf traditional rituals, doosri taraf pilgrim amenities, sanitation aur crowd safety.",
+      "compareCards": [
+        {
+          "badge": "TRADITIONAL PRESERVATION",
+          "title": "Rituals & Stone Care",
+          "desc": "Unchanged daily seva, Khondalite de-plastering & heritage sanctity"
+        },
+        {
+          "badge": "MODERN PARIKRAMA",
+          "title": "Civic Infrastructure",
+          "desc": "75m buffer, shaded queues, sanitation & emergency access"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "OPSC Mains GS-I triad framework diagram linking 3 glowing orbital nodes — Living Heritage, Urban Infrastructure, and Sustainable Pilgrimage Tourism — converging on Puri Srimandir",
+      "text_devanagari": "ओपीएससी मेन्स जीएस-वन के लिए यही मुख्य मॉडल है — लिविंग हेरिटेज, अर्बन इंफ्रास्ट्रक्चर, और सस्टेनेबल पिलग्रिमेज टूरिज़्म का संतुलन।",
+      "text_caption": "OPSC Mains GS-I ke liye yehi core model hai — Living Heritage, Urban Infrastructure, aur Sustainable Pilgrimage Tourism ka balance.",
+      "callouts": [
+        { "label": "LIVING HERITAGE", "color": "gold", "from": [225, 300], "to": [435, 425] },
+        { "label": "SUSTAINABLE TOURISM", "color": "cyan", "from": [855, 305], "to": [640, 440] }
+      ]
+    },
+    {
+      "index": 8,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Synthesis blueprint shield locking together 75m Corridor, ASI Stone Care, and Cyclone Monitoring around a radiant sandstone-gold temple crest",
+      "text_devanagari": "यानी पुरी सिर्फ अतीत की धरोहर नहीं, बल्कि संरक्षण और आधुनिक योजना से सुरक्षित एक जीवंत आध्यात्मिक केंद्र है।",
+      "text_caption": "Yaani Puri sirf past ki dharohar nahi, balki conservation aur modern planning se protected ek living spiritual center hai.",
+      "callouts": [
+        { "label": "CONSERVATION", "color": "cyan", "from": [225, 310], "to": [435, 445] },
+        { "label": "LIVING CENTER", "color": "gold", "from": [855, 310], "to": [645, 445] }
+      ]
+    },
+    {
+      "index": 9,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Ending binary-choice CTA quiz card asking the buffer zone width around Puri Mandir in the Parikrama Corridor: A: 75 meters vs B: 150 meters",
+      "text_devanagari": "अब आपका सवाल — पुरी मंदिर के आसपास परिक्रमा कॉरिडोर में कितने मीटर का बफर ज़ोन बनाया गया है? ऑप्शन ए पचहत्तर मीटर, या ऑप्शन बी डेढ़ सौ मीटर? कमेंट करें।",
+      "text_caption": "Puri Mandir ke aas-paas Parikrama Corridor mein kitne meter ka buffer zone banaya gaya hai? A: 75 meters | B: 150 meters. Comment karein.",
+      "ctaBinary": {
+        "question": "Parikrama Corridor mein kitne meter ka buffer zone hai?",
+        "optionA": "75 meters",
+        "optionB": "150 meters",
+        "hint": "COMMENT A YA B"
+      }
+    }
+  ]
+}

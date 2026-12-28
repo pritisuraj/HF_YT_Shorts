@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-11-heritage — Scene 03</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="3" data-duration="6.24" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="blueprint-grid"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.30"/>
+        <circle cx="540" cy="740" r="370" stroke="#F59E0B" stroke-width="1.3" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HERITAGE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 230px; height: 1000px;">
+      <svg class="hero-svg" viewBox="0 0 1080 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="zoneAura" cx="50%" cy="50%" r="48%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30"/>
+            <stop offset="62%" stop-color="#F59E0B" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="#0A1118" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="540" cy="490" r="380" fill="url(#zoneAura)"/>
+
+        <!-- Outer Ring: Emergency Access Corridor -->
+        <g id="ring-emergency">
+          <circle cx="540" cy="490" r="332" fill="#0F1B26" stroke="#F59E0B" stroke-width="5" stroke-dasharray="18 12"/>
+          <rect x="355" y="132" width="370" height="54" rx="27" fill="#13202C" stroke="#F59E0B" stroke-width="3"/>
+          <text x="540" y="168" text-anchor="middle" fill="#F59E0B" font-size="26" font-weight="800" letter-spacing="1.5">EMERGENCY ACCESS</text>
+        </g>
+
+        <!-- Middle Ring: Organized Pilgrim Queues -->
+        <g id="ring-queue">
+          <circle cx="540" cy="490" r="236" fill="#13202C" stroke="#38BDF8" stroke-width="5"/>
+          <!-- Subtle directional arrows along queue lane -->
+          <circle cx="540" cy="490" r="204" stroke="#38BDF8" stroke-width="2" stroke-dasharray="8 16" opacity="0.65"/>
+          <rect x="360" y="704" width="360" height="54" rx="27" fill="#0A1118" stroke="#38BDF8" stroke-width="3"/>
+          <text x="540" y="740" text-anchor="middle" fill="#38BDF8" font-size="26" font-weight="800" letter-spacing="1.5">PILGRIM QUEUES</text>
+        </g>
+
+        <!-- Core Sanctum: Unobstructed Darshan Sightline -->
+        <g id="ring-core" transform="translate(540, 490)">
+          <circle cx="0" cy="0" r="134" fill="#1B2D3D" stroke="#F8FAFC" stroke-width="4"/>
+          <path d="M-38 56 L-34 -12 Q-26 -58 0 -86 Q26 -58 34 -12 L38 56 Z" fill="#F59E0B" stroke="#F8FAFC" stroke-width="3"/>
+          <circle cx="0" cy="-98" r="10" fill="none" stroke="#F8FAFC" stroke-width="3"/>
+          <text x="0" y="96" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" letter-spacing="1">CLEAR VIEW</text>
+        </g>
+
+        <!-- Bottom Summary Pill -->
+        <g id="zone-footer" transform="translate(540, 895)">
+          <rect x="-320" y="-36" width="640" height="72" rx="36" fill="#13202C" stroke="#38BDF8" stroke-width="3"/>
+          <text x="0" y="10" text-anchor="middle" fill="#F8FAFC" font-size="28" font-weight="800" letter-spacing="2">VIEW • QUEUES • SAFETY</text>
+        </g>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M235 288 L370 465" stroke="#38BDF8" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-left" cx="370" cy="465" r="8" fill="#38BDF8"/>
+      <path id="ld-right" d="M845 288 L715 415" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-right" cx="715" cy="415" r="8" fill="#F59E0B"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill cyan" style="left: 44px; top: 204px;">QUEUE FLOW</div>
+      <div id="co-right" class="callout-pill gold" style="right: 44px; top: 204px;">EMERGENCY LANE</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1285px;">
+      <span class="cyan">UNOBSTRUCTED DARSHAN</span> • <span class="gold">RAPID RESPONSE</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Isse temple ka unobstructed view, pilgrim queue management, aur emergency access sunishchit hota hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-11-scene-03", 6.24, function (tl, ctx) {
+      tl.from("#ring-emergency", { scale: 0.78, opacity: 0, transformOrigin: "540px 490px", duration: 0.6, ease: "back.out(1.4)" }, 0.15);
+      tl.from("#ring-queue", { scale: 0.72, opacity: 0, transformOrigin: "540px 490px", duration: 0.55, ease: "back.out(1.5)" }, 0.45);
+      tl.from("#ring-core", { scale: 0.65, opacity: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.75);
+      tl.from("#zone-footer", { y: 24, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.15);
+      ctx.ambient.pulse(tl, "#ring-core", 6.24, 1.04, 2.4);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.3);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.5);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.35, 0.4);
+      tl.from("#dot-left", { scale: 0, transformOrigin: "center center", duration: 0.2 }, 0.7);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.55, 0.4);
+      tl.from("#dot-right", { scale: 0, transformOrigin: "center center", duration: 0.2 }, 0.9);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.4, ease: "power2.out" }, 1.0);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

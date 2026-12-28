@@ -1,0 +1,177 @@
+/* ============================================================================
+   puri-11-heritage — Topic Palette Token Override (inherits v2 base.css)
+   Only overrides :root palette tokens & scene-specific image framing.
+   All typography minimums & max-2-line captions inherit from v2 base.css.
+   ============================================================================ */
+:root {
+  --ground: #0A1118;
+  --ground-inner: #13202C;
+  --surface: #13202C;
+  --surface-hi: #1B2D3D;
+  --border: rgba(56, 189, 248, 0.42);
+
+  --ink: #F8FAFC;
+  --muted: #94A3B8;
+  --deep-ink: #050A0F;
+
+  --cyan: #38BDF8;
+  --coral: #38BDF8;
+  --gold: #F59E0B;
+  --mint: #38BDF8;
+  --glow-warm: rgba(245, 158, 11, 0.24);
+  --glow-warm-soft: rgba(245, 158, 11, 0.14);
+  --glow-cool: rgba(56, 189, 248, 0.24);
+}
+
+.topic-pill {
+  background: rgba(19, 32, 44, 0.95);
+  border-color: rgba(56, 189, 248, 0.85);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 32px rgba(56, 189, 248, 0.28);
+  color: var(--ink);
+  font-size: 46px;
+  letter-spacing: 0.11em;
+}
+.topic-pill::before {
+  background: var(--gold);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.95);
+}
+
+.blueprint-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.22) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
+}
+
+.callout-pill {
+  background: rgba(19, 32, 44, 0.95);
+}
+.callout-pill.cyan,
+.callout-pill.coral,
+.callout-pill.mint {
+  border-color: rgba(56, 189, 248, 0.90);
+  color: #38BDF8;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56), 0 0 24px rgba(56, 189, 248, 0.28);
+}
+.callout-pill.gold {
+  border-color: rgba(245, 158, 11, 0.90);
+  color: #F59E0B;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56), 0 0 24px rgba(245, 158, 11, 0.26);
+}
+
+.hero-stage {
+  top: 250px;
+  height: 990px;
+}
+
+.hero-img-wrap {
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.hero-img {
+  max-width: 900px;
+  max-height: 900px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.74)) drop-shadow(0 0 46px rgba(56, 189, 248, 0.26));
+}
+
+/* Full-width centered bottom captions — inherit 72px max-2-line rules from v2 base.css */
+.caption-zone {
+  bottom: 140px;
+}
+.caption-v2 {
+  text-align: center;
+}
+.caption-v2 .word.active {
+  color: #F59E0B;
+  text-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.65),
+    0 0 26px rgba(245, 158, 11, 0.68);
+}
+
+.scene-sub-label {
+  position: absolute;
+  z-index: 6;
+  left: 56px;
+  right: 56px;
+  top: 1280px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scene-sub-label span.cyan { color: #38BDF8; }
+.scene-sub-label span.gold { color: #F59E0B; }
+.scene-sub-label span.ivory { color: #F8FAFC; }
+
+.compare-grid.topic-compare {
+  top: 390px;
+  bottom: auto;
+  height: auto;
+}
+.compare-grid.topic-compare .compare-card {
+  background: rgba(19, 32, 44, 0.95);
+  min-height: 520px;
+  padding: 46px 34px;
+  border-width: 3px;
+}
+.compare-grid.topic-compare .compare-card.left {
+  border-color: rgba(245, 158, 11, 0.88);
+}
+.compare-grid.topic-compare .compare-card.right {
+  border-color: rgba(56, 189, 248, 0.88);
+}
+.compare-grid.topic-compare .compare-card.left .compare-badge {
+  background: rgba(245, 158, 11, 0.16);
+  color: #F59E0B;
+}
+.compare-grid.topic-compare .compare-card.right .compare-badge {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38BDF8;
+}
+
+.cta-binary.topic-cta {
+  top: 470px;
+  bottom: auto;
+  padding: 58px 44px;
+  border-radius: 40px;
+  border: 2.5px solid rgba(56, 189, 248, 0.78);
+  background: rgba(19, 32, 44, 0.95);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.64), 0 0 44px rgba(56, 189, 248, 0.24);
+}
+.cta-binary.topic-cta .cta-option {
+  background: #0A1118;
+}
+.cta-binary.topic-cta .cta-option.a {
+  border-color: rgba(56, 189, 248, 0.88);
+}
+.cta-binary.topic-cta .cta-option.b {
+  border-color: rgba(245, 158, 11, 0.88);
+}
+.cta-binary.topic-cta .cta-option.a .opt-key {
+  background: #38BDF8;
+  color: #0A1118;
+}
+.cta-binary.topic-cta .cta-option.b .opt-key {
+  background: #F59E0B;
+  color: #0A1118;
+}
+.cta-binary.topic-cta .cta-comment-hint {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.76);
+  color: #F59E0B;
+}

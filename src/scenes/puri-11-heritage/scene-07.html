@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-11-heritage — Scene 07</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="7" data-duration="9.82" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="blueprint-grid"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.30"/>
+        <circle cx="540" cy="740" r="375" stroke="#F59E0B" stroke-width="1.3" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HERITAGE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 235px; height: 1000px;">
+      <svg class="hero-svg" viewBox="0 0 1080 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Connecting Triad Lines -->
+        <g id="triad-links" stroke-dasharray="12 10" stroke-linecap="round">
+          <line x1="540" y1="220" x2="270" y2="650" stroke="#F59E0B" stroke-width="4"/>
+          <line x1="540" y1="220" x2="810" y2="650" stroke="#38BDF8" stroke-width="4"/>
+          <line x1="270" y1="650" x2="810" y2="650" stroke="#F8FAFC" stroke-width="3.5" opacity="0.72"/>
+        </g>
+
+        <!-- Center Hub: OPSC GS-I Model -->
+        <g id="gs1-hub" transform="translate(540, 495)">
+          <circle cx="0" cy="0" r="106" fill="#13202C" stroke="#F59E0B" stroke-width="5"/>
+          <text x="0" y="-12" text-anchor="middle" fill="#F59E0B" font-size="30" font-weight="800">GS-I</text>
+          <text x="0" y="28" text-anchor="middle" fill="#F8FAFC" font-size="26" font-weight="800">MODEL</text>
+        </g>
+
+        <!-- Node 1 (Top): Living Heritage -->
+        <g id="node-top" transform="translate(540, 215)">
+          <rect x="-215" y="-58" width="430" height="116" rx="30" fill="#13202C" stroke="#F59E0B" stroke-width="4.5"/>
+          <text x="0" y="-8" text-anchor="middle" fill="#F59E0B" font-size="30" font-weight="800">LIVING HERITAGE</text>
+          <text x="0" y="30" text-anchor="middle" fill="#94A3B8" font-size="24" font-weight="700">12th-c. Seva &amp; Continuity</text>
+        </g>
+
+        <!-- Node 2 (Bottom Left): Urban Infrastructure -->
+        <g id="node-left" transform="translate(275, 675)">
+          <rect x="-200" y="-58" width="400" height="116" rx="30" fill="#13202C" stroke="#38BDF8" stroke-width="4.5"/>
+          <text x="0" y="-8" text-anchor="middle" fill="#38BDF8" font-size="27" font-weight="800">URBAN INFRA</text>
+          <text x="0" y="30" text-anchor="middle" fill="#94A3B8" font-size="23" font-weight="700">Corridor &amp; Safety</text>
+        </g>
+
+        <!-- Node 3 (Bottom Right): Sustainable Tourism -->
+        <g id="node-right" transform="translate(805, 675)">
+          <rect x="-200" y="-58" width="400" height="116" rx="30" fill="#13202C" stroke="#38BDF8" stroke-width="4.5"/>
+          <text x="0" y="-8" text-anchor="middle" fill="#38BDF8" font-size="27" font-weight="800">SUSTAINABLE</text>
+          <text x="0" y="30" text-anchor="middle" fill="#94A3B8" font-size="23" font-weight="700">Pilgrimage Tourism</text>
+        </g>
+
+        <!-- Bottom Badge -->
+        <g id="mains-badge" transform="translate(540, 868)">
+          <rect x="-295" y="-36" width="590" height="72" rx="36" fill="#13202C" stroke="#F59E0B" stroke-width="3"/>
+          <text x="0" y="10" text-anchor="middle" fill="#F8FAFC" font-size="28" font-weight="800" letter-spacing="2">OPSC MAINS GS-I FRAMEWORK</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">OPSC MAINS GS-I</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 204px;">3-PILLAR BALANCE</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1285px;">
+      <span class="gold">HERITAGE</span> • <span class="cyan">INFRASTRUCTURE</span> • <span class="ivory">TOURISM</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="OPSC Mains GS-I ke liye yehi core model hai — Living Heritage, Urban Infrastructure, aur Sustainable Pilgrimage Tourism ka balance."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-11-scene-07", 9.82, function (tl, ctx) {
+      tl.from("#gs1-hub", { scale: 0.6, opacity: 0, duration: 0.55, ease: "back.out(1.6)" }, 0.15);
+      tl.from("#triad-links line", { opacity: 0, stagger: 0.15, duration: 0.45, ease: "power2.out" }, 0.35);
+      tl.from("#node-top", { y: -32, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.5);
+      tl.from("#node-left", { x: -34, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 0.85);
+      tl.from("#node-right", { x: 34, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 1.15);
+      tl.from("#mains-badge", { y: 24, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.45);
+      ctx.ambient.pulse(tl, "#gs1-hub", 9.82, 1.06, 2.6);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.25);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.45);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.4, ease: "power2.out" }, 1.2);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

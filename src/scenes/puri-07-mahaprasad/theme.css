@@ -1,0 +1,165 @@
+/* ============================================================================
+   puri-07-mahaprasad — Topic Palette Token Override (inherits v2 base.css)
+   Only overrides :root palette tokens & scene-specific image framing.
+   All typography minimums & max-2-line captions inherit from v2 base.css.
+   ============================================================================ */
+:root {
+  --ground: #130E0A;
+  --ground-inner: #2A1C12;
+  --surface: #211711;
+  --surface-hi: #302118;
+  --border: rgba(217, 119, 6, 0.44);
+
+  --ink: #FAF7F2;
+  --muted: #9CA3AF;
+  --deep-ink: #0C0906;
+
+  --cyan: #FBBF24;
+  --coral: #D97706;
+  --gold: #FBBF24;
+  --mint: #FBBF24;
+  --glow-warm: rgba(217, 119, 6, 0.30);
+  --glow-warm-soft: rgba(251, 191, 36, 0.16);
+  --glow-cool: rgba(251, 191, 36, 0.12);
+}
+
+.topic-pill {
+  background: rgba(33, 23, 17, 0.94);
+  border-color: rgba(217, 119, 6, 0.80);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 32px rgba(217, 119, 6, 0.28);
+  color: var(--ink);
+  font-size: 46px;
+  letter-spacing: 0.11em;
+}
+.topic-pill::before {
+  background: var(--gold);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.95);
+}
+
+.callout-pill {
+  background: rgba(33, 23, 17, 0.95);
+}
+.callout-pill.coral {
+  border-color: rgba(217, 119, 6, 0.88);
+  color: #D97706;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 24px rgba(217, 119, 6, 0.28);
+}
+.callout-pill.gold,
+.callout-pill.mint,
+.callout-pill.cyan {
+  border-color: rgba(251, 191, 36, 0.85);
+  color: #FBBF24;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 22px rgba(251, 191, 36, 0.24);
+}
+
+.hero-stage {
+  top: 260px;
+  height: 980px;
+}
+
+.hero-img-wrap {
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.hero-img {
+  max-width: 880px;
+  max-height: 880px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.74)) drop-shadow(0 0 44px rgba(217, 119, 6, 0.26));
+}
+
+/* Full-width centered bottom captions — inherit 72px max-2-line rules from v2 base.css */
+.caption-zone {
+  bottom: 140px;
+}
+.caption-v2 {
+  text-align: center;
+}
+.caption-v2 .word.active {
+  color: #FBBF24;
+  text-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.65),
+    0 0 26px rgba(251, 191, 36, 0.58);
+}
+
+.scene-sub-label {
+  position: absolute;
+  z-index: 6;
+  left: 56px;
+  right: 56px;
+  top: 1280px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scene-sub-label span.amber { color: #D97706; }
+.scene-sub-label span.gold { color: #FBBF24; }
+.scene-sub-label span.cream { color: #FAF7F2; }
+
+.compare-grid.topic-compare {
+  top: 390px;
+  bottom: auto;
+  height: auto;
+}
+.compare-grid.topic-compare .compare-card {
+  background: rgba(33, 23, 17, 0.95);
+  min-height: 520px;
+  padding: 46px 34px;
+  border-width: 3px;
+}
+.compare-grid.topic-compare .compare-card.left {
+  border-color: rgba(251, 191, 36, 0.85);
+}
+.compare-grid.topic-compare .compare-card.right {
+  border-color: rgba(217, 119, 6, 0.88);
+}
+.compare-grid.topic-compare .compare-card.left .compare-badge {
+  background: rgba(251, 191, 36, 0.16);
+  color: #FBBF24;
+}
+.compare-grid.topic-compare .compare-card.right .compare-badge {
+  background: rgba(217, 119, 6, 0.18);
+  color: #D97706;
+}
+
+.cta-binary.topic-cta {
+  top: 470px;
+  bottom: auto;
+  padding: 58px 44px;
+  border-radius: 40px;
+  border: 2.5px solid rgba(217, 119, 6, 0.68);
+  background: rgba(33, 23, 17, 0.95);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.64), 0 0 44px rgba(217, 119, 6, 0.24);
+}
+.cta-binary.topic-cta .cta-option {
+  background: #130E0A;
+}
+.cta-binary.topic-cta .cta-option.a {
+  border-color: rgba(251, 191, 36, 0.88);
+}
+.cta-binary.topic-cta .cta-option.b {
+  border-color: rgba(217, 119, 6, 0.88);
+}
+.cta-binary.topic-cta .cta-option.a .opt-key {
+  background: #FBBF24;
+  color: #130E0A;
+}
+.cta-binary.topic-cta .cta-option.b .opt-key {
+  background: #D97706;
+  color: #FAF7F2;
+}
+.cta-binary.topic-cta .cta-comment-hint {
+  background: rgba(217, 119, 6, 0.16);
+  border-color: rgba(217, 119, 6, 0.72);
+  color: #FBBF24;
+}

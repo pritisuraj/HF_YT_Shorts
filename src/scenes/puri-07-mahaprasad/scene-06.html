@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-07-mahaprasad — Scene 06</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="6" data-duration="6.96" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="760" r="465" stroke="#D97706" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="760" r="380" stroke="#FBBF24" stroke-width="1.4" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC CULTURE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 260px; height: 960px;">
+      <svg class="hero-svg" viewBox="0 0 1080 960" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <!-- Vertical Consecration Spine -->
+        <line id="flow-spine" x1="220" y1="180" x2="220" y2="780" stroke="#FBBF24" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round"/>
+
+        <!-- Step 1: Temple Kitchen / Nirmalya -->
+        <g id="step-1">
+          <circle cx="220" cy="210" r="52" fill="#211711" stroke="#FAF7F2" stroke-width="5"/>
+          <text x="220" y="222" text-anchor="middle" fill="#FAF7F2" font-size="36" font-weight="800">01</text>
+          <rect x="315" y="135" width="665" height="150" rx="28" fill="#211711" stroke="#FAF7F2" stroke-opacity="0.65" stroke-width="3"/>
+          <text x="360" y="198" fill="#FAF7F2" font-size="38" font-weight="800">Rosha Ghara &amp; Nirmalya</text>
+          <text x="360" y="246" fill="#9CA3AF" font-size="28" font-weight="600">Cooked pure in earthen clay pots</text>
+        </g>
+
+        <!-- Step 2: Lord Jagannath (Bhoga) -->
+        <g id="step-2">
+          <circle cx="220" cy="480" r="52" fill="#211711" stroke="#FBBF24" stroke-width="5"/>
+          <text x="220" y="492" text-anchor="middle" fill="#FBBF24" font-size="36" font-weight="800">02</text>
+          <rect x="315" y="405" width="665" height="150" rx="28" fill="#211711" stroke="#FBBF24" stroke-width="3.5"/>
+          <text x="360" y="468" fill="#FBBF24" font-size="38" font-weight="800">Lord Jagannath → Bhoga</text>
+          <text x="360" y="516" fill="#FAF7F2" font-size="28" font-weight="600">First sacred offering inside sanctum</text>
+        </g>
+
+        <!-- Step 3: Devi Bimala (Mahaprasad) -->
+        <g id="step-3">
+          <circle cx="220" cy="750" r="52" fill="#211711" stroke="#D97706" stroke-width="5"/>
+          <text x="220" y="762" text-anchor="middle" fill="#D97706" font-size="36" font-weight="800">03</text>
+          <rect x="315" y="675" width="665" height="150" rx="28" fill="#211711" stroke="#D97706" stroke-width="4"/>
+          <text x="360" y="738" fill="#D97706" font-size="38" font-weight="800">Devi Bimala → Mahaprasad</text>
+          <text x="360" y="786" fill="#FAF7F2" font-size="28" font-weight="600">Consecrated &amp; shared with all devotees</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">NIRMALYA &amp; BHOGA</div>
+      <div id="co-right" class="callout-pill coral" style="right: 44px; top: 204px;">DEVI BIMALA</div>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Yeh food pehle Lord Jagannath ko offer hota hai, aur phir Devi Bimala se consecrate hokar Mahaprasad ban jaata hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-07-scene-06", 6.96, function (tl, ctx) {
+      ctx.ambient.drawLine(tl, document.getElementById("flow-spine"), 0.15, 0.9);
+      tl.from("#step-1", { x: 48, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.25);
+      tl.from("#step-2", { x: 48, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 1.6);
+      tl.from("#step-3", { x: 48, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 3.4);
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.4);
+      tl.from("#co-right", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 2.2);
+      ctx.ambient.pulse(tl, "#step-3", 6.96, 1.02, 2.8);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

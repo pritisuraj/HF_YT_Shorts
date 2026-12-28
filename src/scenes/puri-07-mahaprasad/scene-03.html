@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-07-mahaprasad — Scene 03</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="3" data-duration="8.4" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="760" r="460" stroke="#D97706" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.32"/>
+        <circle cx="540" cy="760" r="370" stroke="#FBBF24" stroke-width="1.4" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC CULTURE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 240px; height: 1000px;">
+      <svg class="hero-svg" viewBox="0 0 1080 1000" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <defs>
+          <radialGradient id="topPotGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#130E0A" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="potFill" x1="400" y1="0" x2="680" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6B3418"/>
+            <stop offset="45%" stop-color="#B45309"/>
+            <stop offset="100%" stop-color="#4A210D"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Vertical thermal convection arrows on left & right -->
+        <path id="heat-left" d="M315 740 L315 240" stroke="#FBBF24" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round"/>
+        <path d="M298 265 L315 232 L332 265" stroke="#FBBF24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="278" y="510" text-anchor="end" fill="#FBBF24" font-size="26" font-weight="800" transform="rotate(-90 278 510)">RISING STEAM HEAT</text>
+
+        <path id="heat-right" d="M765 740 L765 318" stroke="#D97706" stroke-width="5" stroke-dasharray="12 10" stroke-linecap="round"/>
+        <path d="M748 343 L765 310 L782 343" stroke="#D97706" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- 7 Vertically Stacked Clay Pots -->
+        <g id="pot-7">
+          <ellipse cx="540" cy="686" rx="134" ry="34" fill="url(#potFill)" stroke="#D97706" stroke-width="2.5"/>
+          <text x="700" y="694" fill="#9CA3AF" font-size="26" font-weight="800">#7</text>
+        </g>
+        <g id="pot-6">
+          <ellipse cx="540" cy="618" rx="122" ry="32" fill="url(#potFill)" stroke="#D97706" stroke-width="2.5"/>
+          <text x="690" y="626" fill="#9CA3AF" font-size="26" font-weight="800">#6</text>
+        </g>
+        <g id="pot-5">
+          <ellipse cx="540" cy="552" rx="110" ry="30" fill="url(#potFill)" stroke="#D97706" stroke-width="2.5"/>
+          <text x="678" y="560" fill="#9CA3AF" font-size="26" font-weight="800">#5</text>
+        </g>
+        <g id="pot-4">
+          <ellipse cx="540" cy="488" rx="98" ry="28" fill="url(#potFill)" stroke="#D97706" stroke-width="2.5"/>
+          <text x="666" y="496" fill="#9CA3AF" font-size="26" font-weight="800">#4</text>
+        </g>
+        <g id="pot-3">
+          <ellipse cx="540" cy="426" rx="88" ry="26" fill="url(#potFill)" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="2.5"/>
+          <text x="656" y="434" fill="#FAF7F2" font-size="26" font-weight="800">#3</text>
+        </g>
+        <g id="pot-2">
+          <ellipse cx="540" cy="368" rx="78" ry="24" fill="url(#potFill)" stroke="#FBBF24" stroke-opacity="0.8" stroke-width="2.5"/>
+          <text x="646" y="376" fill="#FAF7F2" font-size="26" font-weight="800">#2</text>
+        </g>
+        <!-- Pot 1: TOP POT — cooks first! -->
+        <g id="pot-1">
+          <circle cx="540" cy="306" r="105" fill="url(#topPotGlow)"/>
+          <ellipse cx="540" cy="312" rx="68" ry="24" fill="url(#potFill)" stroke="#FBBF24" stroke-width="4.5"/>
+          <ellipse cx="540" cy="288" rx="40" ry="10" fill="#92400E" stroke="#FBBF24" stroke-width="3"/>
+          <!-- Steam -->
+          <path d="M518 265 Q506 232 522 204" stroke="#FAF7F2" stroke-opacity="0.65" stroke-width="5" stroke-linecap="round"/>
+          <path d="M542 260 Q558 224 540 192" stroke="#FBBF24" stroke-opacity="0.85" stroke-width="5" stroke-linecap="round"/>
+          <path d="M564 265 Q578 234 562 208" stroke="#FAF7F2" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <!-- Yellow Circular Zoom-In Loupe Highlight on Top Pot -->
+        <g id="loupe-badge">
+          <circle cx="540" cy="300" r="88" stroke="#FBBF24" stroke-width="4" stroke-dasharray="12 10" fill="none"/>
+          <line x1="628" y1="278" x2="725" y2="215" stroke="#FBBF24" stroke-width="3.5" stroke-dasharray="8 8"/>
+          <rect x="720" y="164" width="290" height="82" rx="41" fill="#211711" stroke="#FBBF24" stroke-width="3.5"/>
+          <text x="865" y="216" text-anchor="middle" fill="#FBBF24" font-size="30" font-weight="800">COOKS FIRST!</text>
+        </g>
+
+        <!-- Single Wood Fire Base -->
+        <g id="wood-fire">
+          <path d="M350 830 L392 726 L688 726 L730 830 Z" fill="#211711" stroke="#D97706" stroke-width="4"/>
+          <path d="M475 824 Q465 782 500 752 Q502 774 522 756 Q532 728 546 716 Q560 742 554 762 Q582 746 584 778 Q610 794 598 824 Z" fill="#D97706"/>
+          <path d="M510 824 Q508 796 538 770 Q552 790 564 772 Q578 798 566 824 Z" fill="#FEF3C7"/>
+          <rect x="430" y="818" width="220" height="18" rx="9" fill="#4A2511" stroke="#D97706" stroke-width="2.5"/>
+        </g>
+
+        <text x="540" y="902" text-anchor="middle" fill="#FAF7F2" font-size="30" font-weight="800" letter-spacing="1.5">7 KUDUAS • 1 SINGLE WOOD FIRE</text>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">7 CLAY KUDUAS</div>
+      <div id="co-right" class="callout-pill coral" style="right: 44px; top: 204px;">SINGLE FIRE</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1295px;">
+      <span class="gold">THERMAL WONDER</span> • <span class="amber">TOP POT FIRST</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Ek hi wood fire par 7 clay pots kuduas stacked rakhe jaate hain — aur chamatkar dekhiye, top pot sabse pehle pakta hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-07-scene-03", 8.4, function (tl, ctx) {
+      tl.from("#wood-fire", { y: 40, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.1);
+      ["#pot-7", "#pot-6", "#pot-5", "#pot-4", "#pot-3", "#pot-2", "#pot-1"].forEach(function (id, idx) {
+        tl.from(id, { y: -30, opacity: 0, duration: 0.35, ease: "back.out(1.5)" }, 0.35 + idx * 0.22);
+      });
+      ctx.ambient.drawLine(tl, document.getElementById("heat-left"), 1.6, 1.2);
+      ctx.ambient.drawLine(tl, document.getElementById("heat-right"), 1.6, 1.2);
+      tl.from("#loupe-badge", { scale: 0.75, opacity: 0, transformOrigin: "540px 300px", duration: 0.5, ease: "back.out(1.6)" }, 3.8);
+      ctx.ambient.pulse(tl, "#pot-1", 8.4, 1.03, 2.5);
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.4);
+      tl.from("#co-right", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.7);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 2.2);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

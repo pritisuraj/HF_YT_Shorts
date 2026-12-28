@@ -1,0 +1,147 @@
+{
+  "topic": "puri-07-mahaprasad",
+  "title": "Mahaprasad, Rosha Ghara & Anand Bazar — World's Largest Sacred Kitchen",
+  "series": "OPSC Puri Jagannath Temple Mini-Series (Part 7)",
+  "language": "hi-IN",
+  "pipeline": "v2",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "क्या आप जानते हैं पुरी जगन्नाथ मंदिर का रोष घर दुनिया की सबसे बड़ी रसोई है — जहां हर दिन पचास हज़ार से ज़्यादा लोगों का खाना बनता है? इस शाही रसोई में करीब सात सौ बावन चूल्हे हैं और छह सौ से ज़्यादा सुअर यानी रसोइए काम करते हैं। एक ही लकड़ी की आग पर सात मिट्टी के कुड़ुआ रखे जाते हैं — और चमत्कार देखिए, सबसे ऊपर वाला बर्तन पहले पकता है। कहा जाता है देवी लक्ष्मी इसकी निगरानी करती हैं; कोई भी त्रुटि होने पर कुतरा दिखता है और सारा भोजन त्याग दिया जाता है। छप्पन भोग में शुद्ध शाकाहारी व्यंजन बनते हैं — बिना प्याज़, लहसुन, आलू या टमाटर जैसी बाहरी चीज़ों के। यह भोजन पहले लॉर्ड जगन्नाथ को अर्पित होता है, और फिर देवी बिमला से पवित्र होकर महाप्रसाद बन जाता है। याद रखें — जगन्नाथ को लगा अर्पण भोग है, पर देवी बिमला के बाद वही सच्चा महाप्रसाद कहलाता है। मंदिर के भीतर आनंद बाज़ार है — जहां जाति के सारे भेद मिटाकर हर कोई एक साथ बैठकर प्रसाद खाता है। मिट्टी के सात बर्तनों में सबसे पहले कौन सा बर्तन पकता है? ऑप्शन ए टॉप पॉट, या ऑप्शन बी बॉटम पॉट? कमेंट करें।",
+  "text_caption": "Kya aap jaante hain Puri Jagannath Mandir ka Rosha Ghara duniya ki sabse badi kitchen hai — jahan har din 50,000 se zyada logon ke liye khana banta hai? Is royal kitchen mein kareeb 752 chulhas hain aur 600 se zyada Suaras yaani cooks kaam karte hain. Ek hi wood fire par 7 clay pots kuduas stacked rakhe jaate hain — aur chamatkar dekhiye, top pot sabse pehle pakta hai. Kaha jaata hai Devi Lakshmi iski supervision karti hain; koi bhi fault hone par Kutara dikhta hai aur saara food discard kar diya jaata hai. Chhapana Bhoga mein 56 pure vegetarian dishes bante hain — zero onion, garlic, potato ya tomato jaise foreign ingredients ke. Yeh food pehle Lord Jagannath ko offer hota hai, aur phir Devi Bimala se consecrate hokar Mahaprasad ban jaata hai. Yaad rakhein — Jagannath ko laga offering Bhoga hai, par Devi Bimala ke baad wahi sachcha Mahaprasad kehlata hai. Mandir ke andar Anand Bazar hai — jahan saare caste barriers tod kar har koi ek saath bhojan karta hai. Clay pots stacked on fire mein sabse pehle kaunsa pot pakta hai? A: Top pot | B: Bottom pot. Comment karein.",
+  "palette": {
+    "bg": "#130E0A",
+    "surface": "#211711",
+    "primary": "#D97706",
+    "secondary": "#FBBF24",
+    "text": "#FAF7F2",
+    "muted": "#9CA3AF"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "topicPill": "OPSC CULTURE",
+      "heroMode": "image",
+      "heroAsset": "./assets/1.png",
+      "visualCue": "Grand terracotta-lit Rosha Ghara (sacred royal kitchen) with glowing wood-fire hearths, rising warm steam plumes, concentric orbital rings, and 50,000+ DAILY / WORLD'S LARGEST callout pills",
+      "text_devanagari": "क्या आप जानते हैं पुरी जगन्नाथ मंदिर का रोष घर दुनिया की सबसे बड़ी रसोई है — जहां हर दिन पचास हज़ार से ज़्यादा लोगों का खाना बनता है?",
+      "text_caption": "Kya aap jaante hain Puri Jagannath Mandir ka Rosha Ghara duniya ki sabse badi kitchen hai — jahan har din 50,000 se zyada logon ke liye khana banta hai?",
+      "callouts": [
+        { "label": "50,000+ DAILY", "color": "gold", "from": [225, 285], "to": [415, 390] },
+        { "label": "WORLD'S LARGEST", "color": "coral", "from": [855, 290], "to": [665, 455] }
+      ]
+    },
+    {
+      "index": 2,
+      "topicPill": "OPSC CULTURE",
+      "heroMode": "svg",
+      "visualCue": "Infographic grid of earthen clay hearths with animated glowing counters for ~752 Chulhas (hearths) and 600+ Suaras (traditional temple cooks)",
+      "text_devanagari": "इस शाही रसोई में करीब सात सौ बावन चूल्हे हैं और छह सौ से ज़्यादा सुअर यानी रसोइए काम करते हैं।",
+      "text_caption": "Is royal kitchen mein kareeb 752 chulhas hain aur 600 se zyada Suaras yaani cooks kaam karte hain.",
+      "callouts": [
+        { "label": "~752 CHULHAS", "color": "gold", "from": [235, 295], "to": [425, 445] },
+        { "label": "600+ SUARAS", "color": "coral", "from": [845, 295], "to": [655, 445] }
+      ]
+    },
+    {
+      "index": 3,
+      "topicPill": "OPSC CULTURE",
+      "heroMode": "svg",
+      "visualCue": "Vertical cross-section diagram of 7 clay pots (kuduas) stacked on a single glowing wood fire with rising thermal convection arrows and a yellow circular zoom-in loupe highlighting the top pot cooking first",
+      "text_devanagari": "एक ही लकड़ी की आग पर सात मिट्टी के कुड़ुआ रखे जाते हैं — और चमत्कार देखिए, सबसे ऊपर वाला बर्तन पहले पकता है।",
+      "text_caption": "Ek hi wood fire par 7 clay pots kuduas stacked rakhe jaate hain — aur chamatkar dekhiye, top pot sabse pehle pakta hai.",
+      "loupe": {
+        "enabled": true,
+        "label": "Top pot first!",
+        "target": [540, 290]
+      },
+      "callouts": [
+        { "label": "7 CLAY KUDUAS", "color": "gold", "from": [235, 310], "to": [435, 440] },
+        { "label": "SINGLE FIRE", "color": "coral", "from": [845, 310], "to": [645, 620] }
+      ]
+    },
+    {
+      "index": 4,
+      "topicPill": "OPSC CULTURE",
+      "heroMode": "image",
+      "heroAsset": "./assets/4.png",
+      "visualCue": "Warm sacred supervision visual featuring Goddess Lakshmi's golden lotus & lamp aura over the kitchen, paired with a silhouette marker of the mysterious dog (Kutara) symbolizing strict purity protocol",
+      "text_devanagari": "कहा जाता है देवी लक्ष्मी इसकी निगरानी करती हैं; कोई भी त्रुटि होने पर कुतरा दिखता है और सारा भोजन त्याग दिया जाता है।",
+      "text_caption": "Kaha jaata hai Devi Lakshmi iski supervision karti hain; koi bhi fault hone par Kutara dikhta hai aur saara food discard kar diya jaata hai.",
+      "callouts": [
+        { "label": "DEVI LAKSHMI", "color": "gold", "from": [235, 290], "to": [420, 420] },
+        { "label": "KUTARA SIGN", "color": "coral", "from": [845, 290], "to": [660, 470] }
+      ]
+    },
+    {
+      "index": 5,
+      "topicPill": "OPSC CULTURE",
+      "heroMode": "image",
+      "heroAsset": "./assets/5.png",
+      "visualCue": "Traditional Chhapana Bhoga platter spread on green banana leaf with 56 miniature clay bowls, framed by clean crossed-out badges for onion, garlic, potato, and tomato",
+      "text_devanagari": "छप्पन भोग में शुद्ध शाकाहारी व्यंजन बनते हैं — बिना प्याज़, लहसुन, आलू या टमाटर जैसी बाहरी चीज़ों के।",
+      "text_caption": "Chhapana Bhoga mein 56 pure vegetarian dishes bante hain — zero onion, garlic, potato ya tomato jaise foreign ingredients ke.",
+      "callouts": [
+        { "label": "56 PURE VEG", "color": "gold", "from": [235, 290], "to": [425, 425] },
+        { "label": "NO ONION/POTATO", "color": "coral", "from": [845, 290], "to": [655, 425] }
+      ]
+    },
+    {
+      "index": 6,
+      "topicPill": "OPSC CULTURE",
+      "heroMode": "svg",
+      "visualCue": "Three-step luminous consecration flow diagram: Temple Kitchen (Nirmalya/Cooking) → Lord Jagannath (Bhoga Offering) → Devi Bimala Shrine (Mahaprasad Consecration)",
+      "text_devanagari": "यह भोजन पहले लॉर्ड जगन्नाथ को अर्पित होता है, और फिर देवी बिमला से पवित्र होकर महाप्रसाद बन जाता है।",
+      "text_caption": "Yeh food pehle Lord Jagannath ko offer hota hai, aur phir Devi Bimala se consecrate hokar Mahaprasad ban jaata hai.",
+      "callouts": [
+        { "label": "NIRMALYA & BHOGA", "color": "gold", "from": [235, 310], "to": [395, 490] },
+        { "label": "DEVI BIMALA", "color": "coral", "from": [845, 310], "to": [685, 490] }
+      ]
+    },
+    {
+      "index": 7,
+      "topicPill": "OPSC CULTURE",
+      "heroMode": "svg",
+      "visualCue": "2-column .compare-grid / .compare-card contrasting Bhoga (offered to Lord Jagannath) vs Mahaprasad (after consecration to Goddess Bimala)",
+      "text_devanagari": "याद रखें — जगन्नाथ को लगा अर्पण भोग है, पर देवी बिमला के बाद वही सच्चा महाप्रसाद कहलाता है।",
+      "text_caption": "Yaad rakhein — Jagannath ko laga offering Bhoga hai, par Devi Bimala ke baad wahi sachcha Mahaprasad kehlata hai.",
+      "compareCards": [
+        {
+          "badge": "STEP 1",
+          "title": "Bhoga",
+          "desc": "Pure cooked food offered first to Lord Jagannath"
+        },
+        {
+          "badge": "STEP 2",
+          "title": "Mahaprasad",
+          "desc": "Consecrated by Goddess Bimala — sacred for all"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "topicPill": "OPSC CULTURE",
+      "heroMode": "image",
+      "heroAsset": "./assets/8.png",
+      "visualCue": "Warm lantern-lit open-air Anand Bazar courtyard inside the temple complex where diverse devotees sit together sharing earthen clay-pot Mahaprasad, symbolizing social equality",
+      "text_devanagari": "मंदिर के भीतर आनंद बाज़ार है — जहां जाति के सारे भेद मिटाकर हर कोई एक साथ बैठकर प्रसाद खाता है।",
+      "text_caption": "Mandir ke andar Anand Bazar hai — jahan saare caste barriers tod kar har koi ek saath bhojan karta hai.",
+      "callouts": [
+        { "label": "ANAND BAZAR", "color": "gold", "from": [235, 290], "to": [425, 440] },
+        { "label": "EQUALITY FOR ALL", "color": "coral", "from": [845, 290], "to": [655, 440] }
+      ]
+    },
+    {
+      "index": 9,
+      "topicPill": "OPSC CULTURE",
+      "heroMode": "svg",
+      "visualCue": "Ending binary-choice CTA quiz card asking which stacked clay pot cooks first: Top pot (A) vs Bottom pot (B)",
+      "text_devanagari": "मिट्टी के सात बर्तनों में सबसे पहले कौन सा बर्तन पकता है? ऑप्शन ए टॉप पॉट, या ऑप्शन बी बॉटम पॉट? कमेंट करें।",
+      "text_caption": "Clay pots stacked on fire mein sabse pehle kaunsa pot pakta hai? A: Top pot | B: Bottom pot. Comment karein.",
+      "ctaBinary": {
+        "question": "Stacked clay pots mein sabse pehle kaunsa pot pakta hai?",
+        "optionA": "Top pot",
+        "optionB": "Bottom pot",
+        "hint": "COMMENT A YA B"
+      }
+    }
+  ]
+}

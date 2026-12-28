@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-07-mahaprasad — Scene 02</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="2" data-duration="7.06" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="760" r="465" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="760" r="375" stroke="#D97706" stroke-width="1.4" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC CULTURE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 260px; height: 960px;">
+      <svg class="hero-svg" viewBox="0 0 1080 960" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <!-- Top Stat Card: ~752 Chulhas -->
+        <g id="card-chulhas">
+          <rect x="110" y="130" width="860" height="270" rx="38" fill="#211711" stroke="#FBBF24" stroke-width="4"/>
+          <circle cx="260" cy="265" r="82" fill="#130E0A" stroke="#D97706" stroke-width="4"/>
+          <!-- Glowing hearth flame icon -->
+          <path d="M236 296 Q226 266 248 244 Q248 258 260 232 Q272 252 268 268 Q284 256 286 282 Q292 294 274 298 Z" fill="#FBBF24"/>
+          <path d="M250 296 Q248 278 262 264 Q274 278 268 296 Z" fill="#FAF7F2"/>
+          <rect x="220" y="298" width="80" height="12" rx="6" fill="#D97706"/>
+          <text x="390" y="255" fill="#FBBF24" font-size="82" font-weight="800" letter-spacing="-1">~752</text>
+          <text x="390" y="314" fill="#FAF7F2" font-size="36" font-weight="800">EARTHEN CHULHAS</text>
+          <text x="390" y="356" fill="#9CA3AF" font-size="26" font-weight="600">Wood-fire clay hearths burning daily</text>
+        </g>
+
+        <!-- Bottom Stat Card: 600+ Suaras -->
+        <g id="card-suaras">
+          <rect x="110" y="455" width="860" height="270" rx="38" fill="#211711" stroke="#D97706" stroke-width="4"/>
+          <circle cx="260" cy="590" r="82" fill="#130E0A" stroke="#FBBF24" stroke-width="4"/>
+          <!-- 3 stylized cook silhouettes -->
+          <circle cx="260" cy="560" r="20" fill="#FBBF24"/>
+          <path d="M226 626 Q226 592 260 592 Q294 592 294 626 Z" fill="#D97706"/>
+          <circle cx="218" cy="574" r="13" fill="#FAF7F2" opacity="0.8"/>
+          <circle cx="302" cy="574" r="13" fill="#FAF7F2" opacity="0.8"/>
+          <text x="390" y="580" fill="#D97706" font-size="82" font-weight="800" letter-spacing="-1">600+</text>
+          <text x="390" y="639" fill="#FAF7F2" font-size="36" font-weight="800">SUARAS (COOKS)</text>
+          <text x="390" y="681" fill="#9CA3AF" font-size="26" font-weight="600">Traditional hereditary temple chefs</text>
+        </g>
+
+        <!-- Base ribbon -->
+        <g id="ribbon-note">
+          <rect x="210" y="775" width="660" height="72" rx="36" fill="#130E0A" stroke="#FBBF24" stroke-width="2.5"/>
+          <text x="540" y="821" text-anchor="middle" fill="#FAF7F2" font-size="28" font-weight="800" letter-spacing="1.5">ANCIENT RECIPES • ZERO ELECTRICITY</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">~752 CHULHAS</div>
+      <div id="co-right" class="callout-pill coral" style="right: 44px; top: 204px;">600+ SUARAS</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      <span class="gold">ROYAL KITCHEN</span> • <span class="amber">TRADITIONAL SCALE</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Is royal kitchen mein kareeb 752 chulhas hain aur 600 se zyada Suaras yaani cooks kaam karte hain."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-07-scene-02", 7.06, function (tl, ctx) {
+      tl.from("#card-chulhas", { x: -60, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 0.2);
+      tl.from("#card-suaras", { x: 60, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 1.6);
+      tl.from("#ribbon-note", { y: 24, opacity: 0, duration: 0.45, ease: "back.out(1.5)" }, 2.9);
+      ctx.ambient.pulse(tl, "#card-chulhas", 7.06, 1.015, 2.8);
+      ctx.ambient.pulse(tl, "#card-suaras", 7.06, 1.015, 3.2);
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.3);
+      tl.from("#co-right", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 1.4);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.0);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

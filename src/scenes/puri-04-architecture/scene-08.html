@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-04-architecture — Scene 08</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="8" data-duration="9.08" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="450" stroke="#F2CC8F" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.32"/>
+        <circle cx="540" cy="740" r="360" stroke="#E07A5F" stroke-width="1.2" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC ARCHITECTURE</span>
+    </div>
+
+    <div class="hero-stage">
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Compass Crosshair -->
+        <line x1="540" y1="120" x2="540" y2="860" stroke="#F2CC8F" stroke-width="2" stroke-dasharray="8 10" opacity="0.3"/>
+        <line x1="160" y1="490" x2="920" y2="490" stroke="#F2CC8F" stroke-width="2" stroke-dasharray="8 10" opacity="0.3"/>
+
+        <!-- Outer Compound Wall (Meghanada Pacheri) -->
+        <rect x="332" y="282" width="416" height="416" rx="28" fill="#1F1815" fill-opacity="0.88" stroke="#F2CC8F" stroke-width="4"/>
+        <!-- Inner Temple Icon -->
+        <rect x="442" y="392" width="196" height="196" rx="20" fill="#2B221D" stroke="#E07A5F" stroke-width="2.5"/>
+        <path d="M492 544 L540 428 L588 544 Z" fill="#E07A5F" fill-opacity="0.8" stroke="#F2CC8F" stroke-width="2.4"/>
+        <circle cx="540" cy="414" r="10" fill="#F2CC8F"/>
+        <text x="540" y="572" text-anchor="middle" fill="#F8F5F2" class="mono" font-size="20" font-weight="800">4 DWARAS</text>
+
+        <!-- NORTH: Hastidwara (Artha) -->
+        <g id="gate-n">
+          <rect x="292" y="138" width="496" height="106" rx="22" fill="#1F1815" stroke="#F2CC8F" stroke-width="3"/>
+          <text x="540" y="182" text-anchor="middle" fill="#F2CC8F" font-size="28" font-weight="800">NORTH • HASTIDWARA</text>
+          <text x="540" y="220" text-anchor="middle" fill="#A89F91" font-size="24">Elephant Gate • ARTHA</text>
+          <circle cx="540" cy="282" r="13" fill="#F2CC8F" stroke="#120E0C" stroke-width="3"/>
+        </g>
+
+        <!-- EAST: Singhadwara (Moksha) — HERO HIGHLIGHT -->
+        <g id="gate-e">
+          <rect x="772" y="424" width="276" height="132" rx="24" fill="#2B1A16" stroke="#E07A5F" stroke-width="4"/>
+          <text x="910" y="476" text-anchor="middle" fill="#E07A5F" font-size="26" font-weight="800">EAST ★ MAIN</text>
+          <text x="910" y="510" text-anchor="middle" fill="#F8F5F2" font-size="24" font-weight="800">SINGHADWARA</text>
+          <text x="910" y="540" text-anchor="middle" fill="#F2CC8F" font-size="22">Lion • MOKSHA</text>
+          <circle cx="748" cy="490" r="16" fill="#E07A5F" stroke="#F8F5F2" stroke-width="3"/>
+        </g>
+
+        <!-- SOUTH: Ashwadwara (Kama) -->
+        <g id="gate-s">
+          <rect x="292" y="736" width="496" height="106" rx="22" fill="#1F1815" stroke="#F2CC8F" stroke-width="3"/>
+          <text x="540" y="780" text-anchor="middle" fill="#F2CC8F" font-size="28" font-weight="800">SOUTH • ASHWADWARA</text>
+          <text x="540" y="818" text-anchor="middle" fill="#A89F91" font-size="24">Horse Gate • KAMA</text>
+          <circle cx="540" cy="698" r="13" fill="#F2CC8F" stroke="#120E0C" stroke-width="3"/>
+        </g>
+
+        <!-- WEST: Vyaghradwara (Dharma) -->
+        <g id="gate-w">
+          <rect x="32" y="424" width="276" height="132" rx="24" fill="#1F1815" stroke="#F2CC8F" stroke-width="3"/>
+          <text x="170" y="474" text-anchor="middle" fill="#F2CC8F" font-size="26" font-weight="800">WEST</text>
+          <text x="170" y="508" text-anchor="middle" fill="#F8F5F2" font-size="23" font-weight="800">VYAGHRADWARA</text>
+          <text x="170" y="538" text-anchor="middle" fill="#A89F91" font-size="22">Tiger • DHARMA</text>
+          <circle cx="332" cy="490" r="13" fill="#F2CC8F" stroke="#120E0C" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 214px;">4 PURUSHARTHAS</div>
+      <div id="co-right" class="callout-pill coral" style="right: 44px; top: 214px;">MAIN: EAST GATE</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      <span class="coral">MOKSHA</span> • KAMA • DHARMA • <span class="gold">ARTHA</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Char Dwaras hain: East Singhadwara (Moksha), South Ashwadwara (Kama), West Vyaghradwara (Dharma), aur North Hastidwara (Artha)."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-04-scene-08", 9.08, function (tl, ctx) {
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.2);
+      tl.from("#co-right", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.4);
+      tl.from("#gate-e", { x: 40, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 1.1);
+      tl.from("#gate-s", { y: 36, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 3.0);
+      tl.from("#gate-w", { x: -40, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 4.9);
+      tl.from("#gate-n", { y: -36, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 6.7);
+      ctx.ambient.pulse(tl, "#gate-e", 9.08, 1.03, 2.6);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.8);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

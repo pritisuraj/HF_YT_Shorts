@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-04-architecture — Scene 02</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="2" data-duration="6.46" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="450" stroke="#F2CC8F" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.32"/>
+        <circle cx="540" cy="740" r="365" stroke="#E07A5F" stroke-width="1.2" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC ARCHITECTURE</span>
+    </div>
+
+    <div class="hero-stage">
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s2Stone" x1="0" y1="220" x2="0" y2="680" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E07A5F"/>
+            <stop offset="100%" stop-color="#4A2920"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Direction Bar -->
+        <g id="s2-axis" font-family="Consolas, monospace" font-weight="800" font-size="28">
+          <text x="112" y="294" fill="#F2CC8F">WEST</text>
+          <line x1="215" y1="285" x2="865" y2="285" stroke="#F2CC8F" stroke-width="4" stroke-dasharray="12 10"/>
+          <polygon points="880,285 858,273 858,297" fill="#E07A5F"/>
+          <text x="896" y="294" fill="#E07A5F">EAST</text>
+        </g>
+
+        <!-- Main Axial Base Plinth -->
+        <rect x="92" y="652" width="896" height="32" rx="8" fill="#2B221D" stroke="#F2CC8F" stroke-width="2.5"/>
+        <line x1="76" y1="684" x2="1004" y2="684" stroke="#A89F91" stroke-width="3"/>
+
+        <!-- Hall 1: Vimana / Rekha Deula (West) -->
+        <g id="h1" class="hall-box">
+          <rect x="116" y="544" width="188" height="108" fill="#3D261F" stroke="#F2CC8F" stroke-width="2.6"/>
+          <path d="M116 544 C122 444, 144 374, 168 332 L252 332 C276 374, 298 444, 304 544 Z" fill="url(#s2Stone)" stroke="#F2CC8F" stroke-width="2.6"/>
+          <ellipse cx="210" cy="316" rx="34" ry="12" fill="#F2CC8F"/>
+          <circle cx="210" cy="292" r="13" fill="none" stroke="#F2CC8F" stroke-width="3.5"/>
+          <text x="210" y="732" text-anchor="middle" fill="#E07A5F" font-size="24" font-weight="800">1. VIMANA</text>
+          <text x="210" y="762" text-anchor="middle" fill="#A89F91" font-size="20">Rekha Deula</text>
+        </g>
+
+        <!-- Hall 2: Jagamohana / Pidha Deula -->
+        <g id="h2" class="hall-box">
+          <rect x="332" y="556" width="176" height="96" fill="#2B221D" stroke="#F2CC8F" stroke-width="2.4"/>
+          <polygon points="318,556 522,556 498,512 342,512" fill="#5D352A" stroke="#F2CC8F" stroke-width="2"/>
+          <polygon points="342,512 498,512 478,472 362,472" fill="#734031" stroke="#F2CC8F" stroke-width="2"/>
+          <polygon points="362,472 478,472 458,434 382,434" fill="#8C4838" stroke="#F2CC8F" stroke-width="2"/>
+          <ellipse cx="420" cy="422" rx="18" ry="8" fill="#F2CC8F"/>
+          <text x="420" y="732" text-anchor="middle" fill="#F2CC8F" font-size="24" font-weight="800">2. JAGAMOHANA</text>
+          <text x="420" y="762" text-anchor="middle" fill="#A89F91" font-size="20">Pidha Deula</text>
+        </g>
+
+        <!-- Hall 3: Nata Mandapa -->
+        <g id="h3" class="hall-box">
+          <rect x="536" y="572" width="168" height="80" fill="#2B221D" stroke="#E07A5F" stroke-width="2.4"/>
+          <polygon points="526,572 714,572 692,534 548,534" fill="#5D352A" stroke="#E07A5F" stroke-width="2"/>
+          <polygon points="548,534 692,534 672,502 568,502" fill="#734031" stroke="#E07A5F" stroke-width="2"/>
+          <ellipse cx="620" cy="492" rx="14" ry="6" fill="#E07A5F"/>
+          <text x="620" y="732" text-anchor="middle" fill="#E07A5F" font-size="24" font-weight="800">3. NATA</text>
+          <text x="620" y="762" text-anchor="middle" fill="#A89F91" font-size="20">Dance Hall</text>
+        </g>
+
+        <!-- Hall 4: Bhoga Mandapa (East) -->
+        <g id="h4" class="hall-box">
+          <rect x="732" y="572" width="176" height="80" fill="#2B221D" stroke="#F2CC8F" stroke-width="2.4"/>
+          <polygon points="722,572 918,572 894,536 746,536" fill="#5D352A" stroke="#F2CC8F" stroke-width="2"/>
+          <polygon points="746,536 894,536 874,504 766,504" fill="#734031" stroke="#F2CC8F" stroke-width="2"/>
+          <ellipse cx="820" cy="494" rx="14" ry="6" fill="#F2CC8F"/>
+          <text x="820" y="732" text-anchor="middle" fill="#F2CC8F" font-size="24" font-weight="800">4. BHOGA</text>
+          <text x="820" y="762" text-anchor="middle" fill="#A89F91" font-size="20">Offering Hall</text>
+        </g>
+
+        <!-- Glowing Connectors on Single Axis -->
+        <line x1="304" y1="600" x2="332" y2="600" stroke="#F2CC8F" stroke-width="6"/>
+        <line x1="508" y1="604" x2="536" y2="604" stroke="#E07A5F" stroke-width="6"/>
+        <line x1="704" y1="608" x2="732" y2="608" stroke="#F2CC8F" stroke-width="6"/>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 214px;">PANCHARATHA</div>
+      <div id="co-right" class="callout-pill coral" style="right: 44px; top: 214px;">4 ALIGNED HALLS</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      CLASSIC <span class="gold">KALINGA</span> • SINGLE <span class="coral">EAST → WEST</span> AXIS
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Yeh classic Kalinga Pancharatha style hai, jahan East se West tak char hall seedhi line mein hain."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-04-scene-02", 6.46, function (tl) {
+      tl.from("#s2-axis", { scaleX: 0, transformOrigin: "left center", opacity: 0, duration: 0.6, ease: "power2.out" }, 0.15);
+      tl.from("#h1", { y: 36, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.4);
+      tl.from("#h2", { y: 36, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.9);
+      tl.from("#h3", { y: 36, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 1.4);
+      tl.from("#h4", { y: 36, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 1.9);
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.25);
+      tl.from("#co-right", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.5);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 2.3);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

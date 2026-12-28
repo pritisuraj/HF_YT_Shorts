@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-04-architecture — Scene 05</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="5" data-duration="6.58" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="450" stroke="#F2CC8F" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.32"/>
+        <circle cx="540" cy="740" r="355" stroke="#E07A5F" stroke-width="1.2" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC ARCHITECTURE</span>
+    </div>
+
+    <!-- Main Hero: Upper Spire Silhouette + Mastaka Crown -->
+    <div class="hero-stage">
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Upper Gandi Silhouette -->
+        <path d="M250 860 C272 620, 310 470, 360 390 L520 390 C570 470, 608 620, 630 860 Z"
+              fill="#5D352A" stroke="#F2CC8F" stroke-width="2.8" opacity="0.9"/>
+        <!-- Beki Neck -->
+        <rect x="380" y="352" width="120" height="40" rx="6" fill="#3D261F" stroke="#F2CC8F" stroke-width="2.8"/>
+
+        <!-- Mastaka Crown Layers -->
+        <g id="m-amalaka">
+          <ellipse cx="440" cy="332" rx="92" ry="26" fill="#F2CC8F" stroke="#120E0C" stroke-width="2.5"/>
+          <line x1="382" y1="316" x2="382" y2="348" stroke="#8C4838" stroke-width="3"/>
+          <line x1="410" y1="308" x2="410" y2="356" stroke="#8C4838" stroke-width="3"/>
+          <line x1="440" y1="306" x2="440" y2="358" stroke="#8C4838" stroke-width="3"/>
+          <line x1="470" y1="308" x2="470" y2="356" stroke="#8C4838" stroke-width="3"/>
+          <line x1="498" y1="316" x2="498" y2="348" stroke="#8C4838" stroke-width="3"/>
+        </g>
+        <g id="m-khapuri">
+          <path d="M364 316 Q440 250 516 316 Z" fill="#8C4838" stroke="#F2CC8F" stroke-width="3"/>
+        </g>
+        <g id="m-kalasa">
+          <ellipse cx="440" cy="264" rx="28" ry="18" fill="#F2CC8F" stroke="#120E0C" stroke-width="2.5"/>
+          <polygon points="430,248 450,248 440,214" fill="#E07A5F" stroke="#F2CC8F" stroke-width="2.2"/>
+        </g>
+
+        <!-- Layer labels on left -->
+        <g font-family="Consolas, monospace" font-weight="800" font-size="24">
+          <text x="150" y="256" fill="#E07A5F">KALASA</text>
+          <line x1="256" y1="250" x2="405" y2="258" stroke="#E07A5F" stroke-width="2.5" stroke-dasharray="6 6"/>
+          <text x="136" y="302" fill="#F8F5F2">KHAPURI</text>
+          <line x1="256" y1="296" x2="380" y2="298" stroke="#F8F5F2" stroke-width="2.5" stroke-dasharray="6 6"/>
+          <text x="136" y="346" fill="#F2CC8F">AMALAKA</text>
+          <line x1="256" y1="340" x2="348" y2="334" stroke="#F2CC8F" stroke-width="2.5" stroke-dasharray="6 6"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Dashed Yellow Target Ring & Connector SVG -->
+    <div id="loupe-tgt" class="loupe-target" style="left: 344px; top: 472px; width: 192px; height: 192px;"></div>
+    <svg id="loupe-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+
+    <!-- Circular Zoom-In Loupe -->
+    <div id="loupe-box" class="loupe-wrap" style="right: 68px; top: 680px;">
+      <div class="loupe-circle" style="background: radial-gradient(circle at 50% 45%, #2B221D 0%, #120E0C 88%);">
+        <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="160" cy="214" rx="106" ry="30" fill="#F2CC8F" stroke="#120E0C" stroke-width="3"/>
+          <path d="M84 198 Q160 120 236 198 Z" fill="#8C4838" stroke="#F2CC8F" stroke-width="4"/>
+          <ellipse cx="160" cy="136" rx="34" ry="22" fill="#F2CC8F" stroke="#120E0C" stroke-width="3"/>
+          <polygon points="148,116 172,116 160,72" fill="#E07A5F" stroke="#F2CC8F" stroke-width="3"/>
+          <text x="160" y="274" text-anchor="middle" fill="#F2CC8F" font-family="Consolas, monospace" font-size="22" font-weight="800">PERFECT BALANCE</text>
+        </svg>
+      </div>
+      <div class="loupe-label">zoom karke dekho</div>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 214px;">MASTAKA LAYERS</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      <span class="gold">AMALAKA</span> + <span class="coral">KHAPURI</span> + KALASA
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Mastaka par Amalaka, phir Khapuri, aur sabse upar Kalasa — yeh teeno perfect geometric balance banate hain."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-04-scene-05", 6.58, function (tl, ctx) {
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.2);
+      tl.from("#m-amalaka", { scale: 0.7, opacity: 0, transformOrigin: "center center", duration: 0.5, ease: "back.out(1.5)" }, 0.4);
+      tl.from("#m-khapuri", { y: -24, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 1.2);
+      tl.from("#m-kalasa", { y: -32, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 2.0);
+      tl.from("#loupe-tgt", { scale: 0.6, opacity: 0, duration: 0.45, ease: "back.out(1.6)" }, 1.1);
+      window.renderLoupeConnector(document.getElementById("loupe-svg"), 534, 598, 700, 790, tl, 1.3);
+      tl.from("#loupe-box", { scale: 0.6, opacity: 0, duration: 0.55, ease: "back.out(1.6)" }, 1.4);
+      ctx.ambient.pulse(tl, "#loupe-box", 6.58, 1.03, 2.8);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.8);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

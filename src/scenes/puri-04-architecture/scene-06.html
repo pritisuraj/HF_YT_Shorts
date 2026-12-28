@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-04-architecture — Scene 06</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="6" data-duration="7.26" data-hero-mode="image">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="450" stroke="#F2CC8F" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.36"/>
+        <circle cx="540" cy="740" r="365" stroke="#E07A5F" stroke-width="1.3" opacity="0.24"/>
+        <circle cx="540" cy="740" r="535" stroke="#F8F5F2" stroke-width="1.2" stroke-dasharray="6 18" opacity="0.18"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC ARCHITECTURE</span>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-img-wrap">
+        <img class="hero-img" src="./assets/6.png" alt="Ashtadhatu Nilachakra and Patitapabana Bana flag" />
+      </div>
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="540" cy="490" r="190" fill="#1F1815" stroke="#F2CC8F" stroke-width="6"/>
+        <text x="540" y="500" text-anchor="middle" fill="#F2CC8F" font-size="36" font-weight="800">NILACHAKRA</text>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M210 288 L378 650" stroke="#F2CC8F" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-left" cx="378" cy="650" r="8" fill="#F2CC8F"/>
+      <path id="ld-right" d="M845 288 L690 420" stroke="#E07A5F" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-right" cx="690" cy="420" r="8" fill="#E07A5F"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 214px;">NILACHAKRA</div>
+      <div id="co-right" class="callout-pill coral" style="right: 44px; top: 214px;">PATITAPABANA BANA</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      <span class="gold">ASHTADHATU</span> WHEEL • <span class="coral">SACRED FLAG</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Shikhar par Ashtadhatu ka Nilachakra hai, aur uspar lehrata hai pavitra Patitapabana Bana — meelon door se dikhta."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-04-scene-06", 7.26, function (tl, ctx) {
+      tl.from(".hero-img-wrap", { scale: 0.88, opacity: 0, duration: 0.65, ease: "back.out(1.4)" }, 0);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.3);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.55);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.35, 0.45);
+      tl.from("#dot-left", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 0.72);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.6, 0.45);
+      tl.from("#dot-right", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 0.98);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.85);
+    }, { heroMode: "image", heroAsset: "./assets/6.png" });
+  </script>
+</body>
+</html>

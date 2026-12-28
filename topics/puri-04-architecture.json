@@ -1,0 +1,162 @@
+{
+  "topic": "puri-04-architecture",
+  "title": "Kalinga Architecture — Puri Jagannath Temple Structure & Rekha Deula",
+  "series": "OPSC Puri Jagannath Temple Mini-Series (Part 4)",
+  "language": "hi-IN",
+  "pipeline": "v2",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "क्या आप जानते हैं पुरी जगन्नाथ मंदिर की ऊंचाई 214 फीट है — लेकिन इसमें एक सीमेंट या लोहे की कील नहीं है? यह क्लासिक कलिंग पंचरथ स्टाइल है, जहां ईस्ट से वेस्ट तक चार हॉल सीधी लाइन में हैं। विमान या रेखा देउल गर्भगृह है। फिर जगमोहन यानी पीढ़ देउल, नट मंडप, और आगे भोग मंडप। ऊपर जाते तीन हिस्से हैं: नीचे की दीवार बाड़, घुमावदार टावर गंडी, और सबसे ऊपर का मुकुट मस्तक। मस्तक पर आमलक, फिर खपुरी, और सबसे ऊपर कलश — यह तीनों परफेक्ट जियोमेट्रिक बैलेंस बनाते हैं। शिखर पर अष्टधातु का नीलचक्र है, और उसपर लहराता है पवित्र पतितपावन बाना — मीलों दूर से दिखता। इसका इंजीनियरिंग सीक्रेट है ड्राई मेसनरी। खोंडालाइट पत्थर बिना मोर्टार, इंटरलॉकिंग और आयरन क्लैम्प से जुड़े हैं। चार द्वार हैं: ईस्ट सिंहद्वार मोक्ष, साउथ अश्वद्वार काम, वेस्ट व्याघ्रद्वार धर्म, और नॉर्थ हस्तिद्वार अर्थ। एग्जाम के लिए पॉपुलर फैक्ट्स: मान्यता है कि टावर की परछाई नहीं दिखती, और ध्वज हवा के अपोजिट लहराता है। पुरी मंदिर के मुख्य ईस्ट गेट को क्या कहते हैं? ऑप्शन ए सिंहद्वार, या ऑप्शन बी हस्तिद्वार? कमेंट में बताइए।",
+  "text_caption": "Kya aap jaante hain Puri Jagannath Temple ki height 214 feet hai — lekin ismein ek cement ya iron nail nahi hai? Yeh classic Kalinga Pancharatha style hai, jahan East se West tak char hall seedhi line mein hain. Vimana ya Rekha Deula sanctum hai. Phir Jagamohana yaani Pidha Deula, Nata Mandapa, aur aage Bhoga Mandapa. Upar jaate teen hisse hain: neeche ki deewar Bada, ghumavdaar tower Gandi, aur sabse upar ka mukut Mastaka. Mastaka par Amalaka, phir Khapuri, aur sabse upar Kalasa — yeh teeno perfect geometric balance banate hain. Shikhar par Ashtadhatu ka Nilachakra hai, aur uspar lehrata hai pavitra Patitapabana Bana — meelon door se dikhta. Iska engineering secret hai Dry Masonry. Khondalite patthar bina mortar, interlocking aur iron clamp se jude hain. Char Dwaras hain: East Singhadwara (Moksha), South Ashwadwara (Kama), West Vyaghradwara (Dharma), aur North Hastidwara (Artha). Exam-friendly popular facts: maanyata hai ki tower ki parchhai nahi dikhti, aur flag hawa ke opposite lehrata hai. Puri temple ke mukhya East Gate ko kya kehte hain? A: Singhadwara, ya B: Hastidwara? Comment mein batayein.",
+  "palette": {
+    "bg": "#120E0C",
+    "surface": "#1F1815",
+    "primary": "#E07A5F",
+    "secondary": "#F2CC8F",
+    "text": "#F8F5F2",
+    "muted": "#A89F91"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "topicPill": "OPSC ARCHITECTURE",
+      "heroMode": "svg",
+      "visualCue": "Stylized tall Kalinga Rekha Deula temple silhouette with glowing 214 FT vertical height scale, terracotta radial halo, concentric orbital rings, and zero-cement / zero-nail badge callouts",
+      "text_devanagari": "क्या आप जानते हैं पुरी जगन्नाथ मंदिर की ऊंचाई 214 फीट है — लेकिन इसमें एक सीमेंट या लोहे की कील नहीं है?",
+      "text_caption": "Kya aap jaante hain Puri Jagannath Temple ki height 214 feet hai — lekin ismein ek cement ya iron nail nahi hai?",
+      "callouts": [
+        { "label": "214 FT HEIGHT", "color": "gold", "from": [220, 290], "to": [410, 390] },
+        { "label": "0 CEMENT / NAILS", "color": "coral", "from": [850, 290], "to": [670, 520] }
+      ]
+    },
+    {
+      "index": 2,
+      "topicPill": "OPSC ARCHITECTURE",
+      "heroMode": "svg",
+      "visualCue": "Axial East-to-West architectural elevation showing the Pancharatha Kalinga plan with 4 aligned temple halls connected along a single glowing horizontal axis",
+      "text_devanagari": "यह क्लासिक कलिंग पंचरथ स्टाइल है, जहां ईस्ट से वेस्ट तक चार हॉल सीधी लाइन में हैं।",
+      "text_caption": "Yeh classic Kalinga Pancharatha style hai, jahan East se West tak char hall seedhi line mein hain.",
+      "callouts": [
+        { "label": "PANCHARATHA", "color": "gold", "from": [230, 300], "to": [420, 440] },
+        { "label": "EAST → WEST AXIS", "color": "coral", "from": [850, 300], "to": [670, 440] }
+      ]
+    },
+    {
+      "index": 3,
+      "topicPill": "OPSC ARCHITECTURE",
+      "heroMode": "svg",
+      "visualCue": "Side-by-side compare-grid contrasting Rekha Deula (Vimana sanctum with curvilinear tower) vs Pidha Deula (Jagamohana stepped pyramidal hall), with Nata Mandapa and Bhoga Mandapa strip below",
+      "text_devanagari": "विमान या रेखा देउल गर्भगृह है। फिर जगमोहन यानी पीढ़ देउल, नट मंडप, और आगे भोग मंडप।",
+      "text_caption": "Vimana ya Rekha Deula sanctum hai. Phir Jagamohana yaani Pidha Deula, Nata Mandapa, aur aage Bhoga Mandapa.",
+      "compareCards": [
+        {
+          "badge": "SANCTUM • VIMANA",
+          "title": "Rekha Deula",
+          "desc": "Curvilinear tower • Main Garbhagriha"
+        },
+        {
+          "badge": "ASSEMBLY HALL",
+          "title": "Pidha Deula",
+          "desc": "Stepped pyramidal roof • Jagamohana"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "topicPill": "OPSC ARCHITECTURE",
+      "heroMode": "svg",
+      "visualCue": "Exploded vertical elevation diagram of the Rekha Deula breaking down its 3 major tiers: Bada (wall base), Gandi (curvilinear spire), and Mastaka (crown)",
+      "text_devanagari": "ऊपर जाते तीन हिस्से हैं: नीचे की दीवार बाड़, घुमावदार टावर गंडी, और सबसे ऊपर का मुकुट मस्तक।",
+      "text_caption": "Upar jaate teen hisse hain: neeche ki deewar Bada, ghumavdaar tower Gandi, aur sabse upar ka mukut Mastaka.",
+      "callouts": [
+        { "label": "MASTAKA (CROWN)", "color": "gold", "from": [845, 290], "to": [595, 315] },
+        { "label": "GANDI (TOWER)", "color": "coral", "from": [225, 480], "to": [455, 500] },
+        { "label": "BADA (WALL)", "color": "gold", "from": [845, 670], "to": [625, 685] }
+      ]
+    },
+    {
+      "index": 5,
+      "topicPill": "OPSC ARCHITECTURE",
+      "heroMode": "svg",
+      "visualCue": "Circular zoom-in loupe magnifying the Mastaka finial layers: ribbed Amalaka disc, curved Khapuri dome, and auspicious Kalasa pot on top",
+      "text_devanagari": "मस्तक पर आमलक, फिर खपुरी, और सबसे ऊपर कलश — यह तीनों परफेक्ट जियोमेट्रिक बैलेंस बनाते हैं।",
+      "text_caption": "Mastaka par Amalaka, phir Khapuri, aur sabse upar Kalasa — yeh teeno perfect geometric balance banate hain.",
+      "loupe": {
+        "enabled": true,
+        "label": "zoom karke dekho",
+        "target": [540, 295]
+      }
+    },
+    {
+      "index": 6,
+      "topicPill": "OPSC ARCHITECTURE",
+      "heroMode": "image",
+      "heroAsset": "./assets/6.png",
+      "visualCue": "Detailed ornate Ashtadhatu Nilachakra wheel crowned by the flowing Patitapabana Bana flag glowing against a deep terracotta sky",
+      "text_devanagari": "शिखर पर अष्टधातु का नीलचक्र है, और उसपर लहराता है पवित्र पतितपावन बाना — मीलों दूर से दिखता।",
+      "text_caption": "Shikhar par Ashtadhatu ka Nilachakra hai, aur uspar lehrata hai pavitra Patitapabana Bana — meelon door se dikhta.",
+      "callouts": [
+        { "label": "NILACHAKRA", "color": "gold", "from": [230, 300], "to": [425, 430] },
+        { "label": "PATITAPABANA BANA", "color": "coral", "from": [850, 290], "to": [660, 385] }
+      ]
+    },
+    {
+      "index": 7,
+      "topicPill": "OPSC ARCHITECTURE",
+      "heroMode": "image",
+      "heroAsset": "./assets/7.png",
+      "visualCue": "Cross-section engineering illustration of khondalite sandstone blocks locked together via dry masonry interlocking grooves and forged iron clamps with zero mortar",
+      "text_devanagari": "इसका इंजीनियरिंग सीक्रेट है ड्राई मेसनरी। खोंडालाइट पत्थर बिना मोर्टार, इंटरलॉकिंग और आयरन क्लैम्प से जुड़े हैं।",
+      "text_caption": "Iska engineering secret hai Dry Masonry. Khondalite patthar bina mortar, interlocking aur iron clamp se jude hain.",
+      "callouts": [
+        { "label": "KHONDALITE STONE", "color": "gold", "from": [230, 300], "to": [420, 440] },
+        { "label": "IRON CLAMP • NO MORTAR", "color": "coral", "from": [850, 300], "to": [650, 460] }
+      ]
+    },
+    {
+      "index": 8,
+      "topicPill": "OPSC ARCHITECTURE",
+      "heroMode": "svg",
+      "visualCue": "Compass-oriented diagram of the temple compound showing all 4 Dwaras (gates): East Singhadwara (Moksha), South Ashwadwara (Kama), West Vyaghradwara (Dharma), North Hastidwara (Artha)",
+      "text_devanagari": "चार द्वार हैं: ईस्ट सिंहद्वार मोक्ष, साउथ अश्वद्वार काम, वेस्ट व्याघ्रद्वार धर्म, और नॉर्थ हस्तिद्वार अर्थ।",
+      "text_caption": "Char Dwaras hain: East Singhadwara (Moksha), South Ashwadwara (Kama), West Vyaghradwara (Dharma), aur North Hastidwara (Artha).",
+      "callouts": [
+        { "label": "EAST • SINGHADWARA", "color": "coral", "from": [850, 440], "to": [685, 480] },
+        { "label": "NORTH • HASTIDWARA", "color": "gold", "from": [240, 290], "to": [455, 340] }
+      ]
+    },
+    {
+      "index": 9,
+      "topicPill": "OPSC ARCHITECTURE",
+      "heroMode": "svg",
+      "visualCue": "Dual exam-fact card: glowing sun arc angle above the spire (no-shadow popular belief) and opposing wind-stream vs flag arrows",
+      "text_devanagari": "एग्जाम के लिए पॉपुलर फैक्ट्स: मान्यता है कि टावर की परछाई नहीं दिखती, और ध्वज हवा के अपोजिट लहराता है।",
+      "text_caption": "Exam-friendly popular facts: maanyata hai ki tower ki parchhai nahi dikhti, aur flag hawa ke opposite lehrata hai.",
+      "compareCards": [
+        {
+          "badge": "POPULAR FACT 1",
+          "title": "No Shadow",
+          "desc": "Maanyata: main spire ki shadow nahi padti"
+        },
+        {
+          "badge": "POPULAR FACT 2",
+          "title": "Opposite Flag",
+          "desc": "Bana flag hawa ke opposite lehrata hai"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "topicPill": "OPSC ARCHITECTURE",
+      "heroMode": "svg",
+      "visualCue": "Ending binary-choice CTA quiz card driving comments between Singhadwara and Hastidwara",
+      "text_devanagari": "पुरी मंदिर के मुख्य ईस्ट गेट को क्या कहते हैं? ऑप्शन ए सिंहद्वार, या ऑप्शन बी हस्तिद्वार? कमेंट में बताइए।",
+      "text_caption": "Puri temple ke mukhya East Gate ko kya kehte hain? A: Singhadwara, ya B: Hastidwara? Comment mein batayein.",
+      "ctaBinary": {
+        "question": "Puri temple ke mukhya East Gate ko kya kehte hain?",
+        "optionA": "Singhadwara",
+        "optionB": "Hastidwara",
+        "hint": "COMMENT A YA B"
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-04-architecture — Scene 01</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="1" data-duration="8.00" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="450" stroke="#E07A5F" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.34"/>
+        <circle cx="540" cy="740" r="360" stroke="#F8F5F2" stroke-width="1.2" opacity="0.14"/>
+        <circle cx="540" cy="740" r="535" stroke="#F2CC8F" stroke-width="1.3" stroke-dasharray="6 18" opacity="0.26"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC ARCHITECTURE</span>
+    </div>
+
+    <div class="hero-stage">
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="s1Glow" cx="50%" cy="48%" r="50%">
+            <stop offset="0%" stop-color="#E07A5F" stop-opacity="0.42"/>
+            <stop offset="52%" stop-color="#F2CC8F" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#120E0C" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="s1Stone" x1="0" y1="180" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E07A5F"/>
+            <stop offset="48%" stop-color="#8C4838"/>
+            <stop offset="100%" stop-color="#3D261F"/>
+          </linearGradient>
+          <linearGradient id="s1Gold" x1="0" y1="150" x2="0" y2="300" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F2CC8F"/>
+            <stop offset="100%" stop-color="#C88D55"/>
+          </linearGradient>
+          <filter id="s1ChakraGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <circle cx="540" cy="490" r="390" fill="url(#s1Glow)"/>
+
+        <!-- 214 FT Ruler -->
+        <g id="s1-ruler" opacity="0.92">
+          <line x1="252" y1="196" x2="252" y2="796" stroke="#F2CC8F" stroke-width="3.2" stroke-dasharray="10 10"/>
+          <line x1="232" y1="196" x2="272" y2="196" stroke="#F2CC8F" stroke-width="4"/>
+          <line x1="232" y1="796" x2="272" y2="796" stroke="#F2CC8F" stroke-width="4"/>
+          <line x1="240" y1="340" x2="264" y2="340" stroke="#F2CC8F" stroke-width="2.5"/>
+          <line x1="240" y1="628" x2="264" y2="628" stroke="#F2CC8F" stroke-width="2.5"/>
+          <rect x="180" y="458" width="144" height="58" rx="16" fill="#1F1815" stroke="#F2CC8F" stroke-width="2.8"/>
+          <text x="252" y="497" text-anchor="middle" fill="#F2CC8F" class="mono" font-size="30" font-weight="800">214 FT</text>
+        </g>
+
+        <!-- Base Platform -->
+        <rect x="320" y="772" width="484" height="24" rx="6" fill="#2B221D" stroke="#F2CC8F" stroke-width="2.4"/>
+        <rect x="292" y="796" width="540" height="18" rx="5" fill="#1F1815" stroke="#A89F91" stroke-width="1.8"/>
+
+        <!-- Temple Group -->
+        <g id="s1-temple">
+          <!-- Pidha Deula (Jagamohana) -->
+          <rect x="650" y="662" width="132" height="110" rx="4" fill="#2B221D" stroke="#F2CC8F" stroke-width="2.4"/>
+          <polygon points="634,662 798,662 778,626 654,626" fill="#5D352A" stroke="#F2CC8F" stroke-width="2"/>
+          <polygon points="654,626 778,626 762,594 670,594" fill="#734031" stroke="#F2CC8F" stroke-width="2"/>
+          <polygon points="670,594 762,594 746,564 686,564" fill="#8C4838" stroke="#F2CC8F" stroke-width="2"/>
+          <polygon points="686,564 746,564 732,538 700,538" fill="#A65542" stroke="#F2CC8F" stroke-width="2"/>
+          <ellipse cx="716" cy="529" rx="15" ry="7" fill="#F2CC8F"/>
+          <circle cx="716" cy="517" r="6.5" fill="#E07A5F"/>
+          <path d="M698 772 L698 718 Q716 700 734 718 L734 772 Z" fill="#120E0C" stroke="#F2CC8F" stroke-width="2"/>
+
+          <!-- Rekha Deula (Main Vimana) -->
+          <rect x="404" y="628" width="238" height="144" rx="6" fill="#3D261F" stroke="#F2CC8F" stroke-width="3"/>
+          <rect x="428" y="628" width="28" height="144" fill="#5D352A" stroke="#E07A5F" stroke-width="1.6"/>
+          <rect x="472" y="628" width="28" height="144" fill="#734031" stroke="#F2CC8F" stroke-width="1.6"/>
+          <rect x="512" y="628" width="22" height="144" fill="#8C4838" stroke="#F2CC8F" stroke-width="1.6"/>
+          <rect x="548" y="628" width="28" height="144" fill="#734031" stroke="#F2CC8F" stroke-width="1.6"/>
+          <rect x="592" y="628" width="28" height="144" fill="#5D352A" stroke="#E07A5F" stroke-width="1.6"/>
+          <path d="M494 772 L494 704 Q523 680 552 704 L552 772 Z" fill="#120E0C" stroke="#F2CC8F" stroke-width="2.4"/>
+
+          <!-- Gandi Tower -->
+          <path d="M404 628 C412 478, 438 362, 468 294 L578 294 C608 362, 634 478, 642 628 Z"
+                fill="url(#s1Stone)" stroke="#F2CC8F" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M440 628 C448 482, 464 366, 488 294" stroke="#F2CC8F" stroke-width="2.2" opacity="0.65" fill="none"/>
+          <path d="M486 628 C490 482, 498 366, 510 294" stroke="#F2CC8F" stroke-width="2.4" opacity="0.85" fill="none"/>
+          <path d="M523 628 L523 294" stroke="#F8F5F2" stroke-width="2.2" opacity="0.45"/>
+          <path d="M560 628 C556 482, 548 366, 536 294" stroke="#F2CC8F" stroke-width="2.4" opacity="0.85" fill="none"/>
+          <path d="M606 628 C598 482, 582 366, 558 294" stroke="#F2CC8F" stroke-width="2.2" opacity="0.65" fill="none"/>
+
+          <!-- Bhumi Tiers -->
+          <line x1="414" y1="570" x2="632" y2="570" stroke="#120E0C" stroke-width="2.5" opacity="0.48"/>
+          <line x1="424" y1="510" x2="622" y2="510" stroke="#120E0C" stroke-width="2.5" opacity="0.48"/>
+          <line x1="436" y1="448" x2="610" y2="448" stroke="#120E0C" stroke-width="2.5" opacity="0.48"/>
+          <line x1="452" y1="386" x2="594" y2="386" stroke="#120E0C" stroke-width="2.5" opacity="0.48"/>
+          <line x1="464" y1="334" x2="582" y2="334" stroke="#120E0C" stroke-width="2.5" opacity="0.48"/>
+
+          <!-- Mastaka -->
+          <rect x="488" y="274" width="70" height="22" rx="4" fill="#5D352A" stroke="#F2CC8F" stroke-width="2.2"/>
+          <ellipse cx="523" cy="264" rx="56" ry="16" fill="url(#s1Gold)" stroke="#120E0C" stroke-width="2"/>
+          <path d="M478 256 Q523 228 568 256 Z" fill="#8C4838" stroke="#F2CC8F" stroke-width="2.4"/>
+          <ellipse cx="523" cy="232" rx="15" ry="11" fill="#F2CC8F" stroke="#120E0C" stroke-width="1.8"/>
+          <polygon points="517,222 529,222 523,205" fill="#F2CC8F"/>
+
+          <!-- Nilachakra -->
+          <g id="s1-chakra" filter="url(#s1ChakraGlow)">
+            <circle cx="523" cy="182" r="26" fill="none" stroke="#F2CC8F" stroke-width="4.5"/>
+            <circle cx="523" cy="182" r="7.5" fill="#E07A5F"/>
+            <line x1="523" y1="156" x2="523" y2="208" stroke="#F2CC8F" stroke-width="2.5"/>
+            <line x1="497" y1="182" x2="549" y2="182" stroke="#F2CC8F" stroke-width="2.5"/>
+            <line x1="505" y1="164" x2="541" y2="200" stroke="#F2CC8F" stroke-width="2.2"/>
+            <line x1="541" y1="164" x2="505" y2="200" stroke="#F2CC8F" stroke-width="2.2"/>
+          </g>
+
+          <!-- Patitapabana Bana Flag -->
+          <path id="s1-flag" d="M534 156 C574 144, 616 168, 662 152 L612 180 L650 194 C608 188, 572 174, 532 182 Z"
+                fill="#E07A5F" stroke="#F2CC8F" stroke-width="2.2"/>
+        </g>
+
+        <!-- Tier Labels -->
+        <g font-family="Consolas, monospace" font-weight="800" font-size="24" letter-spacing="0.08em">
+          <text x="610" y="266" fill="#F2CC8F">MASTAKA</text>
+          <text x="646" y="468" fill="#E07A5F">GANDI</text>
+          <text x="802" y="718" fill="#F2CC8F">BADA</text>
+        </g>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M185 288 L252 446" stroke="#F2CC8F" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-left" cx="252" cy="446" r="8" fill="#F2CC8F"/>
+      <path id="ld-right" d="M845 288 L618 672" stroke="#E07A5F" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-right" cx="618" cy="672" r="8" fill="#E07A5F"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 214px;">214 FT HEIGHT</div>
+      <div id="co-right" class="callout-pill coral" style="right: 44px; top: 214px;">0 CEMENT / NAILS</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      KALINGA STYLE • <span class="gold">DRY MASONRY</span> • <span class="coral">KHONDALITE STONE</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Kya aap jaante hain Puri Jagannath Temple ki height 214 feet hai — lekin ismein ek cement ya iron nail nahi hai?"></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-04-scene-01", 8.00, function (tl, ctx) {
+      tl.from("#s1-temple", { y: 40, opacity: 0, duration: 0.7, ease: "power3.out" }, 0);
+      tl.from("#s1-ruler", { scaleY: 0, transformOrigin: "center bottom", opacity: 0, duration: 0.7, ease: "power2.out" }, 0.35);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.25);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.55);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.35, 0.45);
+      tl.from("#dot-left", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 0.72);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.65, 0.45);
+      tl.from("#dot-right", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 1.0);
+      tl.to("#s1-chakra", { rotation: 45, svgOrigin: "523 182", duration: 8.00, ease: "none" }, 0);
+      tl.to("#s1-flag", { scaleX: 1.05, skewY: -1.5, svgOrigin: "532 168", duration: 1.2, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.4);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.85);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

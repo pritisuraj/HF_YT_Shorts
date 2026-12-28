@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-04-architecture — Scene 09</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="9" data-duration="7.14" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#E07A5F" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.3"/>
+        <circle cx="540" cy="740" r="380" stroke="#F2CC8F" stroke-width="1.2" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC ARCHITECTURE</span>
+    </div>
+
+    <div class="compare-grid topic-compare">
+      <div id="cmp-left" class="compare-card left">
+        <span class="compare-badge">POPULAR FACT 1</span>
+        <div class="compare-media">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="48" r="22" fill="#F2CC8F"/>
+            <line x1="120" y1="76" x2="120" y2="96" stroke="#F2CC8F" stroke-width="3" stroke-dasharray="4 4"/>
+            <line x1="76" y1="74" x2="94" y2="96" stroke="#F2CC8F" stroke-width="3" stroke-dasharray="4 4"/>
+            <line x1="164" y1="74" x2="146" y2="96" stroke="#F2CC8F" stroke-width="3" stroke-dasharray="4 4"/>
+            <path d="M84 202 C90 144, 102 114, 120 98 C138 114, 150 144, 156 202 Z" fill="#E07A5F" stroke="#F2CC8F" stroke-width="3"/>
+            <line x1="40" y1="204" x2="200" y2="204" stroke="#A89F91" stroke-width="3.5" stroke-dasharray="8 8"/>
+            <text x="120" y="232" text-anchor="middle" fill="#F2CC8F" font-size="18" font-weight="800">NO GROUND SHADOW</text>
+          </svg>
+        </div>
+        <div class="compare-title">No Shadow</div>
+        <div class="compare-desc">
+          Maanyata hai ki spire ki<br/>
+          parchhai nahi dikhti
+        </div>
+      </div>
+
+      <div id="cmp-right" class="compare-card right">
+        <span class="compare-badge">POPULAR FACT 2</span>
+        <div class="compare-media">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Wind Arrow (Right → Left) -->
+            <line x1="196" y1="72" x2="64" y2="72" stroke="#F2CC8F" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="48,72 74,58 74,86" fill="#F2CC8F"/>
+            <text x="124" y="48" text-anchor="middle" fill="#F2CC8F" font-size="19" font-weight="800">WIND ←</text>
+
+            <!-- Mast + Flag (Left → Right, opposite!) -->
+            <line x1="68" y1="108" x2="68" y2="218" stroke="#F8F5F2" stroke-width="5" stroke-linecap="round"/>
+            <path d="M68 114 C112 102, 150 128, 198 112 L152 140 L188 158 C144 150, 108 136, 68 148 Z"
+                  fill="#E07A5F" stroke="#F2CC8F" stroke-width="2.5"/>
+            <text x="130" y="206" text-anchor="middle" fill="#E07A5F" font-size="19" font-weight="800">FLAG →</text>
+          </svg>
+        </div>
+        <div class="compare-title">Opposite Flag</div>
+        <div class="compare-desc">
+          Dhwaj hawa ke opposite<br/>
+          direction mein lehrata
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill coral" style="left: 44px; top: 214px;">POPULAR BELIEFS</div>
+      <div id="co-right" class="callout-pill gold" style="right: 44px; top: 214px;">EXAM FACTS</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      OPSC <span class="gold">QUICK REVISION</span> • REMEMBER <span class="coral">BOTH FACTS</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Exam-friendly popular facts: maanyata hai ki tower ki parchhai nahi dikhti, aur flag hawa ke opposite lehrata hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-04-scene-09", 7.14, function (tl, ctx) {
+      tl.from("#cmp-left", { x: -50, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 0.6);
+      tl.from("#cmp-right", { x: 50, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 3.1);
+      ctx.ambient.pulse(tl, "#cmp-left", 7.14, 1.02, 3.0);
+      ctx.ambient.pulse(tl, "#cmp-right", 7.14, 1.02, 3.4);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.2);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.4);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.8);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

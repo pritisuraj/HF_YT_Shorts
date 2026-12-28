@@ -4015,6 +4015,2106 @@ ${v2BaseCss}
 </body>
 </html>`;
 
+  const puri07MahaprasadHtml = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+${v2BaseCss}
+  </style>
+  <style>
+    /* Override ONLY :root palette tokens for puri-07-mahaprasad */
+    :root {
+      --ground: ${p.bg || "#130E0A"};
+      --ground-inner: #2A1C12;
+      --surface: ${p.surface || "#211711"};
+      --surface-hi: #302118;
+      --border: rgba(217, 119, 6, 0.44);
+
+      --ink: ${p.text || "#FAF7F2"};
+      --muted: ${p.muted || "#9CA3AF"};
+      --deep-ink: #0C0906;
+
+      --cyan: ${p.secondary || "#FBBF24"};
+      --coral: ${p.primary || "#D97706"};
+      --gold: ${p.secondary || "#FBBF24"};
+      --mint: ${p.secondary || "#FBBF24"};
+      --glow-warm: rgba(217, 119, 6, 0.30);
+      --glow-warm-soft: rgba(251, 191, 36, 0.16);
+      --glow-cool: rgba(251, 191, 36, 0.12);
+    }
+
+    .topbar-v2 {
+      top: 76px;
+    }
+    .topic-pill {
+      background: rgba(33, 23, 17, 0.94);
+      border: 2.5px solid rgba(217, 119, 6, 0.80);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 32px rgba(217, 119, 6, 0.28);
+      color: var(--ink);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      padding: 18px 42px;
+    }
+    .topic-pill::before {
+      background: var(--gold);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.95);
+    }
+
+    .hero-stage {
+      top: 175px;
+      height: 870px;
+    }
+    .hero-svg-fallback {
+      display: block !important;
+      width: 100%;
+      height: 100%;
+    }
+
+    .callout-pill {
+      font-size: 32px;
+      font-weight: 800;
+      padding: 15px 26px;
+      background: rgba(33, 23, 17, 0.95);
+    }
+    .callout-pill.gold {
+      border-color: rgba(251, 191, 36, 0.85);
+      color: #FBBF24;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 22px rgba(251, 191, 36, 0.24);
+    }
+    .callout-pill.coral {
+      border-color: rgba(217, 119, 6, 0.88);
+      color: #D97706;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 24px rgba(217, 119, 6, 0.28);
+    }
+
+    .hook-headline {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      top: 1068px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.24;
+    }
+    .hook-headline .hl-amber { color: #D97706; }
+    .hook-headline .hl-gold { color: #FBBF24; }
+
+    .compare-grid.preview-strip {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      top: 1200px;
+      bottom: auto;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .compare-card.preview-card {
+      background: rgba(33, 23, 17, 0.95);
+      padding: 20px 18px;
+      min-height: 0;
+      height: auto;
+      border-radius: 26px;
+      border-width: 2.5px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      align-items: flex-start;
+      text-align: left;
+    }
+    .compare-card.c1 { border-color: rgba(251, 191, 36, 0.85); }
+    .compare-card.c2 { border-color: rgba(217, 119, 6, 0.85); }
+    .compare-card.c3 { border-color: rgba(156, 163, 175, 0.72); }
+    .compare-card.c1 .compare-badge { background: rgba(251, 191, 36, 0.16); color: #FBBF24; font-size: 18px; padding: 6px 12px; }
+    .compare-card.c2 .compare-badge { background: rgba(217, 119, 6, 0.18); color: #D97706; font-size: 18px; padding: 6px 12px; }
+    .compare-card.c3 .compare-badge { background: rgba(156, 163, 175, 0.18); color: #FAF7F2; font-size: 18px; padding: 6px 12px; }
+    .compare-title { font-size: 30px; margin-top: 10px; color: var(--ink); line-height: 1.12; }
+    .compare-desc { font-size: 21px; margin-top: 6px; color: var(--muted); line-height: 1.28; }
+
+    /* NO .dot-progress bar above captions */
+    .caption-zone {
+      position: absolute;
+      left: 54px;
+      right: 54px;
+      bottom: 214px;
+      width: auto;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+    }
+    .caption-v2 {
+      font-size: 56px;
+      line-height: 1.18;
+      font-weight: 800;
+      text-align: center;
+      max-width: 972px;
+      white-space: normal;
+    }
+    .caption-v2 .word.active {
+      color: #FBBF24;
+      text-shadow: 0 0 26px rgba(251, 191, 36, 0.72);
+    }
+
+    .palette-bar {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      bottom: 58px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .sw-chip {
+      flex: 1;
+      height: 70px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(250, 247, 242, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: #FAF7F2;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .sw-chip .lbl {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+    .sw-chip.dark-txt { color: #130E0A; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="sky"></div>
+    <div class="ambient-halo"></div>
+
+    <!-- Concentric Orbital Rings -->
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="540" cy="610" r="395" stroke="rgba(217,119,6,0.24)" stroke-width="2" stroke-dasharray="10 14" />
+      <circle cx="540" cy="610" r="315" stroke="rgba(251,191,36,0.22)" stroke-width="2" />
+      <circle cx="540" cy="610" r="235" stroke="rgba(217,119,6,0.18)" stroke-width="1.5" stroke-dasharray="6 10" />
+    </svg>
+
+    <!-- Deterministic subtle warm ember starfield -->
+    <div class="starfield">
+      <div class="star-dot" style="left:110px;top:172px;width:5px;height:5px;opacity:0.58;background:#FBBF24"></div>
+      <div class="star-dot" style="left:258px;top:244px;width:4px;height:4px;opacity:0.42"></div>
+      <div class="star-dot" style="left:822px;top:194px;width:6px;height:6px;opacity:0.56;background:#D97706"></div>
+      <div class="star-dot" style="left:942px;top:316px;width:4px;height:4px;opacity:0.38"></div>
+      <div class="star-dot" style="left:140px;top:692px;width:5px;height:5px;opacity:0.48"></div>
+      <div class="star-dot" style="left:916px;top:648px;width:5px;height:5px;opacity:0.48;background:#FBBF24"></div>
+      <div class="star-dot" style="left:204px;top:876px;width:4px;height:4px;opacity:0.38"></div>
+      <div class="star-dot" style="left:864px;top:908px;width:4px;height:4px;opacity:0.42"></div>
+      <div class="star-dot" style="left:412px;top:144px;width:3px;height:3px;opacity:0.46"></div>
+      <div class="star-dot" style="left:676px;top:160px;width:3px;height:3px;opacity:0.42"></div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <!-- Clean Consistent Top Topic Pill (identical across ALL scenes) -->
+    <div class="topbar-v2">
+      <div class="topic-pill">OPSC CULTURE</div>
+    </div>
+
+    <!-- Hero Visual Stage: 7 Stacked Clay Pots (Kuduas) on Single Sacred Wood Fire -->
+    <div class="hero-stage">
+      <svg class="hero-svg-fallback" viewBox="0 0 1080 870" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="fireAura" cx="50%" cy="62%" r="46%">
+            <stop offset="0%" stop-color="#D97706" stop-opacity="0.48" />
+            <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#130E0A" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="clayPot" x1="420" y1="200" x2="660" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6B3418" />
+            <stop offset="42%" stop-color="#B45309" />
+            <stop offset="72%" stop-color="#92400E" />
+            <stop offset="100%" stop-color="#4A210D" />
+          </linearGradient>
+          <linearGradient id="flameOuter" x1="540" y1="540" x2="540" y2="700" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FBBF24" />
+            <stop offset="55%" stop-color="#D97706" />
+            <stop offset="100%" stop-color="#7C2D12" />
+          </linearGradient>
+        </defs>
+
+        <!-- Back radial fire glow -->
+        <circle cx="540" cy="465" r="335" fill="url(#fireAura)" />
+
+        <!-- Subtle rising steam wisps from top pot -->
+        <path d="M510 175 Q495 145 516 118 Q530 96 514 76" stroke="#FAF7F2" stroke-opacity="0.32" stroke-width="5" stroke-linecap="round" fill="none" />
+        <path d="M542 168 Q558 134 538 106 Q526 86 544 64" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round" fill="none" />
+        <path d="M572 178 Q588 148 566 122 Q554 102 570 84" stroke="#FAF7F2" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" fill="none" />
+
+        <!-- 7 Vertically Stacked Clay Pots (Kuduas) -->
+        <!-- Pot 7 (Bottom, largest) -->
+        <ellipse cx="540" cy="574" rx="116" ry="30" fill="url(#clayPot)" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="2" />
+        <rect x="478" y="544" width="124" height="12" rx="6" fill="#7C3A16" stroke="#D97706" stroke-width="1.5" />
+        <!-- Pot 6 -->
+        <ellipse cx="540" cy="518" rx="106" ry="28" fill="url(#clayPot)" stroke="#FBBF24" stroke-opacity="0.35" stroke-width="2" />
+        <rect x="484" y="490" width="112" height="12" rx="6" fill="#7C3A16" stroke="#D97706" stroke-width="1.5" />
+        <!-- Pot 5 -->
+        <ellipse cx="540" cy="464" rx="96" ry="26" fill="url(#clayPot)" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="2" />
+        <rect x="490" y="438" width="100" height="11" rx="5.5" fill="#7C3A16" stroke="#D97706" stroke-width="1.5" />
+        <!-- Pot 4 -->
+        <ellipse cx="540" cy="412" rx="86" ry="24" fill="url(#clayPot)" stroke="#FBBF24" stroke-opacity="0.42" stroke-width="2" />
+        <rect x="496" y="388" width="88" height="10" rx="5" fill="#7C3A16" stroke="#D97706" stroke-width="1.5" />
+        <!-- Pot 3 -->
+        <ellipse cx="540" cy="362" rx="76" ry="22" fill="url(#clayPot)" stroke="#FBBF24" stroke-opacity="0.48" stroke-width="2" />
+        <rect x="502" y="340" width="76" height="10" rx="5" fill="#7C3A16" stroke="#D97706" stroke-width="1.5" />
+        <!-- Pot 2 -->
+        <ellipse cx="540" cy="314" rx="66" ry="20" fill="url(#clayPot)" stroke="#FBBF24" stroke-opacity="0.58" stroke-width="2" />
+        <rect x="508" y="294" width="64" height="9" rx="4.5" fill="#7C3A16" stroke="#D97706" stroke-width="1.5" />
+        <!-- Pot 1 (Top pot — glowing highlight: cooks first!) -->
+        <circle cx="540" cy="260" r="68" fill="#FBBF24" opacity="0.16" />
+        <ellipse cx="540" cy="266" rx="56" ry="21" fill="url(#clayPot)" stroke="#FBBF24" stroke-width="3.5" />
+        <ellipse cx="540" cy="245" rx="34" ry="8" fill="#92400E" stroke="#FBBF24" stroke-width="2.5" />
+
+        <!-- Clay Chulha (Hearth) Base & Single Wood Fire -->
+        <path d="M368 698 L404 606 L676 606 L712 698 Z" fill="#211711" stroke="#D97706" stroke-width="3" stroke-linejoin="round" />
+        <path d="M446 698 L462 630 Q540 598 618 630 L634 698 Z" fill="#130E0A" stroke="#FBBF24" stroke-opacity="0.5" stroke-width="2" />
+
+        <!-- Glowing Fire Flames -->
+        <path d="M490 692 Q478 656 508 632 Q508 650 524 636 Q532 612 544 600 Q556 622 552 640 Q574 628 576 654 Q598 666 590 692 Z" fill="url(#flameOuter)" />
+        <path d="M518 692 Q514 668 538 648 Q548 662 560 648 Q572 670 562 692 Z" fill="#FEF3C7" opacity="0.92" />
+
+        <!-- Wooden Logs -->
+        <rect x="448" y="688" width="184" height="16" rx="8" fill="#4A2511" stroke="#D97706" stroke-width="2" />
+        <line x1="250" y1="712" x2="830" y2="712" stroke="#D97706" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7" />
+
+        <!-- Badge under hearth -->
+        <rect x="302" y="752" width="476" height="56" rx="28" fill="#211711" stroke="#FBBF24" stroke-width="2.5" />
+        <text x="540" y="788" text-anchor="middle" fill="#FAF7F2" font-size="24" font-weight="800" letter-spacing="2">ROSHA GHARA • 7 KUDUAS</text>
+
+        <!-- Non-crossing dashed leader lines -->
+        <polyline points="292,162 360,162 480,256" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="8 8" stroke-linecap="round" />
+        <circle cx="480" cy="256" r="6" fill="#FBBF24" />
+
+        <polyline points="796,174 736,174 680,582" fill="none" stroke="#D97706" stroke-width="2.5" stroke-dasharray="8 8" stroke-linecap="round" />
+        <circle cx="680" cy="582" r="6" fill="#D97706" />
+      </svg>
+
+      <!-- Callout Pills -->
+      <div class="callout-pill gold" style="left:54px;top:128px;">50,000+ DAILY</div>
+      <div class="callout-pill coral" style="right:54px;top:140px;">WORLD'S LARGEST</div>
+    </div>
+
+    <!-- Hook Headline -->
+    <div class="hook-headline">
+      <span class="hl-amber">Rosha Ghara</span> — World's Largest<br />
+      <span class="hl-gold">Sacred Kitchen</span> &amp; Mahaprasad
+    </div>
+
+    <!-- 3 Key Pillars Preview Strip -->
+    <div class="compare-grid preview-strip">
+      <div class="compare-card preview-card c1">
+        <div class="compare-badge">ROSHA GHARA</div>
+        <div class="compare-title">~752 Chulhas</div>
+        <div class="compare-desc">600+ Suaras<br />7 stacked kuduas</div>
+      </div>
+      <div class="compare-card preview-card c2">
+        <div class="compare-badge">CHHAPANA</div>
+        <div class="compare-title">56 Bhoga</div>
+        <div class="compare-desc">Pure veg only<br />No onion or garlic</div>
+      </div>
+      <div class="compare-card preview-card c3">
+        <div class="compare-badge">EQUALITY</div>
+        <div class="compare-title">Anand Bazar</div>
+        <div class="compare-desc">Open-air market<br />Zero caste barrier</div>
+      </div>
+    </div>
+
+    <!-- Roman Hinglish Caption (NO .dot-progress above captions, max 2 short lines) -->
+    <div class="caption-zone">
+      <div class="caption-v2">
+        <span class="word">Duniya</span> <span class="word">ki</span> <span class="word active">sabse badi</span><br />
+        <span class="word">sacred</span> <span class="word">kitchen</span> <span class="word">—</span> <span class="word">50,000+</span> <span class="word">daily!</span>
+      </div>
+    </div>
+
+    <!-- Palette Swatch Footer -->
+    <div class="palette-bar">
+      <div class="sw-chip" style="background:${p.bg || "#130E0A"}"><span class="lbl">bg</span>${p.bg || "#130E0A"}</div>
+      <div class="sw-chip" style="background:${p.surface || "#211711"}"><span class="lbl">surface</span>${p.surface || "#211711"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.primary || "#D97706"}"><span class="lbl">primary</span>${p.primary || "#D97706"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.secondary || "#FBBF24"}"><span class="lbl">secondary</span>${p.secondary || "#FBBF24"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.text || "#FAF7F2"}"><span class="lbl">text</span>${p.text || "#FAF7F2"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.muted || "#9CA3AF"}"><span class="lbl">muted</span>${p.muted || "#9CA3AF"}</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const puri08MysteriesHtml = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    ${fs.readFileSync(path.join(process.cwd(), "src/templates/v2/base.css"), "utf8")}
+    :root {
+      --bg: ${p.bg || "#070D14"};
+      --bg-deep: #04080D;
+      --surface: ${p.surface || "#101C2B"};
+      --surface-hi: #16263A;
+      --border: rgba(6, 182, 212, 0.44);
+
+      --ink: ${p.text || "#F8FAFC"};
+      --muted: ${p.muted || "#94A3B8"};
+      --deep-ink: #04080D;
+
+      --cyan: ${p.primary || "#06B6D4"};
+      --coral: ${p.secondary || "#F59E0B"};
+      --gold: ${p.secondary || "#F59E0B"};
+      --mint: ${p.primary || "#06B6D4"};
+      --glow-warm: rgba(245, 158, 11, 0.24);
+      --glow-warm-soft: rgba(245, 158, 11, 0.14);
+      --glow-cool: rgba(6, 182, 212, 0.22);
+    }
+
+    .topbar-v2 {
+      top: 76px;
+    }
+    .topic-pill {
+      background: rgba(16, 28, 43, 0.94);
+      border: 2.5px solid rgba(6, 182, 212, 0.80);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 32px rgba(6, 182, 212, 0.28);
+      color: var(--ink);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      padding: 18px 42px;
+    }
+    .topic-pill::before {
+      background: var(--gold);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.95);
+    }
+
+    .hero-stage {
+      top: 175px;
+      height: 870px;
+    }
+    .hero-svg-fallback {
+      display: block !important;
+      width: 100%;
+      height: 100%;
+    }
+
+    .callout-pill {
+      font-size: 32px;
+      font-weight: 800;
+      padding: 15px 26px;
+      background: rgba(16, 28, 43, 0.95);
+    }
+    .callout-pill.cyan {
+      border-color: rgba(6, 182, 212, 0.88);
+      color: #06B6D4;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 24px rgba(6, 182, 212, 0.28);
+    }
+    .callout-pill.gold {
+      border-color: rgba(245, 158, 11, 0.88);
+      color: #F59E0B;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 22px rgba(245, 158, 11, 0.26);
+    }
+
+    .hook-headline {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      top: 1068px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.24;
+    }
+    .hook-headline .hl-cyan { color: #06B6D4; }
+    .hook-headline .hl-gold { color: #F59E0B; }
+
+    .compare-grid.preview-strip {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      top: 1200px;
+      bottom: auto;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .compare-card.preview-card {
+      background: rgba(16, 28, 43, 0.95);
+      padding: 20px 18px;
+      min-height: 0;
+      height: auto;
+      border-radius: 26px;
+      border-width: 2.5px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      align-items: flex-start;
+      text-align: left;
+    }
+    .compare-card.c1 { border-color: rgba(6, 182, 212, 0.85); }
+    .compare-card.c2 { border-color: rgba(245, 158, 11, 0.85); }
+    .compare-card.c3 { border-color: rgba(148, 163, 184, 0.72); }
+    .compare-card.c1 .compare-badge { background: rgba(6, 182, 212, 0.16); color: #06B6D4; font-size: 18px; padding: 6px 12px; }
+    .compare-card.c2 .compare-badge { background: rgba(245, 158, 11, 0.18); color: #F59E0B; font-size: 18px; padding: 6px 12px; }
+    .compare-card.c3 .compare-badge { background: rgba(148, 163, 184, 0.18); color: #F8FAFC; font-size: 18px; padding: 6px 12px; }
+    .compare-title { font-size: 30px; margin-top: 10px; color: var(--ink); line-height: 1.12; }
+    .compare-desc { font-size: 21px; margin-top: 6px; color: var(--muted); line-height: 1.28; }
+
+    /* NO .dot-progress bar above captions */
+    .caption-zone {
+      position: absolute;
+      left: 54px;
+      right: 54px;
+      bottom: 214px;
+      width: auto;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+    }
+    .caption-v2 {
+      font-size: 56px;
+      line-height: 1.18;
+      font-weight: 800;
+      text-align: center;
+      max-width: 972px;
+      white-space: normal;
+    }
+    .caption-v2 .word.active {
+      color: #F59E0B;
+      text-shadow: 0 0 26px rgba(245, 158, 11, 0.72);
+    }
+
+    .palette-bar {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      bottom: 58px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .sw-chip {
+      flex: 1;
+      height: 70px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(248, 250, 252, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: #F8FAFC;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .sw-chip .lbl {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+    .sw-chip.dark-txt { color: #070D14; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="sky"></div>
+    <div class="ambient-halo"></div>
+
+    <!-- Concentric Orbital Rings -->
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="540" cy="610" r="395" stroke="rgba(6,182,212,0.24)" stroke-width="2" stroke-dasharray="10 14" />
+      <circle cx="540" cy="610" r="315" stroke="rgba(245,158,11,0.20)" stroke-width="2" />
+      <circle cx="540" cy="610" r="235" stroke="rgba(6,182,212,0.18)" stroke-width="1.5" stroke-dasharray="6 10" />
+    </svg>
+
+    <!-- Deterministic subtle midnight coastal starfield -->
+    <div class="starfield">
+      <div class="star-dot" style="left:110px;top:172px;width:5px;height:5px;opacity:0.58;background:#06B6D4"></div>
+      <div class="star-dot" style="left:258px;top:244px;width:4px;height:4px;opacity:0.42"></div>
+      <div class="star-dot" style="left:822px;top:194px;width:6px;height:6px;opacity:0.56;background:#F59E0B"></div>
+      <div class="star-dot" style="left:942px;top:316px;width:4px;height:4px;opacity:0.38"></div>
+      <div class="star-dot" style="left:140px;top:692px;width:5px;height:5px;opacity:0.48;background:#06B6D4"></div>
+      <div class="star-dot" style="left:916px;top:648px;width:5px;height:5px;opacity:0.48;background:#F59E0B"></div>
+      <div class="star-dot" style="left:204px;top:876px;width:4px;height:4px;opacity:0.38"></div>
+      <div class="star-dot" style="left:864px;top:908px;width:4px;height:4px;opacity:0.42"></div>
+      <div class="star-dot" style="left:412px;top:144px;width:3px;height:3px;opacity:0.46"></div>
+      <div class="star-dot" style="left:676px;top:160px;width:3px;height:3px;opacity:0.42"></div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <!-- Clean Consistent Top Topic Pill (identical across ALL scenes) -->
+    <div class="topbar-v2">
+      <div class="topic-pill">OPSC HERITAGE</div>
+    </div>
+
+    <!-- Hero Visual Stage: Srimandir Rekha Deula Silhouette, Nilachakra, Flag & Acoustic/Wind Arcs -->
+    <div class="hero-stage">
+      <svg class="hero-svg-fallback" viewBox="0 0 1080 870" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="spireAura" cx="50%" cy="48%" r="46%">
+            <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.34" />
+            <stop offset="52%" stop-color="#F59E0B" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#070D14" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="deulaBody" x1="420" y1="220" x2="660" y2="720" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E324B" />
+            <stop offset="50%" stop-color="#101C2B" />
+            <stop offset="100%" stop-color="#09111B" />
+          </linearGradient>
+          <linearGradient id="goldWheel" x1="500" y1="160" x2="580" y2="250" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FDE68A" />
+            <stop offset="50%" stop-color="#F59E0B" />
+            <stop offset="100%" stop-color="#B45309" />
+          </linearGradient>
+        </defs>
+
+        <!-- Back radial aura -->
+        <circle cx="540" cy="435" r="340" fill="url(#spireAura)" />
+
+        <!-- Subtle cyan coastal wind streamlines -->
+        <path d="M180 330 Q320 290 435 320" stroke="#06B6D4" stroke-opacity="0.52" stroke-width="3.5" stroke-dasharray="12 10" stroke-linecap="round" />
+        <path d="M160 390 Q310 355 425 385" stroke="#06B6D4" stroke-opacity="0.36" stroke-width="2.5" stroke-dasharray="8 10" stroke-linecap="round" />
+        <path d="M645 360 Q760 325 900 355" stroke="#06B6D4" stroke-opacity="0.46" stroke-width="3.5" stroke-dasharray="12 10" stroke-linecap="round" />
+
+        <!-- Acoustic Barrier Waves curving off perimeter wall -->
+        <path d="M235 618 Q260 580 235 542" stroke="#06B6D4" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round" fill="none" />
+        <path d="M205 636 Q240 580 205 524" stroke="#06B6D4" stroke-opacity="0.38" stroke-width="3" stroke-linecap="round" fill="none" />
+
+        <!-- Rekha Deula Curvilinear Spire -->
+        <path d="M405 680 Q416 490 458 340 Q482 258 510 238 L570 238 Q598 258 622 340 Q664 490 675 680 Z"
+              fill="url(#deulaBody)" stroke="#F59E0B" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round" />
+
+        <!-- Architectural ribs / tier lines -->
+        <path d="M448 410 Q540 396 632 410" stroke="#06B6D4" stroke-opacity="0.34" stroke-width="2" fill="none" />
+        <path d="M432 490 Q540 474 648 490" stroke="#06B6D4" stroke-opacity="0.34" stroke-width="2" fill="none" />
+        <path d="M420 570 Q540 554 660 570" stroke="#F59E0B" stroke-opacity="0.34" stroke-width="2" fill="none" />
+        <line x1="540" y1="242" x2="540" y2="680" stroke="#F59E0B" stroke-opacity="0.24" stroke-width="2" />
+
+        <!-- Amalaka Crown -->
+        <ellipse cx="540" cy="238" rx="44" ry="12" fill="#101C2B" stroke="#F59E0B" stroke-width="2.5" />
+        <ellipse cx="540" cy="222" rx="22" ry="9" fill="#F59E0B" opacity="0.88" />
+
+        <!-- Sacred Nilachakra (Ashtadhatu Wheel) -->
+        <circle cx="540" cy="176" r="36" fill="none" stroke="url(#goldWheel)" stroke-width="6" />
+        <circle cx="540" cy="176" r="10" fill="#F59E0B" />
+        <line x1="540" y1="140" x2="540" y2="212" stroke="#F59E0B" stroke-width="3" />
+        <line x1="504" y1="176" x2="576" y2="176" stroke="#F59E0B" stroke-width="3" />
+        <line x1="515" y1="151" x2="565" y2="201" stroke="#F59E0B" stroke-width="2.5" />
+        <line x1="565" y1="151" x2="515" y2="201" stroke="#F59E0B" stroke-width="2.5" />
+
+        <!-- Patitapabana Bana Flag fluttering opposite wind -->
+        <path d="M540 140 L540 112" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" />
+        <path d="M540 112 Q595 92 648 118 Q604 128 540 132 Z" fill="#F59E0B" stroke="#FDE68A" stroke-width="1.5" />
+
+        <!-- Meghanada Prachira Perimeter Wall Base -->
+        <rect x="275" y="654" width="530" height="58" rx="6" fill="#101C2B" stroke="#06B6D4" stroke-width="3" />
+        <path d="M500 712 L500 664 Q540 644 580 664 L580 712 Z" fill="#070D14" stroke="#F59E0B" stroke-width="2.5" />
+        <line x1="210" y1="712" x2="870" y2="712" stroke="#06B6D4" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.78" />
+
+        <!-- No-fly zone dashed halo above Nilachakra -->
+        <ellipse cx="540" cy="112" rx="168" ry="44" fill="none" stroke="#06B6D4" stroke-opacity="0.52" stroke-width="2.5" stroke-dasharray="10 8" />
+
+        <!-- Badge under wall -->
+        <rect x="284" y="748" width="512" height="56" rx="28" fill="#101C2B" stroke="#06B6D4" stroke-width="2.5" />
+        <text x="540" y="784" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" letter-spacing="2">SRIMANDIR • ~214 FT SHIKHARA</text>
+
+        <!-- Non-crossing dashed leader lines -->
+        <polyline points="292,162 356,162 405,120" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-dasharray="8 8" stroke-linecap="round" />
+        <circle cx="405" cy="120" r="6" fill="#06B6D4" />
+
+        <polyline points="790,170 726,170 582,176" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="8 8" stroke-linecap="round" />
+        <circle cx="582" cy="176" r="6" fill="#F59E0B" />
+      </svg>
+
+      <!-- Callout Pills -->
+      <div class="callout-pill cyan" style="left:54px;top:128px;">NO-FLY ZONE</div>
+      <div class="callout-pill gold" style="right:54px;top:138px;">5 MYSTERIES</div>
+    </div>
+
+    <!-- Hook Headline -->
+    <div class="hook-headline">
+      <span class="hl-cyan">Srimandir Mysteries</span> — Faith &amp;<br />
+      <span class="hl-gold">Kalinga Architecture</span> Science
+    </div>
+
+    <!-- 3 Key Pillars Preview Strip -->
+    <div class="compare-grid preview-strip">
+      <div class="compare-card preview-card c1">
+        <div class="compare-badge">ACOUSTICS</div>
+        <div class="compare-title">Silent Gate</div>
+        <div class="compare-desc">~22 ft wall muffles<br />ocean wave roar</div>
+      </div>
+      <div class="compare-card preview-card c2">
+        <div class="compare-badge">GEOMETRY</div>
+        <div class="compare-title">No Shadow</div>
+        <div class="compare-desc">Rekha Deula curve<br />&amp; peak solar angle</div>
+      </div>
+      <div class="compare-card preview-card c3">
+        <div class="compare-badge">OPTICS</div>
+        <div class="compare-title">Nilachakra</div>
+        <div class="compare-desc">20 ft Ashtadhatu<br />360° perspective</div>
+      </div>
+    </div>
+
+    <!-- Roman Hinglish Caption (NO .dot-progress above captions, max 2 short lines) -->
+    <div class="caption-zone">
+      <div class="caption-v2">
+        <span class="word">Mandir</span> <span class="word">ke</span> <span class="word">upar</span> <span class="word active">no-fly zone</span><br />
+        <span class="word">—</span> <span class="word">5</span> <span class="word">shocking</span> <span class="word">facts!</span>
+      </div>
+    </div>
+
+    <!-- Palette Swatch Footer -->
+    <div class="palette-bar">
+      <div class="sw-chip" style="background:${p.bg || "#070D14"}"><span class="lbl">bg</span>${p.bg || "#070D14"}</div>
+      <div class="sw-chip" style="background:${p.surface || "#101C2B"}"><span class="lbl">surface</span>${p.surface || "#101C2B"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.primary || "#06B6D4"}"><span class="lbl">primary</span>${p.primary || "#06B6D4"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.secondary || "#F59E0B"}"><span class="lbl">secondary</span>${p.secondary || "#F59E0B"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.text || "#F8FAFC"}"><span class="lbl">text</span>${p.text || "#F8FAFC"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.muted || "#94A3B8"}"><span class="lbl">muted</span>${p.muted || "#94A3B8"}</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const puri09AdministrationHtml = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    ${fs.readFileSync(path.join(process.cwd(), "src/templates/v2/base.css"), "utf8")}
+    :root {
+      --bg: ${p.bg || "#09100E"};
+      --bg-deep: #050A08;
+      --surface: ${p.surface || "#121E1B"};
+      --surface-hi: #192B26;
+      --border: rgba(16, 185, 129, 0.44);
+
+      --ink: ${p.text || "#F0FDF4"};
+      --muted: ${p.muted || "#94A3B8"};
+      --deep-ink: #050A08;
+
+      --cyan: ${p.primary || "#10B981"};
+      --coral: ${p.secondary || "#EAB308"};
+      --gold: ${p.secondary || "#EAB308"};
+      --mint: ${p.primary || "#10B981"};
+      --glow-warm: rgba(234, 179, 8, 0.22);
+      --glow-warm-soft: rgba(234, 179, 8, 0.12);
+      --glow-cool: rgba(16, 185, 129, 0.24);
+    }
+
+    .topbar-v2 {
+      top: 76px;
+    }
+    .topic-pill {
+      background: rgba(18, 30, 27, 0.94);
+      border: 2.5px solid rgba(16, 185, 129, 0.82);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 32px rgba(16, 185, 129, 0.26);
+      color: var(--ink);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      padding: 18px 42px;
+    }
+    .topic-pill::before {
+      background: var(--gold);
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.95);
+    }
+
+    .hero-stage {
+      top: 175px;
+      height: 870px;
+    }
+    .hero-svg-fallback {
+      display: block !important;
+      width: 100%;
+      height: 100%;
+    }
+
+    .callout-pill {
+      font-size: 30px;
+      font-weight: 800;
+      padding: 14px 24px;
+      background: rgba(18, 30, 27, 0.95);
+    }
+    .callout-pill.mint {
+      border-color: rgba(16, 185, 129, 0.90);
+      color: #10B981;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 24px rgba(16, 185, 129, 0.28);
+    }
+    .callout-pill.gold {
+      border-color: rgba(234, 179, 8, 0.90);
+      color: #EAB308;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 22px rgba(234, 179, 8, 0.26);
+    }
+
+    .hook-headline {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      top: 1068px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.24;
+    }
+    .hook-headline .hl-mint { color: #10B981; }
+    .hook-headline .hl-gold { color: #EAB308; }
+
+    .compare-grid.preview-strip {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      top: 1200px;
+      bottom: auto;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .compare-card.preview-card {
+      background: rgba(18, 30, 27, 0.95);
+      padding: 20px 18px;
+      min-height: 0;
+      height: auto;
+      border-radius: 26px;
+      border-width: 2.5px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      align-items: flex-start;
+      text-align: left;
+    }
+    .compare-card.c1 { border-color: rgba(234, 179, 8, 0.85); }
+    .compare-card.c2 { border-color: rgba(16, 185, 129, 0.85); }
+    .compare-card.c3 { border-color: rgba(148, 163, 184, 0.72); }
+    .compare-card.c1 .compare-badge { background: rgba(234, 179, 8, 0.16); color: #EAB308; font-size: 18px; padding: 6px 12px; }
+    .compare-card.c2 .compare-badge { background: rgba(16, 185, 129, 0.16); color: #10B981; font-size: 18px; padding: 6px 12px; }
+    .compare-card.c3 .compare-badge { background: rgba(148, 163, 184, 0.18); color: #F0FDF4; font-size: 18px; padding: 6px 12px; }
+    .compare-title { font-size: 29px; margin-top: 10px; color: var(--ink); line-height: 1.12; }
+    .compare-desc { font-size: 21px; margin-top: 6px; color: var(--muted); line-height: 1.28; }
+
+    /* NO .dot-progress bar above captions */
+    .caption-zone {
+      position: absolute;
+      left: 54px;
+      right: 54px;
+      bottom: 214px;
+      width: auto;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+    }
+    .caption-v2 {
+      font-size: 56px;
+      line-height: 1.18;
+      font-weight: 800;
+      text-align: center;
+      max-width: 972px;
+      white-space: normal;
+    }
+    .caption-v2 .word.active {
+      color: #EAB308;
+      text-shadow: 0 0 26px rgba(234, 179, 8, 0.72);
+    }
+
+    .palette-bar {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      bottom: 58px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .sw-chip {
+      flex: 1;
+      height: 70px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(240, 253, 244, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: #F0FDF4;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .sw-chip .lbl {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 2px;
+    }
+    .sw-chip.dark-txt { color: #09100E; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="sky"></div>
+    <div class="ambient-halo"></div>
+
+    <!-- Concentric Orbital Rings -->
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="540" cy="610" r="395" stroke="rgba(16,185,129,0.24)" stroke-width="2" stroke-dasharray="10 14" />
+      <circle cx="540" cy="610" r="315" stroke="rgba(234,179,8,0.22)" stroke-width="2" />
+      <circle cx="540" cy="610" r="235" stroke="rgba(16,185,129,0.18)" stroke-width="1.5" stroke-dasharray="6 10" />
+    </svg>
+
+    <!-- Deterministic subtle forest-emerald starfield -->
+    <div class="starfield">
+      <div class="star-dot" style="left:110px;top:172px;width:5px;height:5px;opacity:0.56;background:#10B981"></div>
+      <div class="star-dot" style="left:258px;top:244px;width:4px;height:4px;opacity:0.42"></div>
+      <div class="star-dot" style="left:822px;top:194px;width:6px;height:6px;opacity:0.56;background:#EAB308"></div>
+      <div class="star-dot" style="left:942px;top:316px;width:4px;height:4px;opacity:0.38"></div>
+      <div class="star-dot" style="left:140px;top:692px;width:5px;height:5px;opacity:0.48;background:#10B981"></div>
+      <div class="star-dot" style="left:916px;top:648px;width:5px;height:5px;opacity:0.48;background:#EAB308"></div>
+      <div class="star-dot" style="left:204px;top:876px;width:4px;height:4px;opacity:0.38"></div>
+      <div class="star-dot" style="left:864px;top:908px;width:4px;height:4px;opacity:0.42"></div>
+      <div class="star-dot" style="left:412px;top:144px;width:3px;height:3px;opacity:0.46"></div>
+      <div class="star-dot" style="left:676px;top:160px;width:3px;height:3px;opacity:0.42"></div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <!-- Clean Consistent Top Topic Pill (identical across ALL scenes) -->
+    <div class="topbar-v2">
+      <div class="topic-pill">OPSC POLITY</div>
+    </div>
+
+    <!-- Hero Visual Stage: Governance Crest, Royal Seal & Srimandir Spire -->
+    <div class="hero-stage">
+      <svg class="hero-svg-fallback" viewBox="0 0 1080 870" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="govAura" cx="50%" cy="48%" r="46%">
+            <stop offset="0%" stop-color="#10B981" stop-opacity="0.32" />
+            <stop offset="52%" stop-color="#EAB308" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#09100E" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="shieldBody" x1="380" y1="160" x2="700" y2="700" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1B352E" />
+            <stop offset="50%" stop-color="#121E1B" />
+            <stop offset="100%" stop-color="#0A1210" />
+          </linearGradient>
+          <linearGradient id="goldSeal" x1="480" y1="130" x2="600" y2="250" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FEF08A" />
+            <stop offset="50%" stop-color="#EAB308" />
+            <stop offset="100%" stop-color="#A16207" />
+          </linearGradient>
+        </defs>
+
+        <!-- Back radial aura -->
+        <circle cx="540" cy="435" r="340" fill="url(#govAura)" />
+
+        <!-- Sovereign outer governance emblem shield -->
+        <path d="M540 165 L750 236 L750 458 C750 584 652 678 540 726 C428 678 330 584 330 458 L330 236 Z"
+              fill="url(#shieldBody)" stroke="#10B981" stroke-width="4" stroke-linejoin="round" />
+        <path d="M540 188 L726 251 L726 452 C726 565 638 650 540 694 C442 650 354 565 354 452 L354 251 Z"
+              fill="none" stroke="#EAB308" stroke-opacity="0.62" stroke-width="2" stroke-dasharray="10 8" />
+
+        <!-- Royal Crown / Gajapati Seal above shield apex -->
+        <path d="M476 168 L492 126 L518 152 L540 112 L562 152 L588 126 L604 168 Z"
+              fill="url(#goldSeal)" stroke="#FEF08A" stroke-width="2" stroke-linejoin="round" />
+        <rect x="476" y="168" width="128" height="14" rx="7" fill="#EAB308" />
+
+        <!-- Srimandir Spire inside governance crest -->
+        <path d="M446 604 Q454 468 486 356 Q502 296 520 282 L560 282 Q578 296 594 356 Q626 468 634 604 Z"
+              fill="#09100E" stroke="#EAB308" stroke-width="3" stroke-linejoin="round" />
+        <path d="M474 420 Q540 408 606 420" stroke="#10B981" stroke-opacity="0.55" stroke-width="2.5" fill="none" />
+        <path d="M462 490 Q540 476 618 490" stroke="#10B981" stroke-opacity="0.55" stroke-width="2.5" fill="none" />
+        <path d="M454 552 Q540 538 626 552" stroke="#EAB308" stroke-opacity="0.45" stroke-width="2.5" fill="none" />
+
+        <!-- Amalaka & Nilachakra -->
+        <ellipse cx="540" cy="282" rx="30" ry="8" fill="#EAB308" />
+        <circle cx="540" cy="242" r="24" fill="none" stroke="url(#goldSeal)" stroke-width="5" />
+        <circle cx="540" cy="242" r="7" fill="#EAB308" />
+        <line x1="540" y1="218" x2="540" y2="266" stroke="#EAB308" stroke-width="2.5" />
+        <line x1="516" y1="242" x2="564" y2="242" stroke="#EAB308" stroke-width="2.5" />
+
+        <!-- Legal Scroll & Statute Pillars flanking spire -->
+        <rect x="386" y="456" width="38" height="148" rx="8" fill="#121E1B" stroke="#10B981" stroke-width="2.5" />
+        <rect x="656" y="456" width="38" height="148" rx="8" fill="#121E1B" stroke="#10B981" stroke-width="2.5" />
+        <line x1="396" y1="478" x2="414" y2="478" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="396" y1="498" x2="414" y2="498" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="666" y1="478" x2="684" y2="478" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="666" y1="498" x2="684" y2="498" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" />
+
+        <!-- Base line -->
+        <rect x="374" y="604" width="332" height="24" rx="10" fill="#10B981" fill-opacity="0.24" stroke="#10B981" stroke-width="2.5" />
+
+        <!-- Bottom badge -->
+        <rect x="242" y="756" width="596" height="58" rx="29" fill="#121E1B" stroke="#10B981" stroke-width="2.5" />
+        <text x="540" y="793" text-anchor="middle" fill="#F0FDF4" font-size="24" font-weight="800" letter-spacing="2">SJTA • TEMPLE ACT, 1955 • ODISHA</text>
+
+        <!-- Non-crossing dashed leader lines -->
+        <polyline points="268,148 318,148 356,232" fill="none" stroke="#10B981" stroke-width="2.5" stroke-dasharray="8 8" stroke-linecap="round" />
+        <circle cx="356" cy="232" r="6" fill="#10B981" />
+
+        <polyline points="812,148 762,148 724,232" fill="none" stroke="#EAB308" stroke-width="2.5" stroke-dasharray="8 8" stroke-linecap="round" />
+        <circle cx="724" cy="232" r="6" fill="#EAB308" />
+      </svg>
+
+      <!-- Callout Pills -->
+      <div class="callout-pill mint" style="left:46px;top:92px;font-size:26px;padding:12px 22px;">1955 ACT</div>
+      <div class="callout-pill gold" style="right:42px;top:92px;font-size:26px;padding:12px 22px;">MINI-CONSTITUTION</div>
+    </div>
+
+    <!-- Hook Headline -->
+    <div class="hook-headline">
+      <span class="hl-mint">Temple Administration</span> —<br />
+      <span class="hl-gold">Chhatisa Nijoga</span> &amp; 1955 Act
+    </div>
+
+    <!-- 3 Key Pillars Preview Strip -->
+    <div class="compare-grid preview-strip">
+      <div class="compare-card preview-card c1">
+        <div class="compare-badge">CHAIRMAN</div>
+        <div class="compare-title">Gajapati</div>
+        <div class="compare-desc">Adya Sevaka &amp;<br />Permanent Head</div>
+      </div>
+      <div class="compare-card preview-card c2">
+        <div class="compare-badge">NIJOGAS</div>
+        <div class="compare-title">36 → 100+</div>
+        <div class="compare-desc">Sevayat groups<br />via Swatwalipi</div>
+      </div>
+      <div class="compare-card preview-card c3">
+        <div class="compare-badge">STATUTE</div>
+        <div class="compare-title">SJTA Act</div>
+        <div class="compare-desc">1955 Odisha law<br />&amp; IAS Admin</div>
+      </div>
+    </div>
+
+    <!-- Roman Hinglish Caption (NO .dot-progress above captions, max 2 short lines) -->
+    <div class="caption-zone">
+      <div class="caption-v2">
+        <span class="word">Mandir</span> <span class="word">ka</span> <span class="word">governance</span><br />
+        <span class="word active">1955 ke kanoon</span> <span class="word">se</span> <span class="word">chalta</span> <span class="word">hai!</span>
+      </div>
+    </div>
+
+    <!-- Palette Swatch Footer -->
+    <div class="palette-bar">
+      <div class="sw-chip" style="background:${p.bg || "#09100E"}"><span class="lbl">bg</span>${p.bg || "#09100E"}</div>
+      <div class="sw-chip" style="background:${p.surface || "#121E1B"}"><span class="lbl">surface</span>${p.surface || "#121E1B"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.primary || "#10B981"}"><span class="lbl">primary</span>${p.primary || "#10B981"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.secondary || "#EAB308"}"><span class="lbl">secondary</span>${p.secondary || "#EAB308"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.text || "#F0FDF4"}"><span class="lbl">text</span>${p.text || "#F0FDF4"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.muted || "#94A3B8"}"><span class="lbl">muted</span>${p.muted || "#94A3B8"}</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const puri10CultureHtml = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    ${fs.readFileSync(path.join(process.cwd(), "src/templates/v2/base.css"), "utf8")}
+    :root {
+      --bg: ${p.bg || "#120A10"};
+      --bg-deep: #0B0509;
+      --surface: ${p.surface || "#21121C"};
+      --surface-hi: #2E1927;
+      --border: rgba(236, 72, 153, 0.44);
+
+      --ink: ${p.text || "#FDF2F8"};
+      --muted: ${p.muted || "#9CA3AF"};
+      --deep-ink: #0B0509;
+
+      --cyan: ${p.primary || "#EC4899"};
+      --coral: ${p.primary || "#EC4899"};
+      --gold: ${p.secondary || "#FCD34D"};
+      --mint: ${p.secondary || "#FCD34D"};
+      --glow-warm: rgba(252, 211, 77, 0.24);
+      --glow-warm-soft: rgba(252, 211, 77, 0.14);
+      --glow-cool: rgba(236, 72, 153, 0.24);
+    }
+
+    .stage-v2 {
+      background: #120A10;
+    }
+    .ambient-bg {
+      background:
+        radial-gradient(ellipse 72% 48% at 50% 34%, rgba(236, 72, 153, 0.24) 0%, rgba(18, 10, 16, 0) 70%),
+        radial-gradient(ellipse 68% 42% at 50% 78%, rgba(252, 211, 77, 0.14) 0%, rgba(18, 10, 16, 0) 72%),
+        radial-gradient(circle at 50% 42%, #24121E 0%, #120A10 68%, #0B0509 100%);
+    }
+    .topbar-v2 {
+      top: 76px;
+    }
+    .topic-pill {
+      background: rgba(33, 18, 28, 0.94);
+      border: 2.5px solid rgba(236, 72, 153, 0.85);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 34px rgba(236, 72, 153, 0.28);
+      color: var(--ink);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      padding: 18px 42px;
+    }
+    .topic-pill::before {
+      background: var(--gold);
+      box-shadow: 0 0 18px rgba(252, 211, 77, 0.95);
+    }
+
+    .hero-stage {
+      top: 175px;
+      height: 870px;
+    }
+    .hero-svg-fallback {
+      display: block !important;
+      width: 100%;
+      height: 100%;
+    }
+
+    .callout-pill {
+      font-size: 30px;
+      font-weight: 800;
+      padding: 15px 26px;
+      background: rgba(33, 18, 28, 0.95);
+    }
+    .callout-pill.coral {
+      border-color: rgba(236, 72, 153, 0.90);
+      color: #EC4899;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.54), 0 0 24px rgba(236, 72, 153, 0.30);
+    }
+    .callout-pill.gold {
+      border-color: rgba(252, 211, 77, 0.90);
+      color: #FCD34D;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.54), 0 0 24px rgba(252, 211, 77, 0.28);
+    }
+
+    .hook-headline {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      top: 1068px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.24;
+    }
+    .hook-headline .hl-pink { color: #EC4899; }
+    .hook-headline .hl-gold { color: #FCD34D; }
+
+    .compare-grid.preview-strip {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      top: 1200px;
+      bottom: auto;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .compare-card.preview-card {
+      background: rgba(33, 18, 28, 0.95);
+      padding: 20px 18px;
+      min-height: 0;
+      height: auto;
+      border-radius: 26px;
+      border-width: 2.5px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      align-items: flex-start;
+      text-align: left;
+    }
+    .compare-card.c1 { border-color: rgba(236, 72, 153, 0.88); }
+    .compare-card.c2 { border-color: rgba(252, 211, 77, 0.88); }
+    .compare-card.c3 { border-color: rgba(156, 163, 175, 0.72); }
+    .compare-card.c1 .compare-badge { background: rgba(236, 72, 153, 0.16); color: #EC4899; font-size: 18px; padding: 6px 12px; }
+    .compare-card.c2 .compare-badge { background: rgba(252, 211, 77, 0.18); color: #FCD34D; font-size: 18px; padding: 6px 12px; }
+    .compare-card.c3 .compare-badge { background: rgba(156, 163, 175, 0.18); color: #FDF2F8; font-size: 18px; padding: 6px 12px; }
+    .compare-title { font-size: 30px; margin-top: 10px; color: var(--ink); line-height: 1.12; }
+    .compare-desc { font-size: 21px; margin-top: 6px; color: var(--muted); line-height: 1.28; }
+
+    /* NO .dot-progress bar above captions */
+    .caption-zone {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 205px;
+      width: auto;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+    }
+    .caption-v2 {
+      font-size: 52px;
+      line-height: 1.22;
+      font-weight: 800;
+      text-align: center;
+      max-width: 984px;
+      white-space: normal;
+      overflow: visible;
+    }
+    .caption-v2 .word.active {
+      color: #FCD34D;
+      text-shadow: 0 0 26px rgba(252, 211, 77, 0.72);
+    }
+
+    .palette-bar {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      bottom: 58px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .sw-chip {
+      flex: 1;
+      height: 70px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(253, 242, 248, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Consolas, monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .sw-chip .lbl {
+      font-family: "Segoe UI", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .sw-chip.dark-txt { color: #120A10; }
+  </style>
+</head>
+<body>
+  <div class="stage-v2">
+    <div class="ambient-bg"></div>
+    <div class="ambient-vignette"></div>
+
+    <!-- Ambient drifting stars & subtle mandala orbital rings -->
+    <svg class="ambient-canvas" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="540" cy="610" r="390" fill="none" stroke="rgba(236,72,153,0.16)" stroke-width="2" stroke-dasharray="10 14" />
+      <circle cx="540" cy="610" r="310" fill="none" stroke="rgba(252,211,77,0.16)" stroke-width="1.5" />
+      <circle cx="540" cy="610" r="465" fill="none" stroke="rgba(253,242,248,0.06)" stroke-width="1.5" stroke-dasharray="4 18" />
+      <circle cx="140" cy="240" r="3.5" fill="#FCD34D" opacity="0.58" />
+      <circle cx="940" cy="210" r="2.8" fill="#EC4899" opacity="0.62" />
+      <circle cx="195" cy="840" r="3.0" fill="#FDF2F8" opacity="0.34" />
+      <circle cx="890" cy="790" r="3.2" fill="#FCD34D" opacity="0.50" />
+      <circle cx="110" cy="1420" r="2.4" fill="#EC4899" opacity="0.38" />
+      <circle cx="965" cy="1490" r="3.0" fill="#FCD34D" opacity="0.46" />
+      <circle cx="310" cy="160" r="2.4" fill="#FDF2F8" opacity="0.35" />
+      <circle cx="770" cy="155" r="2.5" fill="#EC4899" opacity="0.48" />
+    </svg>
+
+    <!-- Clean Consistent Top Topic Pill -->
+    <div class="topbar-v2">
+      <div class="topic-pill">OPSC ART &amp; CULTURE</div>
+    </div>
+
+    <!-- Hero Visual Stage: Odissi, Pattachitra & Gita Govinda Cultural Emblem -->
+    <div class="hero-stage">
+      <div class="hero-halo"></div>
+      <div class="hero-svg-fallback">
+        <svg viewBox="0 0 1080 870" width="1080" height="870" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="culAura" cx="50%" cy="50%" r="46%">
+              <stop offset="0%" stop-color="#EC4899" stop-opacity="0.36" />
+              <stop offset="52%" stop-color="#FCD34D" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#120A10" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="goldArc" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FEF08A" />
+              <stop offset="50%" stop-color="#FCD34D" />
+              <stop offset="100%" stop-color="#D97706" />
+            </linearGradient>
+            <linearGradient id="pinkFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F472B6" />
+              <stop offset="55%" stop-color="#EC4899" />
+              <stop offset="100%" stop-color="#9D174D" />
+            </linearGradient>
+            <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#351C2D" />
+              <stop offset="100%" stop-color="#1A0E16" />
+            </linearGradient>
+          </defs>
+
+          <!-- Radiant Temple Art Aura -->
+          <circle cx="540" cy="445" r="355" fill="url(#culAura)" />
+
+          <!-- Outer Pattachitra Scalloped Floral Frame -->
+          <circle cx="540" cy="445" r="286" fill="url(#archFill)" stroke="url(#goldArc)" stroke-width="5" />
+          <circle cx="540" cy="445" r="264" fill="none" stroke="#EC4899" stroke-width="3" stroke-dasharray="14 10" opacity="0.82" />
+          <circle cx="540" cy="445" r="240" fill="none" stroke="#FCD34D" stroke-width="1.5" opacity="0.45" />
+
+          <!-- Lotus Petals Ring (8 symmetrical temple motifs) -->
+          <g opacity="0.28" fill="#EC4899">
+            <ellipse cx="540" cy="200" rx="18" ry="38" />
+            <ellipse cx="540" cy="690" rx="18" ry="38" />
+            <ellipse cx="295" cy="445" rx="38" ry="18" />
+            <ellipse cx="785" cy="445" rx="38" ry="18" />
+            <ellipse cx="367" cy="272" rx="18" ry="38" transform="rotate(-45 367 272)" />
+            <ellipse cx="713" cy="618" rx="18" ry="38" transform="rotate(-45 713 618)" />
+            <ellipse cx="713" cy="272" rx="18" ry="38" transform="rotate(45 713 272)" />
+            <ellipse cx="367" cy="618" rx="18" ry="38" transform="rotate(45 367 618)" />
+          </g>
+
+          <!-- Stylized Odissi Temple Dancer Silhouette in Tribhanga Posture (Center) -->
+          <g transform="translate(540, 448)">
+            <!-- Silver Odissi Crown (Tahia) -->
+            <path d="M-26 -144 L0 -186 L26 -144 Z" fill="url(#goldArc)" />
+            <circle cx="0" cy="-190" r="8" fill="#FDF2F8" />
+            <!-- Head -->
+            <circle cx="-6" cy="-120" r="24" fill="#FDF2F8" />
+            <!-- Graceful Raised Arms (Mudra Arc) -->
+            <path d="M-12 -82 C-58 -118, -96 -96, -110 -46" stroke="#FCD34D" stroke-width="11" stroke-linecap="round" fill="none" />
+            <path d="M12 -82 C62 -68, 92 -106, 108 -142" stroke="#FCD34D" stroke-width="11" stroke-linecap="round" fill="none" />
+            <circle cx="-112" cy="-42" r="9" fill="#EC4899" />
+            <circle cx="110" cy="-146" r="9" fill="#EC4899" />
+            <!-- Torso & S-curve Tribhanga Body -->
+            <path d="M-26 -86 Q-6 -40 16 -6 L-28 24 Q-32 -28 -26 -86 Z" fill="url(#pinkFill)" />
+            <path d="M22 -86 Q4 -40 16 -6 L34 24 Q34 -28 22 -86 Z" fill="url(#pinkFill)" />
+            <!-- Flared Odissi Pleated Fan Skirt -->
+            <path d="M-32 16 L36 16 L76 116 Q0 144 -76 116 Z" fill="url(#pinkFill)" stroke="#FCD34D" stroke-width="3" />
+            <path d="M0 18 L0 128 M-24 20 L-44 122 M24 20 L44 122" stroke="#FCD34D" stroke-width="2" opacity="0.7" />
+            <!-- Bent Knees & Feet -->
+            <path d="M-40 120 L-58 156 L-36 162" stroke="#FDF2F8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path d="M40 120 L58 156 L36 162" stroke="#FDF2F8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <!-- Delicate Tribhanga 3-bend guideline -->
+            <path d="M-8 -122 C-24 -76, 36 -20, -2 72 C-22 118, -32 140, -40 156" stroke="#FCD34D" stroke-width="2.5" stroke-dasharray="6 8" opacity="0.75" fill="none" />
+          </g>
+
+          <!-- Left Orbit Icon: Pattachitra Scroll Brush -->
+          <g transform="translate(268, 445)">
+            <rect x="-44" y="-58" width="88" height="116" rx="16" fill="#21121C" stroke="#EC4899" stroke-width="3.5" />
+            <rect x="-32" y="-44" width="64" height="88" rx="8" fill="#351C2D" stroke="#FCD34D" stroke-width="2" />
+            <circle cx="0" cy="-12" r="14" fill="#FCD34D" />
+            <circle cx="-12" cy="18" r="6" fill="#EC4899" />
+            <circle cx="0" cy="18" r="6" fill="#FDF2F8" />
+            <circle cx="12" cy="18" r="6" fill="#EC4899" />
+          </g>
+
+          <!-- Right Orbit Icon: Gita Govinda Palm-Leaf Pothi & Lamp -->
+          <g transform="translate(812, 445)">
+            <rect x="-54" y="-36" width="108" height="72" rx="14" fill="#21121C" stroke="#FCD34D" stroke-width="3.5" />
+            <line x1="-38" y1="-12" x2="38" y2="-12" stroke="#FCD34D" stroke-width="4" stroke-linecap="round" />
+            <line x1="-38" y1="4" x2="26" y2="4" stroke="#EC4899" stroke-width="4" stroke-linecap="round" />
+            <line x1="-38" y1="20" x2="34" y2="20" stroke="#FDF2F8" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+            <!-- Glowing Oil Lamp Flame above Pothi -->
+            <path d="M0 -84 C14 -66, 12 -52, 0 -46 C-12 -52, -14 -66, 0 -84 Z" fill="#FCD34D" />
+            <path d="M0 -74 C6 -64, 6 -56, 0 -52 C-6 -56, -6 -64, 0 -74 Z" fill="#FDF2F8" />
+          </g>
+
+          <!-- Pedestal Base Tag -->
+          <rect x="330" y="756" width="420" height="58" rx="29" fill="#21121C" stroke="#FCD34D" stroke-width="2.5" />
+          <text x="540" y="794" text-anchor="middle" fill="#FCD34D" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="2">PURI LIVING HERITAGE</text>
+
+          <!-- Non-crossing Dashed Leader Lines -->
+          <line x1="255" y1="168" x2="425" y2="288" stroke="#EC4899" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" />
+          <circle cx="425" cy="288" r="8" fill="#EC4899" />
+
+          <line x1="825" y1="168" x2="655" y2="288" stroke="#FCD34D" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" />
+          <circle cx="655" cy="288" r="8" fill="#FCD34D" />
+        </svg>
+      </div>
+
+      <!-- Callout Pills -->
+      <div class="callout-pill coral" style="left:48px; top:76px;">ODISSI &amp; PATTACHITRA</div>
+      <div class="callout-pill gold" style="right:48px; top:76px;">GITA GOVINDA</div>
+    </div>
+
+    <!-- Scene 1 Key Hook Headline -->
+    <div class="hook-headline">
+      <span class="hl-pink">Odissi</span>, <span class="hl-gold">Pattachitra</span> &amp; Literature —<br />
+      Sabka seedha connection Puri Mandir se!
+    </div>
+
+    <!-- 3-Pillar Preview Strip -->
+    <div class="compare-grid preview-strip">
+      <div class="compare-card preview-card c1">
+        <div class="compare-badge">DANCE</div>
+        <div class="compare-title">Odissi</div>
+        <div class="compare-desc">Mahari seva &amp; Gotipua acrobats</div>
+      </div>
+      <div class="compare-card preview-card c2">
+        <div class="compare-badge">ART</div>
+        <div class="compare-title">Pattachitra</div>
+        <div class="compare-desc">Raghurajpur cloth scrolls</div>
+      </div>
+      <div class="compare-card preview-card c3">
+        <div class="compare-badge">TEXT</div>
+        <div class="compare-title">Literature</div>
+        <div class="compare-desc">Gita Govinda &amp; Panchasakhas</div>
+      </div>
+    </div>
+
+    <!-- Roman Hinglish Caption (NO .dot-progress above captions, max 2 short lines) -->
+    <div class="caption-zone">
+      <div class="caption-v2">
+        <span class="word">Odissi</span> <span class="word">aur</span> <span class="word active">Pattachitra</span> <span class="word">ka</span><br />
+        <span class="word">janm</span> <span class="word">Puri</span> <span class="word">Mandir</span> <span class="word">se</span> <span class="word">juda</span> <span class="word">hai!</span>
+      </div>
+    </div>
+
+    <!-- Palette Swatch Footer -->
+    <div class="palette-bar">
+      <div class="sw-chip" style="background:${p.bg || "#120A10"}"><span class="lbl">bg</span>${p.bg || "#120A10"}</div>
+      <div class="sw-chip" style="background:${p.surface || "#21121C"}"><span class="lbl">surface</span>${p.surface || "#21121C"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.primary || "#EC4899"}"><span class="lbl">primary</span>${p.primary || "#EC4899"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.secondary || "#FCD34D"}"><span class="lbl">secondary</span>${p.secondary || "#FCD34D"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.text || "#FDF2F8"}"><span class="lbl">text</span>${p.text || "#FDF2F8"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.muted || "#9CA3AF"}"><span class="lbl">muted</span>${p.muted || "#9CA3AF"}</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const puri11HeritageHtml = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    ${fs.readFileSync(path.join(process.cwd(), "src/templates/v2/base.css"), "utf8")}
+    :root {
+      --bg: ${p.bg || "#0A1118"};
+      --bg-deep: #050A0F;
+      --surface: ${p.surface || "#13202C"};
+      --surface-hi: #1B2D3D;
+      --border: rgba(56, 189, 248, 0.42);
+
+      --ink: ${p.text || "#F8FAFC"};
+      --muted: ${p.muted || "#94A3B8"};
+      --deep-ink: #050A0F;
+
+      --cyan: ${p.primary || "#38BDF8"};
+      --coral: ${p.primary || "#38BDF8"};
+      --gold: ${p.secondary || "#F59E0B"};
+      --mint: ${p.primary || "#38BDF8"};
+      --glow-warm: rgba(245, 158, 11, 0.24);
+      --glow-warm-soft: rgba(245, 158, 11, 0.14);
+      --glow-cool: rgba(56, 189, 248, 0.24);
+    }
+
+    .stage-v2 {
+      background: #0A1118;
+    }
+    .ambient-bg {
+      background:
+        radial-gradient(ellipse 72% 48% at 50% 34%, rgba(56, 189, 248, 0.20) 0%, rgba(10, 17, 24, 0) 70%),
+        radial-gradient(ellipse 68% 42% at 50% 78%, rgba(245, 158, 11, 0.14) 0%, rgba(10, 17, 24, 0) 72%),
+        radial-gradient(circle at 50% 42%, #13202C 0%, #0A1118 68%, #050A0F 100%);
+    }
+    .blueprint-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.24) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+    .topbar-v2 {
+      top: 72px;
+    }
+    .topic-pill {
+      background: rgba(19, 32, 44, 0.95);
+      border: 2.5px solid rgba(56, 189, 248, 0.85);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 34px rgba(56, 189, 248, 0.26);
+      color: var(--ink);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      padding: 18px 44px;
+    }
+    .topic-pill::before {
+      background: var(--gold);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.95);
+    }
+
+    .hero-stage {
+      top: 170px;
+      height: 850px;
+    }
+    .hero-svg-fallback {
+      display: block !important;
+      width: 100%;
+      height: 100%;
+    }
+
+    .callout-pill {
+      font-size: 32px;
+      font-weight: 800;
+      padding: 15px 26px;
+      background: rgba(19, 32, 44, 0.95);
+    }
+    .callout-pill.cyan {
+      border-color: rgba(56, 189, 248, 0.92);
+      color: #38BDF8;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56), 0 0 24px rgba(56, 189, 248, 0.30);
+    }
+    .callout-pill.gold {
+      border-color: rgba(245, 158, 11, 0.92);
+      color: #F59E0B;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56), 0 0 24px rgba(245, 158, 11, 0.28);
+    }
+
+    .hook-headline {
+      position: absolute;
+      z-index: 6;
+      left: 52px;
+      right: 52px;
+      top: 1044px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.24;
+    }
+    .hook-headline .hl-cyan { color: #38BDF8; }
+    .hook-headline .hl-gold { color: #F59E0B; }
+
+    .compare-grid.preview-strip {
+      position: absolute;
+      z-index: 6;
+      left: 52px;
+      right: 52px;
+      top: 1180px;
+      bottom: auto;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .compare-card.preview-card {
+      background: rgba(19, 32, 44, 0.96);
+      padding: 24px 26px;
+      min-height: 0;
+      height: auto;
+      border-radius: 28px;
+      border-width: 2.5px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56);
+      align-items: flex-start;
+      text-align: left;
+    }
+    .compare-card.c1 { border-color: rgba(245, 158, 11, 0.90); }
+    .compare-card.c2 { border-color: rgba(56, 189, 248, 0.90); }
+    .compare-card.c1 .compare-badge { background: rgba(245, 158, 11, 0.16); color: #F59E0B; font-size: 22px; padding: 6px 14px; }
+    .compare-card.c2 .compare-badge { background: rgba(56, 189, 248, 0.16); color: #38BDF8; font-size: 22px; padding: 6px 14px; }
+    .compare-title { font-size: 36px; margin-top: 12px; color: var(--ink); line-height: 1.12; font-weight: 800; }
+    .compare-desc { font-size: 26px; margin-top: 8px; color: var(--muted); line-height: 1.28; }
+
+    /* NO .dot-progress bar above captions; max 2 short lines, mobile-first size */
+    .caption-zone {
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      bottom: 185px;
+      width: auto;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+    }
+    .caption-v2 {
+      font-size: 62px;
+      line-height: 1.18;
+      font-weight: 800;
+      text-align: center;
+      max-width: 992px;
+      white-space: normal;
+      overflow: visible;
+    }
+    .caption-v2 .word.active {
+      color: #F59E0B;
+      text-shadow: 0 0 28px rgba(245, 158, 11, 0.72);
+    }
+
+    .palette-bar {
+      position: absolute;
+      z-index: 6;
+      left: 52px;
+      right: 52px;
+      bottom: 56px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .sw-chip {
+      flex: 1;
+      height: 70px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(248, 250, 252, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Consolas, monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .sw-chip .lbl {
+      font-family: "Segoe UI", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .sw-chip.dark-txt { color: #0A1118; }
+  </style>
+</head>
+<body>
+  <div class="stage-v2">
+    <div class="ambient-bg"></div>
+    <div class="blueprint-grid"></div>
+    <div class="ambient-vignette"></div>
+
+    <!-- Ambient drifting blueprint stars & concentric orbital arcs -->
+    <svg class="ambient-canvas" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="540" cy="595" r="400" fill="none" stroke="rgba(56,189,248,0.18)" stroke-width="2" stroke-dasharray="12 12" />
+      <circle cx="540" cy="595" r="320" fill="none" stroke="rgba(245,158,11,0.16)" stroke-width="1.5" />
+      <circle cx="540" cy="595" r="470" fill="none" stroke="rgba(248,250,252,0.06)" stroke-width="1.5" stroke-dasharray="4 18" />
+      <circle cx="130" cy="230" r="3.4" fill="#38BDF8" opacity="0.62" />
+      <circle cx="945" cy="215" r="3.0" fill="#F59E0B" opacity="0.60" />
+      <circle cx="190" cy="830" r="2.8" fill="#F8FAFC" opacity="0.34" />
+      <circle cx="895" cy="795" r="3.2" fill="#38BDF8" opacity="0.52" />
+      <circle cx="115" cy="1440" r="2.6" fill="#F59E0B" opacity="0.38" />
+      <circle cx="960" cy="1490" r="3.0" fill="#38BDF8" opacity="0.46" />
+    </svg>
+
+    <!-- Clean Consistent Top Topic Pill -->
+    <div class="topbar-v2">
+      <div class="topic-pill">OPSC HERITAGE</div>
+    </div>
+
+    <!-- Hero Visual Stage: Puri Shikhara inside 75m Conservation Blueprint Ring -->
+    <div class="hero-stage">
+      <div class="hero-halo"></div>
+      <div class="hero-svg-fallback">
+        <svg viewBox="0 0 1080 850" width="1080" height="850" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="herAura" cx="50%" cy="50%" r="48%">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30" />
+              <stop offset="56%" stop-color="#F59E0B" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#0A1118" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="stoneGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FCD34D" />
+              <stop offset="50%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="#B45309" />
+            </linearGradient>
+            <linearGradient id="bpFrame" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#192B3B" />
+              <stop offset="100%" stop-color="#0C1620" />
+            </linearGradient>
+          </defs>
+
+          <!-- Radiant Aura -->
+          <circle cx="540" cy="435" r="350" fill="url(#herAura)" />
+
+          <!-- Outer 75m Parikrama Corridor Buffer Ring -->
+          <circle cx="540" cy="435" r="282" fill="url(#bpFrame)" stroke="#38BDF8" stroke-width="5" />
+          <circle cx="540" cy="435" r="258" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="14 10" opacity="0.82" />
+          <circle cx="540" cy="435" r="218" fill="none" stroke="#F59E0B" stroke-width="2.5" opacity="0.62" />
+
+          <!-- Blueprint Compass Ticks -->
+          <line x1="540" y1="140" x2="540" y2="168" stroke="#38BDF8" stroke-width="3" />
+          <line x1="540" y1="702" x2="540" y2="730" stroke="#38BDF8" stroke-width="3" />
+          <line x1="245" y1="435" x2="273" y2="435" stroke="#38BDF8" stroke-width="3" />
+          <line x1="807" y1="435" x2="835" y2="435" stroke="#38BDF8" stroke-width="3" />
+
+          <!-- Meghanada Prachira Wall Base (~22 ft) -->
+          <rect x="366" y="542" width="348" height="32" rx="6" fill="#1E3142" stroke="#38BDF8" stroke-width="3" />
+          <path d="M366 542 L386 522 L406 542 L426 522 L446 542 L466 522 L486 542 L506 522 L526 542 L546 522 L566 542 L586 522 L606 542 L626 522 L646 542 L666 522 L686 542 L706 522 L714 530" stroke="#F59E0B" stroke-width="2.5" opacity="0.8" fill="none" />
+
+          <!-- Iconic Puri Jagannath Rekha Deula Shikhara Silhouette -->
+          <g transform="translate(540, 542)">
+            <!-- Nilachakra & Flag -->
+            <circle cx="0" cy="-312" r="18" fill="none" stroke="#F8FAFC" stroke-width="4" />
+            <line x1="0" y1="-330" x2="0" y2="-294" stroke="#F8FAFC" stroke-width="3" />
+            <line x1="-18" y1="-312" x2="18" y2="-312" stroke="#F8FAFC" stroke-width="3" />
+            <path d="M18 -318 L72 -306 L18 -294 Z" fill="#38BDF8" />
+            <!-- Kalasha & Amalaka -->
+            <ellipse cx="0" cy="-276" rx="28" ry="12" fill="url(#stoneGrad)" />
+            <rect x="-20" y="-264" width="40" height="14" rx="4" fill="#B45309" />
+            <!-- Curvilinear Rekha Deula Tower -->
+            <path d="M-76 0 L-72 -120 Q-66 -212 -32 -254 L32 -254 Q66 -212 72 -120 L76 0 Z" fill="url(#stoneGrad)" stroke="#F8FAFC" stroke-width="3" />
+            <!-- Subtle horizontal architectural tiers (Khondalite courses) -->
+            <line x1="-70" y1="-60" x2="70" y2="-60" stroke="#0A1118" stroke-width="3" opacity="0.45" />
+            <line x1="-66" y1="-112" x2="66" y2="-112" stroke="#0A1118" stroke-width="3" opacity="0.45" />
+            <line x1="-58" y1="-162" x2="58" y2="-162" stroke="#0A1118" stroke-width="3" opacity="0.45" />
+            <line x1="-46" y1="-210" x2="46" y2="-210" stroke="#0A1118" stroke-width="3" opacity="0.45" />
+            <!-- Side Pidha Deula (Jagamohana) -->
+            <path d="M-138 0 L-134 -68 L-84 -102 L-74 -68 L-74 0 Z" fill="#D97706" stroke="#F8FAFC" stroke-width="2.5" />
+            <path d="M74 0 L74 -68 L84 -102 L134 -68 L138 0 Z" fill="#D97706" stroke="#F8FAFC" stroke-width="2.5" />
+            <!-- Sanctum Arch Doorway -->
+            <path d="M-20 0 L-20 -48 Q0 -70 20 -48 L20 0 Z" fill="#0A1118" stroke="#38BDF8" stroke-width="2.5" />
+          </g>
+
+          <!-- Deflected Coastal Wind / Salt-Air Vector Arcs (Left) -->
+          <path d="M210 385 Q275 385 316 345" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="8 8" />
+          <path d="M195 435 Q270 435 310 435" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" fill="none" />
+          <path d="M210 485 Q275 485 316 525" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="8 8" />
+
+          <!-- Shield & Sensor Pulse Arcs (Right) -->
+          <path d="M768 355 A120 120 0 0 1 768 515" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="10 8" />
+          <circle cx="808" cy="435" r="10" fill="#F59E0B" />
+          <circle cx="808" cy="435" r="22" fill="none" stroke="#F59E0B" stroke-width="2.5" opacity="0.55" />
+
+          <!-- Dimension Bracket Badge -->
+          <rect x="295" y="742" width="490" height="58" rx="29" fill="#13202C" stroke="#38BDF8" stroke-width="2.5" />
+          <text x="540" y="780" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="2">75M PARIKRAMA BLUEPRINT</text>
+
+          <!-- Non-crossing Dashed Leader Lines -->
+          <line x1="255" y1="168" x2="415" y2="285" stroke="#38BDF8" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" />
+          <circle cx="415" cy="285" r="8" fill="#38BDF8" />
+
+          <line x1="825" y1="168" x2="665" y2="285" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" />
+          <circle cx="665" cy="285" r="8" fill="#F59E0B" />
+        </svg>
+      </div>
+
+      <!-- Callout Pills -->
+      <div class="callout-pill cyan" style="left:48px; top:70px;">75M BUFFER ZONE</div>
+      <div class="callout-pill gold" style="right:48px; top:70px;">ASI PROTECTION</div>
+    </div>
+
+    <!-- Scene 1 Key Hook Headline -->
+    <div class="hook-headline">
+      Salt air aur cyclone se <span class="hl-gold">12th-century Mandir</span><br />
+      ko <span class="hl-cyan">modern conservation</span> kaise bacha raha hai?
+    </div>
+
+    <!-- 2-Column Synthesis Preview Strip -->
+    <div class="compare-grid preview-strip">
+      <div class="compare-card preview-card c1">
+        <div class="compare-badge">TRADITIONAL</div>
+        <div class="compare-title">Khondalite Care</div>
+        <div class="compare-desc">Lime-plaster removal &amp; rituals</div>
+      </div>
+      <div class="compare-card preview-card c2">
+        <div class="compare-badge">MODERN</div>
+        <div class="compare-title">Parikrama Zone</div>
+        <div class="compare-desc">75m buffer, safety &amp; amenities</div>
+      </div>
+    </div>
+
+    <!-- Roman Hinglish Caption (NO .dot-progress above captions, max 2 short lines) -->
+    <div class="caption-zone">
+      <div class="caption-v2">
+        <span class="word">Puri</span> <span class="word">Mandir</span> <span class="word">ko</span> <span class="word active">salt</span> <span class="word active">air</span><br />
+        <span class="word">se</span> <span class="word">kaise</span> <span class="word">bachaya</span> <span class="word">jaata</span> <span class="word">hai?</span>
+      </div>
+    </div>
+
+    <!-- Palette Swatch Footer -->
+    <div class="palette-bar">
+      <div class="sw-chip" style="background:${p.bg || "#0A1118"}"><span class="lbl">bg</span>${p.bg || "#0A1118"}</div>
+      <div class="sw-chip" style="background:${p.surface || "#13202C"}"><span class="lbl">surface</span>${p.surface || "#13202C"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.primary || "#38BDF8"}"><span class="lbl">primary</span>${p.primary || "#38BDF8"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.secondary || "#F59E0B"}"><span class="lbl">secondary</span>${p.secondary || "#F59E0B"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.text || "#F8FAFC"}"><span class="lbl">text</span>${p.text || "#F8FAFC"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.muted || "#94A3B8"}"><span class="lbl">muted</span>${p.muted || "#94A3B8"}</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const puri12RevisionHtml = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    ${fs.readFileSync(path.join(process.cwd(), "src/templates/v2/base.css"), "utf8")}
+    :root {
+      --bg: ${p.bg || "#0B0B10"};
+      --bg-deep: #050508;
+      --surface: ${p.surface || "#171722"};
+      --surface-hi: #222233;
+      --border: rgba(245, 158, 11, 0.45);
+
+      --ink: ${p.text || "#FAFAFA"};
+      --muted: ${p.muted || "#94A3B8"};
+      --deep-ink: #0B0B10;
+
+      --cyan: ${p.secondary || "#8B5CF6"};
+      --coral: ${p.primary || "#F59E0B"};
+      --gold: ${p.primary || "#F59E0B"};
+      --mint: ${p.secondary || "#8B5CF6"};
+      --glow-warm: rgba(245, 158, 11, 0.28);
+      --glow-warm-soft: rgba(245, 158, 11, 0.16);
+      --glow-cool: rgba(139, 92, 246, 0.28);
+    }
+
+    .stage-v2 {
+      background: #0B0B10;
+    }
+    .ambient-bg {
+      background:
+        radial-gradient(ellipse 74% 48% at 50% 34%, rgba(245, 158, 11, 0.20) 0%, rgba(11, 11, 16, 0) 70%),
+        radial-gradient(ellipse 68% 42% at 50% 78%, rgba(139, 92, 246, 0.20) 0%, rgba(11, 11, 16, 0) 72%),
+        radial-gradient(circle at 50% 42%, #171722 0%, #0B0B10 68%, #050508 100%);
+    }
+    .finale-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(to right, rgba(139, 92, 246, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 246, 0.28) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+    .topbar-v2 {
+      top: 72px;
+    }
+    .topic-pill {
+      background: rgba(23, 23, 34, 0.96);
+      border: 2.5px solid rgba(245, 158, 11, 0.88);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.68), 0 0 38px rgba(245, 158, 11, 0.28);
+      color: var(--ink);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      padding: 18px 44px;
+    }
+    .topic-pill::before {
+      display: none;
+    }
+
+    .hero-stage {
+      top: 170px;
+      height: 850px;
+    }
+    .hero-svg-fallback {
+      display: block !important;
+      width: 100%;
+      height: 100%;
+    }
+
+    .callout-pill {
+      font-size: 32px;
+      font-weight: 800;
+      padding: 15px 26px;
+      background: rgba(23, 23, 34, 0.96);
+    }
+    .callout-pill.gold {
+      border-color: rgba(245, 158, 11, 0.94);
+      color: #F59E0B;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58), 0 0 26px rgba(245, 158, 11, 0.30);
+    }
+    .callout-pill.cyan {
+      border-color: rgba(139, 92, 246, 0.94);
+      color: #C4B5FD;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58), 0 0 26px rgba(139, 92, 246, 0.34);
+    }
+
+    .hook-headline {
+      position: absolute;
+      z-index: 6;
+      left: 52px;
+      right: 52px;
+      top: 1044px;
+      text-align: center;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.24;
+    }
+    .hook-headline .hl-gold { color: #F59E0B; }
+    .hook-headline .hl-violet { color: #A78BFA; }
+
+    .compare-grid.preview-strip {
+      position: absolute;
+      z-index: 6;
+      left: 52px;
+      right: 52px;
+      top: 1180px;
+      bottom: auto;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .compare-card.preview-card {
+      background: rgba(23, 23, 34, 0.96);
+      padding: 22px 20px;
+      min-height: 0;
+      height: auto;
+      border-radius: 26px;
+      border-width: 2.5px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.58);
+      align-items: flex-start;
+      text-align: left;
+    }
+    .compare-card.c1 { border-color: rgba(245, 158, 11, 0.92); }
+    .compare-card.c2 { border-color: rgba(139, 92, 246, 0.92); }
+    .compare-card.c3 { border-color: rgba(245, 158, 11, 0.72); }
+    .compare-card.c1 .compare-badge { background: rgba(245, 158, 11, 0.16); color: #F59E0B; font-size: 20px; padding: 6px 12px; }
+    .compare-card.c2 .compare-badge { background: rgba(139, 92, 246, 0.18); color: #C4B5FD; font-size: 20px; padding: 6px 12px; }
+    .compare-card.c3 .compare-badge { background: rgba(245, 158, 11, 0.14); color: #FBBF24; font-size: 20px; padding: 6px 12px; }
+    .compare-title { font-size: 30px; margin-top: 10px; color: var(--ink); line-height: 1.14; font-weight: 800; }
+    .compare-desc { font-size: 22px; margin-top: 6px; color: var(--muted); line-height: 1.28; }
+
+    /* NO .dot-progress bar above captions; max 2 short lines, mobile-first size */
+    .caption-zone {
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      bottom: 185px;
+      width: auto;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+    }
+    .caption-v2 {
+      font-size: 62px;
+      line-height: 1.18;
+      font-weight: 800;
+      text-align: center;
+      max-width: 992px;
+      white-space: normal;
+      overflow: visible;
+    }
+    .caption-v2 .word.active {
+      color: #F59E0B;
+      text-shadow: 0 0 28px rgba(245, 158, 11, 0.78);
+    }
+
+    .palette-bar {
+      position: absolute;
+      z-index: 6;
+      left: 52px;
+      right: 52px;
+      bottom: 56px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .sw-chip {
+      flex: 1;
+      height: 70px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(250, 250, 250, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Consolas, monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
+    }
+    .sw-chip .lbl {
+      font-family: "Segoe UI", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .sw-chip.dark-txt { color: #0B0B10; }
+  </style>
+</head>
+<body>
+  <div class="stage-v2">
+    <div class="ambient-bg"></div>
+    <div class="finale-grid"></div>
+    <div class="ambient-vignette"></div>
+
+    <!-- Ambient drifting finale particles & concentric orbital rings -->
+    <svg class="ambient-canvas" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="540" cy="595" r="405" fill="none" stroke="rgba(245,158,11,0.20)" stroke-width="2" stroke-dasharray="12 12" />
+      <circle cx="540" cy="595" r="325" fill="none" stroke="rgba(139,92,246,0.22)" stroke-width="1.5" />
+      <circle cx="540" cy="595" r="475" fill="none" stroke="rgba(250,250,250,0.06)" stroke-width="1.5" stroke-dasharray="4 18" />
+      <circle cx="128" cy="228" r="3.4" fill="#F59E0B" opacity="0.72" />
+      <circle cx="948" cy="212" r="3.2" fill="#8B5CF6" opacity="0.72" />
+      <circle cx="188" cy="832" r="2.8" fill="#FAFAFA" opacity="0.38" />
+      <circle cx="892" cy="792" r="3.2" fill="#F59E0B" opacity="0.60" />
+      <circle cx="118" cy="1445" r="2.8" fill="#8B5CF6" opacity="0.46" />
+      <circle cx="958" cy="1495" r="3.0" fill="#F59E0B" opacity="0.52" />
+    </svg>
+
+    <!-- Clean Consistent Top Topic Pill -->
+    <div class="topbar-v2">
+      <div class="topic-pill">• OPSC REVISION</div>
+    </div>
+
+    <!-- Hero Visual Stage: Royal Finale Medallion with 10 Orbital Fact Nodes -->
+    <div class="hero-stage">
+      <div class="hero-halo"></div>
+      <div class="hero-svg-fallback">
+        <svg viewBox="0 0 1080 850" width="1080" height="850" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="finAura" cx="50%" cy="50%" r="48%">
+              <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34" />
+              <stop offset="56%" stop-color="#8B5CF6" stop-opacity="0.20" />
+              <stop offset="100%" stop-color="#0B0B10" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="finGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FDE68A" />
+              <stop offset="48%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="#B45309" />
+            </linearGradient>
+            <linearGradient id="finFrame" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#222233" />
+              <stop offset="100%" stop-color="#0F0F18" />
+            </linearGradient>
+          </defs>
+
+          <!-- Radiant Aura -->
+          <circle cx="540" cy="435" r="360" fill="url(#finAura)" />
+
+          <!-- Outer Finale Medallion Ring -->
+          <circle cx="540" cy="435" r="286" fill="url(#finFrame)" stroke="#F59E0B" stroke-width="5" />
+          <circle cx="540" cy="435" r="260" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-dasharray="14 10" opacity="0.88" />
+          <circle cx="540" cy="435" r="214" fill="none" stroke="#F59E0B" stroke-width="2" opacity="0.55" />
+
+          <!-- 10 Numbered Orbital Fact Nodes (representing the 10 rapid-fire exam facts) -->
+          <g font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" text-anchor="middle">
+            <g transform="translate(540,149)"><circle r="22" fill="#171722" stroke="#F59E0B" stroke-width="3"/><text y="7" fill="#FAFAFA">1</text></g>
+            <g transform="translate(708,204)"><circle r="22" fill="#171722" stroke="#8B5CF6" stroke-width="3"/><text y="7" fill="#FAFAFA">2</text></g>
+            <g transform="translate(812,347)"><circle r="22" fill="#171722" stroke="#F59E0B" stroke-width="3"/><text y="7" fill="#FAFAFA">3</text></g>
+            <g transform="translate(812,523)"><circle r="22" fill="#171722" stroke="#8B5CF6" stroke-width="3"/><text y="7" fill="#FAFAFA">4</text></g>
+            <g transform="translate(708,666)"><circle r="22" fill="#171722" stroke="#F59E0B" stroke-width="3"/><text y="7" fill="#FAFAFA">5</text></g>
+            <g transform="translate(540,721)"><circle r="22" fill="#171722" stroke="#8B5CF6" stroke-width="3"/><text y="7" fill="#FAFAFA">6</text></g>
+            <g transform="translate(372,666)"><circle r="22" fill="#171722" stroke="#F59E0B" stroke-width="3"/><text y="7" fill="#FAFAFA">7</text></g>
+            <g transform="translate(268,523)"><circle r="22" fill="#171722" stroke="#8B5CF6" stroke-width="3"/><text y="7" fill="#FAFAFA">8</text></g>
+            <g transform="translate(268,347)"><circle r="22" fill="#171722" stroke="#F59E0B" stroke-width="3"/><text y="7" fill="#FAFAFA">9</text></g>
+            <g transform="translate(372,204)"><circle r="24" fill="#F59E0B" stroke="#FAFAFA" stroke-width="3"/><text y="7" fill="#0B0B10">10</text></g>
+          </g>
+
+          <!-- Iconic Champion Gold Puri Jagannath Shikhara Crest -->
+          <g transform="translate(540, 560)">
+            <!-- Nilachakra & Flag -->
+            <circle cx="0" cy="-296" r="18" fill="none" stroke="#FAFAFA" stroke-width="4" />
+            <line x1="0" y1="-314" x2="0" y2="-278" stroke="#FAFAFA" stroke-width="3" />
+            <line x1="-18" y1="-296" x2="18" y2="-296" stroke="#FAFAFA" stroke-width="3" />
+            <path d="M18 -302 L74 -290 L18 -278 Z" fill="#8B5CF6" />
+            <!-- Kalasha & Amalaka -->
+            <ellipse cx="0" cy="-260" rx="28" ry="12" fill="url(#finGold)" />
+            <rect x="-20" y="-248" width="40" height="14" rx="4" fill="#B45309" />
+            <!-- Curvilinear Rekha Deula Tower -->
+            <path d="M-74 0 L-70 -114 Q-64 -202 -30 -238 L30 -238 Q64 -202 70 -114 L74 0 Z" fill="url(#finGold)" stroke="#FAFAFA" stroke-width="3" />
+            <line x1="-68" y1="-56" x2="68" y2="-56" stroke="#0B0B10" stroke-width="3" opacity="0.45" />
+            <line x1="-64" y1="-108" x2="64" y2="-108" stroke="#0B0B10" stroke-width="3" opacity="0.45" />
+            <line x1="-56" y1="-156" x2="56" y2="-156" stroke="#0B0B10" stroke-width="3" opacity="0.45" />
+            <line x1="-44" y1="-200" x2="44" y2="-200" stroke="#0B0B10" stroke-width="3" opacity="0.45" />
+            <!-- Side Pidha Deula -->
+            <path d="M-130 0 L-126 -64 L-80 -96 L-72 -64 L-72 0 Z" fill="#8B5CF6" stroke="#FAFAFA" stroke-width="2.5" opacity="0.92" />
+            <path d="M72 0 L72 -64 L80 -96 L126 -64 L130 0 Z" fill="#8B5CF6" stroke="#FAFAFA" stroke-width="2.5" opacity="0.92" />
+            <!-- Sanctum Arch -->
+            <path d="M-19 0 L-19 -46 Q0 -66 19 -46 L19 0 Z" fill="#0B0B10" stroke="#F59E0B" stroke-width="2.5" />
+            <!-- Base Plinth -->
+            <rect x="-152" y="0" width="304" height="18" rx="6" fill="#222233" stroke="#F59E0B" stroke-width="2.5" />
+          </g>
+
+          <!-- Dimension / Series Badge -->
+          <rect x="285" y="762" width="510" height="58" rx="29" fill="#171722" stroke="#F59E0B" stroke-width="2.5" />
+          <text x="540" y="800" text-anchor="middle" fill="#F59E0B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="2">PART 12 · MASTER REVISION</text>
+
+          <!-- Non-crossing Dashed Leader Lines (stop cleanly outside orbital nodes) -->
+          <line x1="215" y1="146" x2="295" y2="210" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" />
+          <circle cx="295" cy="210" r="8" fill="#F59E0B" />
+
+          <line x1="865" y1="146" x2="785" y2="210" stroke="#8B5CF6" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" />
+          <circle cx="785" cy="210" r="8" fill="#8B5CF6" />
+        </svg>
+      </div>
+
+      <!-- Callout Pills -->
+      <div class="callout-pill gold" style="left:48px; top:60px;">10 EXAM FACTS</div>
+      <div class="callout-pill cyan" style="right:48px; top:60px;">MASTER FINALE</div>
+    </div>
+
+    <!-- Scene 1 Key Hook Headline -->
+    <div class="hook-headline">
+      OPSC ASO &amp; Prelims mein <span class="hl-gold">Puri Mandir</span> se<br />
+      <span class="hl-violet">10 Rapid-Fire Facts</span> — 60s Master Revision!
+    </div>
+
+    <!-- 3-Column Finale Recap Strip -->
+    <div class="compare-grid preview-strip">
+      <div class="compare-card preview-card c1">
+        <div class="compare-badge">HISTORY</div>
+        <div class="compare-title">Origin &amp; Matha</div>
+        <div class="compare-desc">Ganga, Savara &amp; Rigveda</div>
+      </div>
+      <div class="compare-card preview-card c2">
+        <div class="compare-badge">RITUALS</div>
+        <div class="compare-title">Rath &amp; Prasad</div>
+        <div class="compare-desc">16/14/12w &amp; 752 hearths</div>
+      </div>
+      <div class="compare-card preview-card c3">
+        <div class="compare-badge">POLITY</div>
+        <div class="compare-title">Act &amp; Heritage</div>
+        <div class="compare-desc">1955 SJTA &amp; 75m corridor</div>
+      </div>
+    </div>
+
+    <!-- Roman Hinglish Caption (NO .dot-progress above captions, max 2 short lines) -->
+    <div class="caption-zone">
+      <div class="caption-v2">
+        <span class="word">Ye</span> <span class="word active">10</span> <span class="word active">facts</span> <span class="word">baar-baar</span><br />
+        <span class="word">exam</span> <span class="word">mein</span> <span class="word">pooche</span> <span class="word">jaate</span> <span class="word">hain!</span>
+      </div>
+    </div>
+
+    <!-- Palette Swatch Footer -->
+    <div class="palette-bar">
+      <div class="sw-chip" style="background:${p.bg || "#0B0B10"}"><span class="lbl">bg</span>${p.bg || "#0B0B10"}</div>
+      <div class="sw-chip" style="background:${p.surface || "#171722"}"><span class="lbl">surface</span>${p.surface || "#171722"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.primary || "#F59E0B"}"><span class="lbl">primary</span>${p.primary || "#F59E0B"}</div>
+      <div class="sw-chip" style="background:${p.secondary || "#8B5CF6"}"><span class="lbl">secondary</span>${p.secondary || "#8B5CF6"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.text || "#FAFAFA"}"><span class="lbl">text</span>${p.text || "#FAFAFA"}</div>
+      <div class="sw-chip dark-txt" style="background:${p.muted || "#94A3B8"}"><span class="lbl">muted</span>${p.muted || "#94A3B8"}</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
   const html = topic === "indian-monsoon"
     ? indianMonsoonHtml
     : topic === "himalayas-origin"
@@ -4037,6 +6137,18 @@ ${v2BaseCss}
                     ? puri05NabakalebaraHtml
                     : topic === "puri-06-rathyatra"
                       ? puri06RathyatraHtml
+                      : topic === "puri-07-mahaprasad"
+                        ? puri07MahaprasadHtml
+                        : topic === "puri-08-mysteries"
+                          ? puri08MysteriesHtml
+                          : topic === "puri-09-administration"
+                            ? puri09AdministrationHtml
+                            : topic === "puri-10-culture"
+                              ? puri10CultureHtml
+                              : topic === "puri-11-heritage"
+                                ? puri11HeritageHtml
+                                : topic === "puri-12-revision"
+                                  ? puri12RevisionHtml
               : `<!doctype html>
 <html>
 <head>

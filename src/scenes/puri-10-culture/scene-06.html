@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-10-culture — Scene 06</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="6" data-duration="9.84" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="450" stroke="#FCD34D" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.30"/>
+        <circle cx="540" cy="740" r="355" stroke="#EC4899" stroke-width="1.3" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC ART &amp; CULTURE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 235px; height: 1000px;">
+      <svg class="hero-svg" viewBox="0 0 1080 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lampHalo" cx="50%" cy="38%" r="45%">
+            <stop offset="0%" stop-color="#FCD34D" stop-opacity="0.45"/>
+            <stop offset="55%" stop-color="#EC4899" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#120A10" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Glowing night oil lamp aura -->
+        <circle cx="540" cy="390" r="340" fill="url(#lampHalo)"/>
+
+        <!-- Expanding golden devotional song waves -->
+        <g id="song-waves">
+          <circle cx="540" cy="480" r="190" stroke="#FCD34D" stroke-width="3" opacity="0.55" stroke-dasharray="12 10"/>
+          <circle cx="540" cy="480" r="260" stroke="#EC4899" stroke-width="2.5" opacity="0.40" stroke-dasharray="16 14"/>
+          <circle cx="540" cy="480" r="330" stroke="#FCD34D" stroke-width="2" opacity="0.25" stroke-dasharray="8 18"/>
+        </g>
+
+        <!-- Temple Oil Lamp (Diya) floating above Pothi -->
+        <g id="oil-lamp" transform="translate(540, 290)">
+          <path d="M-56 32 Q0 76 56 32 L38 14 Q0 28 -38 14 Z" fill="#FCD34D" stroke="#FDF2F8" stroke-width="3"/>
+          <path id="flame" d="M0 -68 C24 -32, 22 -4, 0 10 C-22 -4, -24 -32, 0 -68 Z" fill="#FCD34D"/>
+          <path d="M0 -42 C10 -22, 10 -6, 0 2 C-10 -6, -10 -22, 0 -42 Z" fill="#FDF2F8"/>
+        </g>
+
+        <!-- Illuminated Palm-Leaf Manuscript (Pothi) -->
+        <g id="pothi" transform="translate(540, 560)">
+          <rect x="-320" y="-110" width="640" height="220" rx="28" fill="#21121C" stroke="#FCD34D" stroke-width="5"/>
+          <rect x="-296" y="-86" width="592" height="172" rx="18" fill="#2E1927" stroke="#EC4899" stroke-width="3"/>
+          <!-- Binding thread circles -->
+          <circle cx="-160" cy="0" r="14" fill="#120A10" stroke="#FCD34D" stroke-width="3"/>
+          <circle cx="160" cy="0" r="14" fill="#120A10" stroke="#FCD34D" stroke-width="3"/>
+          <!-- Stylized Odia/Sanskrit script lines -->
+          <line x1="-115" y1="-44" x2="115" y2="-44" stroke="#FCD34D" stroke-width="6" stroke-linecap="round"/>
+          <line x1="-125" y1="-10" x2="125" y2="-10" stroke="#EC4899" stroke-width="5" stroke-linecap="round"/>
+          <line x1="-100" y1="24" x2="100" y2="24" stroke="#FDF2F8" stroke-width="4" stroke-linecap="round" opacity="0.82"/>
+          <line x1="-70" y1="54" x2="70" y2="54" stroke="#FCD34D" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+          <text x="0" y="164" text-anchor="middle" fill="#FCD34D" font-size="38" font-weight="800" letter-spacing="3">GITA GOVINDA</text>
+          <text x="0" y="206" text-anchor="middle" fill="#9CA3AF" font-size="28" font-weight="700">POET JAYADEVA · 12TH CENTURY</text>
+        </g>
+
+        <!-- Night Badge -->
+        <g id="night-pill" transform="translate(540, 868)">
+          <rect x="-240" y="-36" width="480" height="72" rx="36" fill="#21121C" stroke="#EC4899" stroke-width="3"/>
+          <text x="0" y="10" text-anchor="middle" fill="#FDF2F8" font-size="30" font-weight="800" letter-spacing="2">NIGHTLY BADASINGHARA</text>
+        </g>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M235 288 L385 450" stroke="#EC4899" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-left" cx="385" cy="450" r="8" fill="#EC4899"/>
+      <path id="ld-right" d="M845 288 L695 450" stroke="#FCD34D" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-right" cx="695" cy="450" r="8" fill="#FCD34D"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill coral" style="left: 44px; top: 204px;">12TH CENTURY</div>
+      <div id="co-right" class="callout-pill gold" style="right: 44px; top: 204px;">BADASINGHARA</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1285px;">
+      <span class="gold">JAYADEVA</span> • <span class="pink">SACRED NIGHT RECITAL</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Chautha hai 12th century ke Jayadeva ka Gita Govinda. Har raat Puri Mandir mein Badasinghara ritual ke dauran ise gaya jaata hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-10-scene-06", 9.84, function (tl, ctx) {
+      tl.from("#pothi", { scale: 0.82, opacity: 0, duration: 0.65, ease: "back.out(1.4)" }, 0.15);
+      tl.from("#oil-lamp", { y: -36, opacity: 0, duration: 0.55, ease: "back.out(1.5)" }, 0.35);
+      tl.from("#song-waves circle", { scale: 0.6, opacity: 0, transformOrigin: "center center", stagger: 0.18, duration: 0.8, ease: "power2.out" }, 0.55);
+      tl.from("#night-pill", { y: 26, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.2);
+      ctx.ambient.pulse(tl, "#flame", 9.84, 1.12, 1.4);
+      ctx.ambient.pulse(tl, "#song-waves", 9.84, 1.04, 3.2);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.3);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.55);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.35, 0.45);
+      tl.from("#dot-left", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 0.75);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.6, 0.45);
+      tl.from("#dot-right", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 1.0);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.0);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

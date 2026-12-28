@@ -1,0 +1,142 @@
+{
+  "topic": "puri-10-culture",
+  "title": "Jagannath Culture — Odissi, Pattachitra, Gotipua & Literary Legacy",
+  "series": "OPSC Puri Jagannath Temple Mini-Series (Part 10)",
+  "language": "hi-IN",
+  "pipeline": "v2",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "क्या आप जानते हैं कि ओडिसी डांस, पट्टचित्र कला, और जयदेव का गीत गोविंद — इन तीनों का सीधा जन्म या पुनर्जीवन पुरी जगन्नाथ मंदिर से जुड़ा है? सबसे पहले, ओडिसी शास्त्रीय नृत्य की महारी परंपरा। श्रीमंदिर के भीतर महारी नर्तकियां रोज़ सेवा करती थीं, और उनकी मुद्रा थी प्रसिद्ध त्रिभंग शैली। दूसरा है गोटीपुआ नृत्य — जहां छोटे लड़के लड़की बनकर चंदन यात्रा और रथ यात्रा में कलाबाज़ी करते हैं। यही आधुनिक ओडिसी की नींव है। ओपीएससी के लिए फर्क समझें — महारी मंदिर के भीतर की सेवा थी, जबकि गोटीपुआ आंगन और उत्सवों की लोक परंपरा। तीसरा है पट्टचित्र — पट्ट यानी कपड़ा, और चित्र यानी तस्वीर। रघुराजपुर के चित्रकार प्राकृतिक रंगों से जगन्नाथ और दशावतार की कथाएं इस कपड़े पर उकेरते हैं। चौथा है बारहवीं सदी के कवि जयदेव का गीत गोविंद। हर रात पुरी मंदिर में बड़सिंगार अनुष्ठान के दौरान इसे भक्ति से गाया जाता है। पांचवां है उड़िया साहित्य का महा-आंदोलन। सरला दास के उड़िया महाभारत और पंचसखा जगन्नाथ दास के भागवत ने जगन्नाथ चेतना को घर-घर पहुंचाया। यानी नृत्य, चित्रकला और साहित्य — पुरी मंदिर सिर्फ आस्था नहीं, बल्कि पूरी ओडिशा संस्कृति का जीवंत केंद्र है। अब आपका सवाल — पुरी मंदिर में रात को बड़सिंगार अनुष्ठान के दौरान कौन सा ग्रंथ गाया जाता है? ऑप्शन ए गीत गोविंद, या ऑप्शन बी अर्थशास्त्र? कमेंट करें।",
+  "text_caption": "Kya aap jaante hain ki Odissi dance, Pattachitra art, aur Jayadeva ka Gita Govinda — in teeno ka seedha janm ya revival Puri Jagannath Mandir se juda hai? Sabse pehle, Odissi classical dance ki Mahari tradition. Srimandir ke andar Maharis daily seva karti thi, aur unki posture thi iconic Tribhanga style. Doosra hai Gotipua tradition — jahan young boys girls ke roop mein Chandan Yatra aur Rath Yatra mein acrobatic dance karte hain. Yehi modern Odissi ka base hai. OPSC ke liye farq samjhein — Mahari temple ke andar ki seva thi, jabki Gotipua courtyard aur festivals ki public tradition. Teesra hai Pattachitra — Patta yaani cloth, aur Chitra yaani picture. Raghurajpur ke Chitrakaras natural colors se Jagannath aur Dasavatara themes paint karte hain. Chautha hai 12th century ke Jayadeva ka Gita Govinda. Har raat Puri Mandir mein Badasinghara ritual ke dauran ise gaya jaata hai. Paanchwa hai Odia literature ka revival. Sarala Das ke Odia Mahabharata aur Panchasakha Jagannath Das ke Bhagabata ne Jagannath consciousness ghar-ghar pahunchayi. Yaani dance, art aur literature — Puri Mandir sirf faith nahi, balki poore Odisha culture ka living center hai. Ab aapka sawal — Puri Mandir mein raat ko Badasinghara ritual ke dauran kaunsa granth gaaya jaata hai? A: Gita Govinda | B: Arthashastra. Comment karein.",
+  "palette": {
+    "bg": "#120A10",
+    "surface": "#21121C",
+    "primary": "#EC4899",
+    "secondary": "#FCD34D",
+    "text": "#FDF2F8",
+    "muted": "#9CA3AF"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "topicPill": "OPSC ART & CULTURE",
+      "heroMode": "image",
+      "heroAsset": "./assets/1.png",
+      "visualCue": "Deep Burgundy Velvet temple-art medallion featuring a glowing golden lotus aura, Odissi dancer silhouette in Tribhanga posture, Pattachitra brush & Gita Govinda palm-leaf manuscript icons, orbital rings, and ODISS & PATTACHITRA / GITA GOVINDA callout pills with non-crossing dashed leader lines",
+      "text_devanagari": "क्या आप जानते हैं कि ओडिसी डांस, पट्टचित्र कला, और जयदेव का गीत गोविंद — इन तीनों का सीधा जन्म या पुनर्जीवन पुरी जगन्नाथ मंदिर से जुड़ा है?",
+      "text_caption": "Kya aap jaante hain ki Odissi dance, Pattachitra art, aur Jayadeva ka Gita Govinda — in teeno ka seedha janm ya revival Puri Jagannath Mandir se juda hai?",
+      "callouts": [
+        { "label": "ODISSI & PATTACHITRA", "color": "coral", "from": [220, 290], "to": [425, 410] },
+        { "label": "GITA GOVINDA", "color": "gold", "from": [860, 295], "to": [650, 420] }
+      ]
+    },
+    {
+      "index": 2,
+      "topicPill": "OPSC ART & CULTURE",
+      "heroMode": "image",
+      "heroAsset": "./assets/2.png",
+      "visualCue": "Glowing Odissi Mahari dancer inside a Srimandir pillared sanctum arch highlighting the graceful three-bend Tribhanga posture (neck, waist, knee deflection lines) with warm lamp glow",
+      "text_devanagari": "सबसे पहले, ओडिसी शास्त्रीय नृत्य की महारी परंपरा। श्रीमंदिर के भीतर महारी नर्तकियां रोज़ सेवा करती थीं, और उनकी मुद्रा थी प्रसिद्ध त्रिभंग शैली।",
+      "text_caption": "Sabse pehle, Odissi classical dance ki Mahari tradition. Srimandir ke andar Maharis daily seva karti thi, aur unki posture thi iconic Tribhanga style.",
+      "callouts": [
+        { "label": "MAHARI SEVA", "color": "coral", "from": [225, 300], "to": [430, 435] },
+        { "label": "TRIBHANGA POSTURE", "color": "gold", "from": [855, 310], "to": [615, 480] }
+      ]
+    },
+    {
+      "index": 3,
+      "topicPill": "OPSC ART & CULTURE",
+      "heroMode": "image",
+      "heroAsset": "./assets/3.png",
+      "visualCue": "Dynamic Gotipua acrobatic bandha-nritya pose framed by Chandan Yatra lotus ripples and stylized Rath Yatra chariot wheel arcs in magenta and gold",
+      "text_devanagari": "दूसरा है गोटीपुआ नृत्य — जहां छोटे लड़के लड़की बनकर चंदन यात्रा और रथ यात्रा में कलाबाज़ी करते हैं। यही आधुनिक ओडिसी की नींव है।",
+      "text_caption": "Doosra hai Gotipua tradition — jahan young boys girls ke roop mein Chandan Yatra aur Rath Yatra mein acrobatic dance karte hain. Yehi modern Odissi ka base hai.",
+      "callouts": [
+        { "label": "ACROBATIC DANCE", "color": "coral", "from": [225, 300], "to": [440, 420] },
+        { "label": "ODISSI PRECURSOR", "color": "gold", "from": [855, 300], "to": [625, 460] }
+      ]
+    },
+    {
+      "index": 4,
+      "topicPill": "OPSC ART & CULTURE",
+      "heroMode": "svg",
+      "visualCue": "2-column .compare-grid / .compare-card contrasting Mahari Tradition (daily female temple seva inside Srimandir) vs Gotipua Tradition (boys performing acrobatic dance at Chandan Yatra & Rath Yatra)",
+      "text_devanagari": "ओपीएससी के लिए फर्क समझें — महारी मंदिर के भीतर की सेवा थी, जबकि गोटीपुआ आंगन और उत्सवों की लोक परंपरा।",
+      "text_caption": "OPSC ke liye farq samjhein — Mahari temple ke andar ki seva thi, jabki Gotipua courtyard aur festivals ki public tradition.",
+      "compareCards": [
+        {
+          "badge": "MAHARI TRADITION",
+          "title": "Inner Sanctum Seva",
+          "desc": "Temple women performing daily devotional dance inside Srimandir"
+        },
+        {
+          "badge": "GOTIPUA TRADITION",
+          "title": "Festival Acrobats",
+          "desc": "Young boys dressed as girls during Chandan & Rath Yatra"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "topicPill": "OPSC ART & CULTURE",
+      "heroMode": "image",
+      "heroAsset": "./assets/5.png",
+      "visualCue": "Ornate Pattachitra scroll canvas unrolling with intricate floral border, showing natural pigment bowls (conch white, hingula red, lamp black, yellow orpiment) and Jagannath/Dasavatara motif badge from Raghurajpur",
+      "text_devanagari": "तीसरा है पट्टचित्र — पट्ट यानी कपड़ा, और चित्र यानी तस्वीर। रघुराजपुर के चित्रकार प्राकृतिक रंगों से जगन्नाथ और दशावतार की कथाएं इस कपड़े पर उकेरते हैं।",
+      "text_caption": "Teesra hai Pattachitra — Patta yaani cloth, aur Chitra yaani picture. Raghurajpur ke Chitrakaras natural colors se Jagannath aur Dasavatara themes paint karte hain.",
+      "callouts": [
+        { "label": "PATTA = CLOTH", "color": "gold", "from": [225, 295], "to": [430, 420] },
+        { "label": "RAGHURAJPUR ART", "color": "coral", "from": [855, 305], "to": [640, 455] }
+      ]
+    },
+    {
+      "index": 6,
+      "topicPill": "OPSC ART & CULTURE",
+      "heroMode": "svg",
+      "visualCue": "Animated illuminated palm-leaf manuscript (Pothi) opening under a glowing Badasinghara night oil lamp with rising golden musical note waves symbolizing Jayadeva's 12th-century Gita Govinda",
+      "text_devanagari": "चौथा है बारहवीं सदी के कवि जयदेव का गीत गोविंद। हर रात पुरी मंदिर में बड़सिंगार अनुष्ठान के दौरान इसे भक्ति से गाया जाता है।",
+      "text_caption": "Chautha hai 12th century ke Jayadeva ka Gita Govinda. Har raat Puri Mandir mein Badasinghara ritual ke dauran ise gaya jaata hai.",
+      "callouts": [
+        { "label": "12TH CENTURY", "color": "coral", "from": [225, 300], "to": [430, 430] },
+        { "label": "BADASINGHARA", "color": "gold", "from": [855, 300], "to": [635, 445] }
+      ]
+    },
+    {
+      "index": 7,
+      "topicPill": "OPSC ART & CULTURE",
+      "heroMode": "svg",
+      "visualCue": "Stylized literary heritage flow diagram linking Sarala Das (Odia Mahabharata) and Panchasakhas / Jagannath Das (Odia Bhagabata) radiating outward across a minimal Odisha contour outline",
+      "text_devanagari": "पांचवां है उड़िया साहित्य का महा-आंदोलन। सरला दास के उड़िया महाभारत और पंचसखा जगन्नाथ दास के भागवत ने जगन्नाथ चेतना को घर-घर पहुंचाया।",
+      "text_caption": "Paanchwa hai Odia literature ka revival. Sarala Das ke Odia Mahabharata aur Panchasakha Jagannath Das ke Bhagabata ne Jagannath consciousness ghar-ghar pahunchayi.",
+      "callouts": [
+        { "label": "SARALA DAS", "color": "gold", "from": [225, 295], "to": [435, 420] },
+        { "label": "PANCHASAKHAS", "color": "coral", "from": [855, 300], "to": [640, 435] }
+      ]
+    },
+    {
+      "index": 8,
+      "topicPill": "OPSC ART & CULTURE",
+      "heroMode": "svg",
+      "visualCue": "Three interconnected glowing cultural pillar rings (Dance: Odissi & Gotipua | Art: Pattachitra | Literature: Gita Govinda & Odia Bhakti) converging onto a golden Puri temple emblem",
+      "text_devanagari": "यानी नृत्य, चित्रकला और साहित्य — पुरी मंदिर सिर्फ आस्था नहीं, बल्कि पूरी ओडिशा संस्कृति का जीवंत केंद्र है।",
+      "text_caption": "Yaani dance, art aur literature — Puri Mandir sirf faith nahi, balki poore Odisha culture ka living center hai.",
+      "callouts": [
+        { "label": "DANCE & ART", "color": "coral", "from": [225, 310], "to": [435, 445] },
+        { "label": "ODIA LITERATURE", "color": "gold", "from": [855, 310], "to": [645, 445] }
+      ]
+    },
+    {
+      "index": 9,
+      "topicPill": "OPSC ART & CULTURE",
+      "heroMode": "svg",
+      "visualCue": "Ending binary-choice CTA quiz card asking which sacred text is sung nightly during the Badasinghara ritual inside Puri temple: Gita Govinda (A) vs Arthashastra (B)",
+      "text_devanagari": "अब आपका सवाल — पुरी मंदिर में रात को बड़सिंगार अनुष्ठान के दौरान कौन सा ग्रंथ गाया जाता है? ऑप्शन ए गीत गोविंद, या ऑप्शन बी अर्थशास्त्र? कमेंट करें।",
+      "text_caption": "Ab aapka sawal — Puri Mandir mein raat ko Badasinghara ritual ke dauran kaunsa granth gaaya jaata hai? A: Gita Govinda | B: Arthashastra. Comment karein.",
+      "ctaBinary": {
+        "question": "Badasinghara ritual mein raat ko kaunsa granth gaaya jaata hai?",
+        "optionA": "Gita Govinda",
+        "optionB": "Arthashastra",
+        "hint": "COMMENT A YA B"
+      }
+    }
+  ]
+}

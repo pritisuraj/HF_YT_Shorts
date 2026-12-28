@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-10-culture — Scene 04</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="4" data-duration="7.70" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#EC4899" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="380" stroke="#FCD34D" stroke-width="1.2" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC ART &amp; CULTURE</span>
+    </div>
+
+    <div class="compare-grid topic-compare">
+      <div id="cmp-left" class="compare-card left">
+        <span class="compare-badge">MAHARI</span>
+        <div class="compare-media">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="120" r="90" fill="#120A10" stroke="#EC4899" stroke-width="4"/>
+            <!-- Temple sanctum arch + lamp -->
+            <path d="M68 176 V112 Q120 56 172 112 V176 Z" fill="#21121C" stroke="#EC4899" stroke-width="4"/>
+            <path d="M120 96 C132 114, 130 128, 120 134 C110 128, 108 114, 120 96 Z" fill="#FCD34D"/>
+            <rect x="92" y="140" width="56" height="12" rx="6" fill="#EC4899"/>
+          </svg>
+        </div>
+        <div class="compare-title">Temple Seva</div>
+        <div class="compare-desc">
+          Female dancers performing<br/>
+          daily inside Srimandir
+        </div>
+      </div>
+
+      <div id="cmp-right" class="compare-card right">
+        <span class="compare-badge">GOTIPUA</span>
+        <div class="compare-media">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="120" r="90" fill="#120A10" stroke="#FCD34D" stroke-width="4"/>
+            <!-- Acrobatic arch + chariot rays -->
+            <path d="M64 152 Q120 68 176 152" stroke="#FCD34D" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <circle cx="120" cy="96" r="16" fill="#EC4899"/>
+            <circle cx="72" cy="160" r="10" fill="#FDF2F8"/>
+            <circle cx="168" cy="160" r="10" fill="#FDF2F8"/>
+            <path d="M88 174 H152" stroke="#FCD34D" stroke-width="4" stroke-dasharray="6 6"/>
+          </svg>
+        </div>
+        <div class="compare-title">Festival Tradition</div>
+        <div class="compare-desc">
+          Boys dressed as girls in<br/>
+          Chandan &amp; Rath Yatra
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill coral" style="left: 44px; top: 204px;">OPSC EXAM FOCUS</div>
+      <div id="co-right" class="callout-pill gold" style="right: 44px; top: 204px;">KEY DIFFERENCE</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      <span class="pink">INNER SANCTUM</span> • <span class="gold">PUBLIC COURTYARD</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="OPSC ke liye farq samjhein — Mahari temple ke andar ki seva thi, jabki Gotipua courtyard aur festivals ki public tradition."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-10-scene-04", 7.70, function (tl, ctx) {
+      tl.from("#cmp-left", { x: -50, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.15);
+      tl.from("#cmp-right", { x: 50, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.95);
+      ctx.ambient.pulse(tl, "#cmp-left", 7.70, 1.02, 2.6);
+      ctx.ambient.pulse(tl, "#cmp-right", 7.70, 1.02, 3.0);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.25);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.55);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.5);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

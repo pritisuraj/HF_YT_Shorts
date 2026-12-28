@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-10-culture — Scene 03</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="3" data-duration="9.78" data-hero-mode="image">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#EC4899" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.32"/>
+        <circle cx="540" cy="740" r="370" stroke="#FCD34D" stroke-width="1.4" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC ART &amp; CULTURE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 205px; height: 1060px;">
+      <div class="hero-img-wrap">
+        <img class="hero-img" style="max-width: 960px; max-height: 1040px;" src="./assets/3.png" alt="Gotipua Tradition Acrobatic Dance" />
+      </div>
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="540" cy="490" r="220" fill="#21121C" stroke="#FCD34D" stroke-width="6"/>
+        <text x="540" y="504" text-anchor="middle" fill="#EC4899" font-size="38" font-weight="800">GOTIPUA</text>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M235 288 L375 430" stroke="#EC4899" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-left" cx="375" cy="430" r="8" fill="#EC4899"/>
+      <path id="ld-right" d="M845 288 L705 445" stroke="#FCD34D" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-right" cx="705" cy="445" r="8" fill="#FCD34D"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill coral" style="left: 44px; top: 204px;">ACROBATIC DANCE</div>
+      <div id="co-right" class="callout-pill gold" style="right: 44px; top: 204px;">ODISSI PRECURSOR</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1295px;">
+      <span class="pink">CHANDAN YATRA</span> • <span class="gold">RATH YATRA</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Doosra hai Gotipua tradition — jahan young boys girls ke roop mein Chandan Yatra aur Rath Yatra mein acrobatic dance karte hain. Yehi modern Odissi ka base hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-10-scene-03", 9.78, function (tl, ctx) {
+      tl.from(".hero-img-wrap", { scale: 0.88, opacity: 0, duration: 0.7, ease: "back.out(1.4)" }, 0);
+      tl.from("#co-left", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.35);
+      tl.from("#co-right", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.65);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.4, 0.45);
+      tl.from("#dot-left", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 0.8);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.7, 0.45);
+      tl.from("#dot-right", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 1.1);
+      tl.from("#sub-lbl", { y: 18, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.0);
+    }, { heroMode: "image", heroAsset: "./assets/3.png" });
+  </script>
+</body>
+</html>

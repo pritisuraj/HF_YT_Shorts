@@ -1,0 +1,70 @@
+{
+  "topic": "puri-10-culture",
+  "audio": "voice.wav",
+  "duration": 93.31,
+  "fps": 30,
+  "frames": 2799,
+  "generatedAt": "2026-12-28T12:00:17.384Z",
+  "alignment": {
+    "method": "whisper-text",
+    "model": "base",
+    "language": "hi",
+    "words": 231
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 11.22,
+      "duration": 11.22
+    },
+    {
+      "index": 2,
+      "start": 11.22,
+      "end": 21.32,
+      "duration": 10.1
+    },
+    {
+      "index": 3,
+      "start": 21.32,
+      "end": 31.1,
+      "duration": 9.78
+    },
+    {
+      "index": 4,
+      "start": 31.1,
+      "end": 38.8,
+      "duration": 7.7
+    },
+    {
+      "index": 5,
+      "start": 38.8,
+      "end": 50.28,
+      "duration": 11.48
+    },
+    {
+      "index": 6,
+      "start": 50.28,
+      "end": 60.12,
+      "duration": 9.84
+    },
+    {
+      "index": 7,
+      "start": 60.12,
+      "end": 71.96,
+      "duration": 11.84
+    },
+    {
+      "index": 8,
+      "start": 71.96,
+      "end": 81.9,
+      "duration": 9.94
+    },
+    {
+      "index": 9,
+      "start": 81.9,
+      "end": 93.31,
+      "duration": 11.41
+    }
+  ]
+}

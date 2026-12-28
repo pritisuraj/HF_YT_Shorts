@@ -34,7 +34,7 @@ if (!sync) {
 }
 
 const outDir = ensureDir(path.join(p.outDir, "check", topic));
-const browser = await puppeteer.launch({ headless: true });
+const browser = await puppeteer.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"] });
 try {
   for (const sc of sync.scenes) {
     const file = path.join(p.scenesDir, `scene-${String(sc.index).padStart(2, "0")}.html`);

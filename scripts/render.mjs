@@ -142,7 +142,7 @@ function fallbackSceneHtml(topicData, palette, sceneNo, sceneCount, plan) {
 async function renderFrames({ topicData, palette, plan, framesDir, totalFrames, resume = false }) {
   ensureDir(framesDir);
   const scenesDir = paths(topicData.topic).scenesDir;
-  const browser = await puppeteer.launch({ headless: true });
+  const browser = await puppeteer.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"] });
   let count = 0;
   let reused = 0;
   try {
@@ -191,7 +191,7 @@ async function encodeFrames(framesDir, outFile) {
 async function makeThumbnail({ topicData, videoFile, duration, outFile }) {
   const htmlFile = path.join(paths(topicData.topic).thumbnailsDir, `${topicData.topic}.html`);
   if (fs.existsSync(htmlFile)) {
-    const browser = await puppeteer.launch({ headless: true });
+    const browser = await puppeteer.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"] });
     try {
       const page = await browser.newPage();
       await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 1 });
@@ -322,7 +322,7 @@ try {
     }
 
     // Puppeteer smoke test: launch Chrome and screenshot one frame in memory.
-    const browser = await puppeteer.launch({ headless: true });
+    const browser = await puppeteer.launch({ headless: true, args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"] });
     try {
       const page = await browser.newPage();
       await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 1 });

@@ -1,0 +1,94 @@
+{
+  "topic": "puri-02-tribal-origins",
+  "audio": "Generated Audio December 28, 2026 - 3_17PM.wav",
+  "duration": 131.01,
+  "fps": 30,
+  "frames": 3930,
+  "generatedAt": "2026-12-28T10:01:54.323Z",
+  "alignment": {
+    "method": "whisper-text",
+    "model": "base",
+    "language": "hi",
+    "words": 362
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 7.66,
+      "duration": 7.66
+    },
+    {
+      "index": 2,
+      "start": 7.66,
+      "end": 14.56,
+      "duration": 6.9
+    },
+    {
+      "index": 3,
+      "start": 14.56,
+      "end": 27.14,
+      "duration": 12.58
+    },
+    {
+      "index": 4,
+      "start": 27.14,
+      "end": 36.96,
+      "duration": 9.82
+    },
+    {
+      "index": 5,
+      "start": 36.96,
+      "end": 48.68,
+      "duration": 11.72
+    },
+    {
+      "index": 6,
+      "start": 48.68,
+      "end": 59.5,
+      "duration": 10.82
+    },
+    {
+      "index": 7,
+      "start": 59.5,
+      "end": 68.72,
+      "duration": 9.22
+    },
+    {
+      "index": 8,
+      "start": 68.72,
+      "end": 78.66,
+      "duration": 9.94
+    },
+    {
+      "index": 9,
+      "start": 78.66,
+      "end": 92,
+      "duration": 13.34
+    },
+    {
+      "index": 10,
+      "start": 92,
+      "end": 99.14,
+      "duration": 7.14
+    },
+    {
+      "index": 11,
+      "start": 99.14,
+      "end": 111.2,
+      "duration": 12.06
+    },
+    {
+      "index": 12,
+      "start": 111.2,
+      "end": 120.7,
+      "duration": 9.5
+    },
+    {
+      "index": 13,
+      "start": 120.7,
+      "end": 131.01,
+      "duration": 10.31
+    }
+  ]
+}

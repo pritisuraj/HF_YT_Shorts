@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-02-tribal-origins — Scene 07</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="7" data-duration="9.22" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.34"/>
+        <circle cx="540" cy="740" r="370" stroke="#F59E0B" stroke-width="1.3" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC CULTURE</span>
+    </div>
+
+    <div class="hero-stage">
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Syncretism Layer Merging Into Core -->
+        <g id="vaishnava-orb">
+          <circle cx="540" cy="430" r="210" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-width="4.5"/>
+          <circle cx="540" cy="430" r="158" fill="#132024" stroke="#F59E0B" stroke-width="3" stroke-dasharray="9 9"/>
+          <!-- Sudarshana / Vishnu Chakra Motif -->
+          <circle cx="540" cy="430" r="78" fill="none" stroke="#F59E0B" stroke-width="5"/>
+          <circle cx="540" cy="430" r="24" fill="#38BDF8"/>
+          <line x1="540" y1="338" x2="540" y2="522" stroke="#F59E0B" stroke-width="4"/>
+          <line x1="448" y1="430" x2="632" y2="430" stroke="#F59E0B" stroke-width="4"/>
+          <line x1="475" y1="365" x2="605" y2="495" stroke="#F59E0B" stroke-width="3"/>
+          <line x1="605" y1="365" x2="475" y2="495" stroke="#F59E0B" stroke-width="3"/>
+        </g>
+
+        <g id="card-krishna">
+          <rect x="100" y="680" width="410" height="150" rx="28" fill="#132024" stroke="#38BDF8" stroke-width="3.5"/>
+          <text x="305" y="742" text-anchor="middle" fill="#38BDF8" font-size="31" font-weight="800">KRISHNA • VISHNU</text>
+          <text x="305" y="788" text-anchor="middle" fill="#CBD5E1" font-size="26">Avatar integration</text>
+        </g>
+
+        <g id="card-gita">
+          <rect x="570" y="680" width="410" height="150" rx="28" fill="#132024" stroke="#F59E0B" stroke-width="3.5"/>
+          <text x="775" y="742" text-anchor="middle" fill="#F59E0B" font-size="31" font-weight="800">GITA GOVINDA</text>
+          <text x="775" y="788" text-anchor="middle" fill="#CBD5E1" font-size="26">Jayadeva's nightly hymn</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill cyan" style="left: 44px; top: 214px;">VAISHNAVA LAYER</div>
+      <div id="co-right" class="callout-pill gold" style="right: 44px; top: 214px;">GITA GOVINDA</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      <span class="cyan">SYNCRETISM</span> • BHAKTI &amp; JAYADEVA
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Samay ke saath isme Vaishnava prabhav juda. Bhagwan ko Krishna-Vishnu avatar maana gaya, aur Jayadeva ka Gita Govinda mandir parampara mein shamil hua."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-02-scene-07", 9.22, function (tl, ctx) {
+      tl.from("#vaishnava-orb", { scale: 0.72, opacity: 0, duration: 0.65, ease: "back.out(1.5)", transformOrigin: "540px 430px" }, 0);
+      ctx.ambient.rotate(tl, "#vaishnava-orb", 9.22, 24);
+      tl.from("#card-krishna", { y: 36, opacity: 0, duration: 0.5, ease: "power2.out" }, 1.8);
+      tl.from("#card-gita", { y: 36, opacity: 0, duration: 0.5, ease: "power2.out" }, 4.2);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.25);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.45);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.7);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-02-tribal-origins — Scene 05</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="5" data-duration="11.72" data-hero-mode="image">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.38"/>
+        <circle cx="540" cy="740" r="375" stroke="#2DD4BF" stroke-width="1.2" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC CULTURE</span>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-img-wrap">
+        <img class="hero-img" src="./assets/5.png" alt="Jagannath, Balabhadra, Subhadra and Sudarshana wooden idols" />
+      </div>
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="190" y="340" width="160" height="320" rx="28" fill="#132024" stroke="#F1F5F9" stroke-width="5"/>
+        <rect x="390" y="380" width="140" height="280" rx="28" fill="#132024" stroke="#F59E0B" stroke-width="5"/>
+        <rect x="570" y="340" width="160" height="320" rx="28" fill="#132024" stroke="#2DD4BF" stroke-width="5"/>
+        <rect x="770" y="310" width="90" height="350" rx="22" fill="#132024" stroke="#FB923C" stroke-width="5"/>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M240 288 L410 440" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <path id="ld-right" d="M840 288 L670 440" stroke="#2DD4BF" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 214px;">WOODEN TRINITY</div>
+      <div id="co-right" class="callout-pill mint" style="right: 44px; top: 214px;">PURUSHOTTAMA</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      <span class="gold">4 VIGRAHAS</span> • TRIBAL WOOD-CARVING FORM
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Isi lakdi se bane adhure vigraha, Jagannath, Balabhadra, Subhadra aur Sudarshana. Yeh non-anthropomorphic Purushottama roop tribal wood-carving parampara ka seedha pramaan hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-02-scene-05", 11.72, function (tl, ctx) {
+      tl.from(".hero-img-wrap", { scale: 0.88, opacity: 0, duration: 0.7, ease: "back.out(1.4)" }, 0);
+      tl.from("#co-left", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.35);
+      tl.from("#co-right", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 3.8);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.4, 0.45);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 3.85, 0.45);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.7);
+    }, { heroMode: "image", heroAsset: "./assets/5.png" });
+  </script>
+</body>
+</html>

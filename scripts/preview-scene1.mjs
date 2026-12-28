@@ -2212,6 +2212,371 @@ ${v2BaseCss}
 </body>
 </html>`;
 
+  const buildSeededForestStars = (seed, count = 46) => {
+    let s = seed >>> 0;
+    const rand = () => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+    let out = "";
+    for (let i = 0; i < count; i++) {
+      const x = (rand() * 100).toFixed(2);
+      const y = (rand() * 100).toFixed(2);
+      const size = (2.0 + rand() * 4.0).toFixed(1);
+      const op = (0.18 + rand() * 0.56).toFixed(2);
+      const color = i % 4 === 0 ? "#2DD4BF" : i % 6 === 0 ? "#F59E0B" : "#F1F5F9";
+      out += `<div class="star-dot" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;opacity:${op};background:${color};box-shadow:0 0 ${(size * 2.6).toFixed(1)}px ${color};"></div>`;
+    }
+    return out;
+  };
+
+  const puri02TribalOriginsHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=${WIDTH}, height=${HEIGHT}" />
+  <title>v2 Preview — ${escapeHtml(topic)}</title>
+  <style>
+${v2BaseCss}
+  </style>
+  <style>
+    /* Override ONLY :root palette tokens for puri-02-tribal-origins */
+    :root {
+      --ground: ${p.bg || "#0B1215"};
+      --ground-inner: #102026;
+      --surface: ${p.surface || "#132024"};
+      --surface-hi: #1B2E34;
+      --border: rgba(45, 212, 191, 0.34);
+
+      --ink: ${p.text || "#F1F5F9"};
+      --muted: ${p.muted || "#94A3B8"};
+      --deep-ink: #070C0E;
+
+      --cyan: ${p.primary || "#2DD4BF"};
+      --coral: #FB923C;
+      --gold: ${p.secondary || "#F59E0B"};
+      --mint: ${p.primary || "#2DD4BF"};
+      --glow-warm: rgba(45, 212, 191, 0.22);
+      --glow-warm-soft: rgba(245, 158, 11, 0.11);
+      --glow-cool: rgba(45, 212, 191, 0.14);
+    }
+
+    .topbar-v2 {
+      top: 76px;
+    }
+    .topic-pill {
+      background: rgba(19, 32, 36, 0.94);
+      border: 2.5px solid rgba(45, 212, 191, 0.68);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(45, 212, 191, 0.18);
+      color: var(--ink);
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding: 18px 40px;
+    }
+    .topic-pill::before {
+      background: var(--mint);
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.95);
+    }
+
+    .hero-stage {
+      top: 175px;
+      height: 870px;
+    }
+    .hero-svg-fallback {
+      display: block !important;
+      width: 100%;
+      height: 100%;
+    }
+
+    .callout-pill {
+      font-size: 34px;
+      font-weight: 800;
+      padding: 16px 28px;
+      background: rgba(19, 32, 36, 0.94);
+    }
+    .callout-pill.mint {
+      border-color: rgba(45, 212, 191, 0.78);
+      color: #2DD4BF;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45), 0 0 22px rgba(45,212,191,0.18);
+    }
+    .callout-pill.gold {
+      border-color: rgba(245, 158, 11, 0.78);
+      color: #F59E0B;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45), 0 0 22px rgba(245,158,11,0.18);
+    }
+
+    .hook-headline {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      top: 1068px;
+      text-align: center;
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .hook-headline .hl-teal { color: var(--mint); }
+    .hook-headline .hl-amber { color: var(--gold); }
+
+    .compare-grid.preview-strip {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      top: 1198px;
+      bottom: auto;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .compare-card.preview-card {
+      background: rgba(19, 32, 36, 0.94);
+      padding: 24px 26px;
+      min-height: 0;
+      height: auto;
+      border-radius: 28px;
+      border-width: 2.5px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.48);
+      align-items: flex-start;
+      text-align: left;
+    }
+    .compare-card.left { border-color: rgba(45, 212, 191, 0.72); }
+    .compare-card.right { border-color: rgba(245, 158, 11, 0.72); }
+    .compare-card.left .compare-badge { background: rgba(45, 212, 191, 0.16); color: #2DD4BF; font-size: 24px; padding: 8px 16px; }
+    .compare-card.right .compare-badge { background: rgba(245, 158, 11, 0.16); color: #F59E0B; font-size: 24px; padding: 8px 16px; }
+    .compare-title { font-size: 38px; margin-top: 12px; color: var(--ink); line-height: 1.12; }
+    .compare-desc { font-size: 28px; margin-top: 8px; color: var(--muted); line-height: 1.28; }
+
+    /* NO .dot-progress bar above captions */
+    .caption-zone {
+      position: absolute;
+      left: 54px;
+      right: 54px;
+      bottom: 196px;
+      width: auto;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+    }
+    .caption-v2 {
+      font-size: 62px;
+      line-height: 1.18;
+      font-weight: 800;
+      text-align: center;
+      max-width: 972px;
+    }
+    .caption-v2 .word.active {
+      color: #FACC15;
+      text-shadow: 0 0 26px rgba(250, 204, 21, 0.72);
+    }
+
+    .palette-bar {
+      position: absolute;
+      z-index: 6;
+      left: 56px;
+      right: 56px;
+      bottom: 58px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .sw-chip {
+      flex: 1;
+      height: 70px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(241, 245, 249, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+    .sw-chip span.lbl {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.82;
+    }
+    .sw-chip.light-txt { color: #0B1215; text-shadow: none; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-scene="1" data-hero-mode="svg">
+    <!-- 1. Ambient Background Layer -->
+    <div class="sky"></div>
+    <div class="starfield">${buildSeededForestStars(2026, 48)}</div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="610" r="405" stroke="#2DD4BF" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.34"/>
+        <circle cx="540" cy="610" r="320" stroke="#F1F5F9" stroke-width="1.2" opacity="0.16"/>
+        <circle cx="540" cy="610" r="485" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="6 18" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <!-- 2. Clean Consistent Top Topic Pill -->
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC CULTURE</span>
+    </div>
+
+    <!-- 3. SVG Hero: 6-Tradition Concentric Venn Syncretism Diagram -->
+    <div class="hero-stage">
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 870" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="coreTealGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.48"/>
+            <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#0B1215" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="centerDisc" cx="45%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#1D333A"/>
+            <stop offset="100%" stop-color="#0B1215"/>
+          </radialGradient>
+          <filter id="tealGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="10" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Ambient Core Halo -->
+        <circle cx="540" cy="440" r="375" fill="url(#coreTealGlow)"/>
+
+        <!-- 6 Overlapping Syncretism Venn Circles (Centered around 540, 440) -->
+        <!-- 1. Tribal (Top) -->
+        <circle cx="540" cy="242" r="146" fill="#2DD4BF" fill-opacity="0.12" stroke="#2DD4BF" stroke-width="3.2"/>
+        <!-- 2. Vaishnava (Top Right) -->
+        <circle cx="712" cy="340" r="146" fill="#38BDF8" fill-opacity="0.10" stroke="#38BDF8" stroke-width="2.8"/>
+        <!-- 3. Shaiva (Bottom Right) -->
+        <circle cx="712" cy="540" r="146" fill="#94A3B8" fill-opacity="0.10" stroke="#94A3B8" stroke-width="2.8"/>
+        <!-- 4. Shakta (Bottom) -->
+        <circle cx="540" cy="638" r="146" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-width="3"/>
+        <!-- 5. Buddhist (Bottom Left) -->
+        <circle cx="368" cy="540" r="146" fill="#FB923C" fill-opacity="0.10" stroke="#FB923C" stroke-width="2.8"/>
+        <!-- 6. Jain (Top Left) -->
+        <circle cx="368" cy="340" r="146" fill="#F1F5F9" fill-opacity="0.08" stroke="#F1F5F9" stroke-width="2.6" stroke-dasharray="9 7"/>
+
+        <!-- Outer Orbit Labels (Centered cleanly inside each Venn ring) -->
+        <g font-family="Segoe UI, Arial, sans-serif" font-weight="800" text-anchor="middle">
+          <text x="540" y="198" fill="#2DD4BF" font-size="30" letter-spacing="0.08em">TRIBAL</text>
+          <text x="540" y="230" fill="#CBD5E1" font-size="22">Savara • Nilamadhaba</text>
+
+          <text x="748" y="314" fill="#38BDF8" font-size="27" letter-spacing="0.05em">VAISHNAVA</text>
+          <text x="748" y="346" fill="#CBD5E1" font-size="21">Gita Govinda</text>
+
+          <text x="748" y="556" fill="#F1F5F9" font-size="28" letter-spacing="0.05em">SHAIVA</text>
+          <text x="748" y="588" fill="#CBD5E1" font-size="21">Sankarshana</text>
+
+          <text x="540" y="676" fill="#F59E0B" font-size="30" letter-spacing="0.08em">SHAKTA</text>
+          <text x="540" y="708" fill="#CBD5E1" font-size="22">Vimala Peetha</text>
+
+          <text x="332" y="556" fill="#FB923C" font-size="27" letter-spacing="0.05em">BUDDHIST</text>
+          <text x="332" y="588" fill="#CBD5E1" font-size="21">Triratna</text>
+
+          <text x="332" y="314" fill="#F1F5F9" font-size="28" letter-spacing="0.06em">JAIN</text>
+          <text x="332" y="346" fill="#CBD5E1" font-size="21">Kaivalya</text>
+        </g>
+
+        <!-- Central Sanctum Core -->
+        <g filter="url(#tealGlow)">
+          <circle cx="540" cy="440" r="138" fill="url(#centerDisc)" stroke="#2DD4BF" stroke-width="5"/>
+          <circle cx="540" cy="440" r="122" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="7 7" opacity="0.88"/>
+        </g>
+
+        <!-- Iconic Stylized Jagannath Motif (Minimal Flat-Vector) -->
+        <g>
+          <!-- Head Base -->
+          <rect x="492" y="376" width="96" height="68" rx="22" fill="#0B1215" stroke="#2DD4BF" stroke-width="3"/>
+          <!-- Iconic Round Eyes -->
+          <circle cx="517" cy="406" r="15" fill="#F1F5F9"/>
+          <circle cx="517" cy="406" r="7.5" fill="#0B1215"/>
+          <circle cx="563" cy="406" r="15" fill="#F1F5F9"/>
+          <circle cx="563" cy="406" r="7.5" fill="#0B1215"/>
+          <!-- Sacred Tilak / Crescent -->
+          <path d="M532 382 L540 400 L548 382" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Sacred Smile -->
+          <path d="M519 428 Q540 442 561 428" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+        </g>
+
+        <!-- Center Label (Comfortably inside inner dashed ring) -->
+        <text x="540" y="482" text-anchor="middle" fill="#F1F5F9" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="0.08em">JAGANNATH</text>
+        <text x="540" y="510" text-anchor="middle" fill="#2DD4BF" font-family="Consolas, monospace" font-size="20" font-weight="700" letter-spacing="0.14em">SYNCRETISM</text>
+
+        <!-- Bottom Caption Subtitle -->
+        <text x="540" y="830" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="24" letter-spacing="0.12em">6 TRADITIONS • 1 SANCTUM • ODISHA</text>
+      </svg>
+    </div>
+
+    <!-- 4. Non-Crossing Dashed Leader Lines & Callout Pills -->
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M236 286 L432 316" stroke="#2DD4BF" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle cx="432" cy="316" r="8" fill="#2DD4BF"/>
+      <path d="M844 286 L648 316" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle cx="648" cy="316" r="8" fill="#F59E0B"/>
+    </svg>
+    <div class="callout-layer">
+      <div class="callout-pill mint" style="left: 44px; top: 212px;">TRIBAL ROOTS</div>
+      <div class="callout-pill gold" style="right: 44px; top: 212px;">6 TRADITIONS</div>
+    </div>
+
+    <!-- Hook Headline -->
+    <div class="hook-headline">
+      Puri ka sabse purana link kisi <span class="hl-amber">raja</span> se nahi,<br/>Odisha ki <span class="hl-teal">Savara tribe</span> se hai!
+    </div>
+
+    <!-- 5. Side-by-Side Comparison Card Preview -->
+    <div class="compare-grid preview-strip">
+      <div class="compare-card preview-card left">
+        <span class="compare-badge">TRIBAL ROOTS</span>
+        <div class="compare-title">Savara • Wood</div>
+        <div class="compare-desc">Nilamadhaba &amp; Daitapati continuity</div>
+      </div>
+      <div class="compare-card preview-card right">
+        <span class="compare-badge">CLASSICAL</span>
+        <div class="compare-title">6-Tradition Fusion</div>
+        <div class="compare-desc">Vaishnava, Shaiva, Shakta, Jain</div>
+      </div>
+    </div>
+
+    <!-- 6. Roman Hinglish Bottom Captions (NO .dot-progress bar, max 2 short lines) -->
+    <div class="caption-zone">
+      <div class="caption-v2">
+        <span class="word done">Puri</span>
+        <span class="word done">ke</span>
+        <span class="word done">Lord</span>
+        <span class="word active">Jagannath</span>
+        <span class="word">ka</span>
+        <span class="word">purana</span>
+        <span class="word">link</span>
+        <span class="word">tribe</span>
+        <span class="word">se</span>
+        <span class="word">hai?</span>
+      </div>
+    </div>
+
+    <!-- Palette Swatch Strip (Step A Review Only) -->
+    <div class="palette-bar">
+      <div class="sw-chip" style="background:${p.bg || "#0B1215"}"><span class="lbl">bg</span>${p.bg || "#0B1215"}</div>
+      <div class="sw-chip" style="background:${p.surface || "#132024"}"><span class="lbl">surface</span>${p.surface || "#132024"}</div>
+      <div class="sw-chip light-txt" style="background:${p.primary || "#2DD4BF"}"><span class="lbl">primary</span>${p.primary || "#2DD4BF"}</div>
+      <div class="sw-chip light-txt" style="background:${p.secondary || "#F59E0B"}"><span class="lbl">secondary</span>${p.secondary || "#F59E0B"}</div>
+      <div class="sw-chip light-txt" style="background:${p.text || "#F1F5F9"}"><span class="lbl">text</span>${p.text || "#F1F5F9"}</div>
+      <div class="sw-chip light-txt" style="background:${p.muted || "#94A3B8"}"><span class="lbl">muted</span>${p.muted || "#94A3B8"}</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
   const html = topic === "indian-monsoon"
     ? indianMonsoonHtml
     : topic === "himalayas-origin"
@@ -2224,7 +2589,9 @@ ${v2BaseCss}
           ? ragPreviewHtml
           : topic === "puri-01-history"
             ? puri01HistoryHtml
-            : `<!doctype html>
+            : topic === "puri-02-tribal-origins"
+              ? puri02TribalOriginsHtml
+              : `<!doctype html>
 <html>
 <head>
 <meta charset="utf-8" />

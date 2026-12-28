@@ -1,0 +1,70 @@
+{
+  "topic": "puri-08-mysteries",
+  "audio": "voice.wav",
+  "duration": 76.8,
+  "fps": 30,
+  "frames": 2304,
+  "generatedAt": "2026-12-28T11:45:31.966Z",
+  "alignment": {
+    "method": "whisper-text",
+    "model": "base",
+    "language": "hi",
+    "words": 217
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 8.7,
+      "duration": 8.7
+    },
+    {
+      "index": 2,
+      "start": 8.7,
+      "end": 19.6,
+      "duration": 10.9
+    },
+    {
+      "index": 3,
+      "start": 19.6,
+      "end": 28.76,
+      "duration": 9.16
+    },
+    {
+      "index": 4,
+      "start": 28.76,
+      "end": 38.12,
+      "duration": 9.36
+    },
+    {
+      "index": 5,
+      "start": 38.12,
+      "end": 45.94,
+      "duration": 7.82
+    },
+    {
+      "index": 6,
+      "start": 45.94,
+      "end": 55.68,
+      "duration": 9.74
+    },
+    {
+      "index": 7,
+      "start": 55.68,
+      "end": 61.84,
+      "duration": 6.16
+    },
+    {
+      "index": 8,
+      "start": 61.84,
+      "end": 66.96,
+      "duration": 5.12
+    },
+    {
+      "index": 9,
+      "start": 66.96,
+      "end": 76.8,
+      "duration": 9.84
+    }
+  ]
+}

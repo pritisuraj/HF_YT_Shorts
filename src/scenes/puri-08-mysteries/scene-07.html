@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-08-mysteries — Scene 07</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="7" data-duration="6.16" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#06B6D4" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="370" stroke="#F59E0B" stroke-width="1.4" opacity="0.2"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HERITAGE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 240px; height: 1000px;">
+      <svg class="hero-svg" viewBox="0 0 1080 1000" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <!-- Radar Airspace Rings -->
+        <g id="radar-rings">
+          <circle cx="540" cy="490" r="310" fill="#101C2B" fill-opacity="0.45" stroke="#06B6D4" stroke-width="3" stroke-dasharray="14 12"/>
+          <circle cx="540" cy="490" r="220" fill="#06B6D4" fill-opacity="0.08" stroke="#06B6D4" stroke-width="2.5"/>
+          <circle cx="540" cy="490" r="130" fill="#F59E0B" fill-opacity="0.1" stroke="#F59E0B" stroke-width="4" stroke-dasharray="10 8"/>
+          <line x1="230" y1="490" x2="850" y2="490" stroke="#06B6D4" stroke-opacity="0.25" stroke-width="2"/>
+          <line x1="540" y1="180" x2="540" y2="800" stroke="#06B6D4" stroke-opacity="0.25" stroke-width="2"/>
+        </g>
+
+        <!-- Center Nilachakra Marker -->
+        <g id="center-chakra">
+          <circle cx="540" cy="490" r="46" fill="#070D14" stroke="#F59E0B" stroke-width="6"/>
+          <circle cx="540" cy="490" r="12" fill="#F59E0B"/>
+          <!-- Diagonal Prohibited Bar -->
+          <line x1="485" y1="435" x2="595" y2="545" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+        </g>
+
+        <!-- Diverting Flight Path (TOP) -->
+        <g id="flight-arc">
+          <path id="fp" d="M135 280 Q540 85 945 280" stroke="#06B6D4" stroke-width="5" stroke-dasharray="14 10" fill="none" stroke-linecap="round"/>
+          <polygon points="945,280 916,258 925,286" fill="#06B6D4"/>
+          <text x="540" y="140" text-anchor="middle" fill="#06B6D4" font-size="26" font-weight="800" letter-spacing="1.2">DIVERTED FLIGHT ROUTE</text>
+        </g>
+
+        <!-- Diverting Bird Path (BOTTOM) -->
+        <g id="bird-arc">
+          <path id="bp" d="M155 710 Q540 885 925 710" stroke="#F59E0B" stroke-width="4.5" stroke-dasharray="10 10" fill="none" stroke-linecap="round"/>
+          <text x="540" y="845" text-anchor="middle" fill="#F59E0B" font-size="26" font-weight="800" letter-spacing="1.2">NO BIRDS PERCHING</text>
+        </g>
+
+        <text x="540" y="925" text-anchor="middle" fill="#F8FAFC" font-size="30" font-weight="800" letter-spacing="1.5">RESTRICTED TEMPLE AIRSPACE</text>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">NO BIRD PERCH</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 204px;">AIR-TRAFFIC RULE</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1295px;">
+      <span class="cyan">NO-FLY ZONE</span> • <span class="gold">PURI SRIMANDIR</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Nilachakra par birds nahi baithte, aur local air-traffic rules isse no-fly zone banate hain."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-08-scene-07", 6.16, function (tl, ctx) {
+      tl.from("#radar-rings", { scale: 0.78, opacity: 0, svgOrigin: "540 490", duration: 0.6, ease: "back.out(1.4)" }, 0.1);
+      tl.from("#center-chakra", { scale: 0, opacity: 0, svgOrigin: "540 490", duration: 0.45, ease: "back.out(1.7)" }, 0.4);
+      ctx.ambient.drawLine(tl, document.getElementById("bp"), 0.8, 1.0);
+      ctx.ambient.drawLine(tl, document.getElementById("fp"), 1.6, 1.1);
+      tl.to("#center-chakra", { scale: 1.08, svgOrigin: "540 490", duration: 1.2, repeat: 4, yoyo: true, ease: "sine.inOut" }, 1.0);
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.35);
+      tl.from("#co-right", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.6);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.8);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

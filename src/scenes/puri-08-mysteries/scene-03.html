@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-08-mysteries — Scene 03</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="3" data-duration="9.16" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="370" stroke="#06B6D4" stroke-width="1.4" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HERITAGE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 240px; height: 1000px;">
+      <svg class="hero-svg" viewBox="0 0 1080 1000" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <defs>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.9"/>
+            <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#070D14" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Peak Sun Overhead -->
+        <g id="peak-sun">
+          <circle cx="540" cy="175" r="120" fill="url(#sunGlow)"/>
+          <circle cx="540" cy="175" r="46" fill="#F59E0B" stroke="#FDE68A" stroke-width="4"/>
+          <text x="540" y="102" text-anchor="middle" fill="#FDE68A" font-size="28" font-weight="800" letter-spacing="1.5">PEAK DAYLIGHT SUN</text>
+        </g>
+
+        <!-- Solar Rays Falling Along Curvilinear Geometry -->
+        <g id="sun-rays">
+          <line id="r1" x1="500" y1="226" x2="388" y2="790" stroke="#FDE68A" stroke-width="3" stroke-dasharray="12 10" stroke-opacity="0.72"/>
+          <line id="r2" x1="540" y1="226" x2="540" y2="790" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="12 10" stroke-opacity="0.8"/>
+          <line id="r3" x1="580" y1="226" x2="692" y2="790" stroke="#FDE68A" stroke-width="3" stroke-dasharray="12 10" stroke-opacity="0.72"/>
+        </g>
+
+        <!-- Steep Curvilinear Rekha Deula Profile -->
+        <g id="rekha-dome">
+          <path d="M350 790 L388 730 Q405 565 462 415 Q490 340 522 325 L558 325 Q590 340 618 415 Q675 565 692 730 L730 790 Z"
+                fill="#101C2B" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M442 520 Q540 506 638 520" stroke="#06B6D4" stroke-opacity="0.45" stroke-width="2.5" fill="none"/>
+          <path d="M408 625 Q540 608 672 625" stroke="#06B6D4" stroke-opacity="0.4" stroke-width="2.5" fill="none"/>
+          <ellipse cx="540" cy="325" rx="38" ry="11" fill="#F59E0B" opacity="0.9"/>
+        </g>
+
+        <!-- Base Footprint Marker -->
+        <line x1="210" y1="790" x2="870" y2="790" stroke="#06B6D4" stroke-width="4" stroke-linecap="round"/>
+        <rect x="290" y="796" width="500" height="46" rx="14" fill="#101C2B" stroke="#06B6D4" stroke-width="2.5"/>
+        <text x="540" y="828" text-anchor="middle" fill="#06B6D4" font-size="24" font-weight="800" letter-spacing="1.2">SHADOW FALLS INSIDE BASE</text>
+
+        <!-- Yellow Circular Zoom-In Loupe Highlighting Curve -->
+        <g id="loupe-badge">
+          <circle cx="540" cy="385" r="82" stroke="#F59E0B" stroke-width="4" stroke-dasharray="12 10" fill="none"/>
+          <line x1="618" y1="358" x2="722" y2="296" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="8 8"/>
+          <rect x="716" y="246" width="300" height="84" rx="42" fill="#101C2B" stroke="#F59E0B" stroke-width="3.5"/>
+          <text x="866" y="298" text-anchor="middle" fill="#F59E0B" font-size="28" font-weight="800">STEEP CURVE!</text>
+        </g>
+
+        <text x="540" y="916" text-anchor="middle" fill="#F8FAFC" font-size="30" font-weight="800" letter-spacing="1.5">REKHA DEULA • SOLAR GEOMETRY</text>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">REKHA DEULA</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 204px;">SOLAR ANGLE</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1295px;">
+      <span class="gold">MYSTERY #2</span> • <span class="cyan">NO SHADOW EFFECT</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Doosra — peak daylight mein main dome ki shadow shayad hi dikhti hai. Wajah hai steep curvilinear Rekha Deula geometry aur solar angle."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-08-scene-03", 9.16, function (tl, ctx) {
+      tl.from("#rekha-dome", { y: 40, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 0.15);
+      tl.from("#peak-sun", { scale: 0.78, opacity: 0, svgOrigin: "540 175", duration: 0.6, ease: "back.out(1.5)" }, 0.3);
+      ctx.ambient.drawLine(tl, document.getElementById("r1"), 0.8, 0.9);
+      ctx.ambient.drawLine(tl, document.getElementById("r2"), 0.95, 0.9);
+      ctx.ambient.drawLine(tl, document.getElementById("r3"), 1.1, 0.9);
+      tl.from("#loupe-badge", { scale: 0.75, opacity: 0, svgOrigin: "540 385", duration: 0.5, ease: "back.out(1.6)" }, 3.2);
+      tl.to("#peak-sun", { scale: 1.05, svgOrigin: "540 175", duration: 1.4, repeat: 5, yoyo: true, ease: "sine.inOut" }, 1.0);
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.4);
+      tl.from("#co-right", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.65);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 2.2);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-08-mysteries — Scene 04</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="4" data-duration="9.36" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#06B6D4" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.3"/>
+        <circle cx="540" cy="740" r="370" stroke="#F59E0B" stroke-width="1.4" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HERITAGE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 240px; height: 1000px;">
+      <svg class="hero-svg" viewBox="0 0 1080 1000" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <!-- Bay of Bengal Ocean Waves (LEFT) -->
+        <g id="ocean-side">
+          <text x="235" y="295" text-anchor="middle" fill="#06B6D4" font-size="28" font-weight="800">BAY OF BENGAL</text>
+          <text x="235" y="330" text-anchor="middle" fill="#94A3B8" font-size="24" font-weight="700">LOUD WAVE ROAR</text>
+          <!-- Strong incoming sound waves -->
+          <path id="sw1" d="M120 450 Q170 390 220 450 T320 450 T420 450" stroke="#06B6D4" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path id="sw2" d="M120 535 Q170 465 220 535 T320 535 T420 535" stroke="#06B6D4" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <path id="sw3" d="M120 620 Q170 558 220 620 T320 620 T420 620" stroke="#06B6D4" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <!-- Reflected arcs off wall -->
+          <path d="M446 435 C418 480, 418 590, 446 635" stroke="#F59E0B" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+          <text x="235" y="710" text-anchor="middle" fill="#06B6D4" font-size="30" font-weight="800">HIGH dB</text>
+        </g>
+
+        <!-- Massive ~22 ft Meghanada Prachira Perimeter Wall (CENTER) -->
+        <g id="prachira-wall">
+          <rect x="470" y="280" width="140" height="490" rx="14" fill="#101C2B" stroke="#F59E0B" stroke-width="5"/>
+          <line x1="470" y1="360" x2="610" y2="360" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="2.5"/>
+          <line x1="470" y1="450" x2="610" y2="450" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="2.5"/>
+          <line x1="470" y1="540" x2="610" y2="540" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="2.5"/>
+          <!-- Singhadwara Arch -->
+          <path d="M500 770 L500 660 Q540 622 580 660 L580 770 Z" fill="#070D14" stroke="#F59E0B" stroke-width="4"/>
+          <text x="540" y="242" text-anchor="middle" fill="#F59E0B" font-size="28" font-weight="800">~22 FT WALL</text>
+          <text x="540" y="462" text-anchor="middle" fill="#F8FAFC" font-size="19" font-weight="800" transform="rotate(-90 540 462)">MEGHANADA PRACHIRA</text>
+        </g>
+
+        <!-- Quiet Courtyard (RIGHT) -->
+        <g id="quiet-side">
+          <text x="845" y="295" text-anchor="middle" fill="#F59E0B" font-size="28" font-weight="800">COURTYARD</text>
+          <text x="845" y="330" text-anchor="middle" fill="#94A3B8" font-size="24" font-weight="700">MUFFLED SILENCE</text>
+          <!-- Flat / tiny damped waves -->
+          <path id="qw1" d="M645 450 Q700 444 755 450 T865 450 T960 450" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.55"/>
+          <path id="qw2" d="M645 535 Q700 526 755 535 T865 535 T960 535" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.68"/>
+          <path id="qw3" d="M645 620 Q700 614 755 620 T865 620 T960 620" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.55"/>
+          <text x="845" y="710" text-anchor="middle" fill="#F59E0B" font-size="30" font-weight="800">LOW dB</text>
+        </g>
+
+        <!-- Ground Line -->
+        <line x1="100" y1="770" x2="980" y2="770" stroke="#06B6D4" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Step Label -->
+        <rect x="300" y="818" width="480" height="58" rx="29" fill="#101C2B" stroke="#06B6D4" stroke-width="2.5"/>
+        <text x="540" y="856" text-anchor="middle" fill="#F8FAFC" font-size="26" font-weight="800" letter-spacing="1.2">ACOUSTIC BARRIER EFFECT</text>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">SINGHADWARA</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 204px;">~22 FT WALL</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1295px;">
+      <span class="gold">MYSTERY #3</span> • <span class="cyan">SOUND SILENCE</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Teesra — Singhadwara paar karte hi samundar ki aawaz kam ho jati hai. 22 ft Meghanada Prachira wall acoustic barrier banti hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-08-scene-04", 9.36, function (tl, ctx) {
+      tl.from("#prachira-wall", { y: 50, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 0.15);
+      tl.from("#ocean-side", { x: -30, opacity: 0, duration: 0.5, ease: "power2.out" }, 0.4);
+      ctx.ambient.drawLine(tl, document.getElementById("sw1"), 0.8, 1.0);
+      ctx.ambient.drawLine(tl, document.getElementById("sw2"), 0.95, 1.0);
+      ctx.ambient.drawLine(tl, document.getElementById("sw3"), 1.1, 1.0);
+      tl.from("#quiet-side", { x: 30, opacity: 0, duration: 0.55, ease: "power2.out" }, 2.2);
+      ctx.ambient.pulse(tl, "#prachira-wall", 9.36, 1.015, 3.0);
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.4);
+      tl.from("#co-right", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.7);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 2.5);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

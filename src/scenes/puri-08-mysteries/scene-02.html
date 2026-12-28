@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-08-mysteries — Scene 02</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="2" data-duration="10.90" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#06B6D4" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.32"/>
+        <circle cx="540" cy="740" r="370" stroke="#F59E0B" stroke-width="1.4" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HERITAGE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 240px; height: 1000px;">
+      <svg class="hero-svg" viewBox="0 0 1080 1000" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <defs>
+          <radialGradient id="flagGlow" cx="50%" cy="32%" r="45%">
+            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.36"/>
+            <stop offset="100%" stop-color="#070D14" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="spireGrad" x1="420" y1="300" x2="660" y2="850" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E324B"/>
+            <stop offset="100%" stop-color="#0C1624"/>
+          </linearGradient>
+        </defs>
+
+        <circle cx="540" cy="300" r="280" fill="url(#flagGlow)"/>
+
+        <!-- Coastal Sea Breeze Arrows (LEFT -> RIGHT) -->
+        <g id="wind-arrows">
+          <path id="w1" d="M120 430 L390 430" stroke="#06B6D4" stroke-width="6" stroke-dasharray="16 12" stroke-linecap="round"/>
+          <path d="M366 410 L402 430 L366 450" stroke="#06B6D4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="w2" d="M110 515 L365 515" stroke="#06B6D4" stroke-width="5" stroke-dasharray="16 12" stroke-linecap="round" opacity="0.75"/>
+          <path d="M342 497 L376 515 L342 533" stroke="#06B6D4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+          <text x="120" y="398" fill="#06B6D4" font-size="28" font-weight="800" letter-spacing="1">SEA BREEZE →</text>
+        </g>
+
+        <!-- Spire Turbulence Eddy Swirls -->
+        <g id="eddy-group">
+          <path id="e1" d="M620 450 C695 430, 745 360, 690 300 C650 258, 595 290, 565 268" stroke="#06B6D4" stroke-width="4" stroke-dasharray="10 10" fill="none" stroke-linecap="round"/>
+          <text x="720" y="458" fill="#94A3B8" font-size="24" font-weight="800">SPIRE</text>
+          <text x="720" y="488" fill="#94A3B8" font-size="24" font-weight="800">TURBULENCE</text>
+        </g>
+
+        <!-- Rekha Deula Top Spire -->
+        <g id="spire-body">
+          <path d="M405 840 Q425 600 475 415 Q495 340 520 322 L560 322 Q585 340 605 415 Q655 600 675 840 Z"
+                fill="url(#spireGrad)" stroke="#F59E0B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M450 560 Q540 544 630 560" stroke="#06B6D4" stroke-opacity="0.38" stroke-width="2.5" fill="none"/>
+          <path d="M430 675 Q540 658 650 675" stroke="#06B6D4" stroke-opacity="0.32" stroke-width="2.5" fill="none"/>
+          <ellipse cx="540" cy="322" rx="46" ry="12" fill="#101C2B" stroke="#F59E0B" stroke-width="3"/>
+          <circle cx="540" cy="268" r="34" fill="#070D14" stroke="#F59E0B" stroke-width="5"/>
+          <circle cx="540" cy="268" r="9" fill="#F59E0B"/>
+        </g>
+
+        <!-- Flag waving OPPOSITE (RIGHT -> LEFT) -->
+        <g id="flag-group">
+          <line x1="540" y1="234" x2="540" y2="154" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+          <path id="sacred-flag" d="M540 160 Q435 128 310 176 Q418 202 540 202 Z"
+                fill="#F59E0B" stroke="#FDE68A" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M525 130 L340 130" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+          <path d="M366 112 L330 130 L366 148" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="540" y="102" text-anchor="middle" fill="#F59E0B" font-size="28" font-weight="800" letter-spacing="1.2">← OPPOSITE DIRECTION</text>
+        </g>
+
+        <text x="540" y="920" text-anchor="middle" fill="#F8FAFC" font-size="30" font-weight="800" letter-spacing="1.5">BAY OF BENGAL • COASTAL WIND DYNAMICS</text>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">PATITAPABANA BANA</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 204px;">WIND DYNAMICS</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1295px;">
+      <span class="gold">MYSTERY #1</span> • <span class="cyan">OPPOSITE FLAG</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Pehla — Patitapabana Bana hawa ke opposite lehrata dikhta hai. Faith ise chamatkar maanta hai, par coastal wind dynamics aur spire turbulence iska scientific reason hain."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-08-scene-02", 10.90, function (tl, ctx) {
+      tl.from("#spire-body", { y: 40, opacity: 0, duration: 0.6, ease: "back.out(1.4)" }, 0.1);
+      tl.from("#flag-group", { x: 30, opacity: 0, duration: 0.55, ease: "back.out(1.5)" }, 0.55);
+      tl.to("#sacred-flag", { scaleX: 1.06, skewY: 3, transformOrigin: "540px 180px", duration: 1.1, repeat: 8, yoyo: true, ease: "sine.inOut" }, 1.0);
+      ctx.ambient.drawLine(tl, document.getElementById("w1"), 1.2, 0.9);
+      ctx.ambient.drawLine(tl, document.getElementById("w2"), 1.5, 0.9);
+      ctx.ambient.drawLine(tl, document.getElementById("e1"), 4.2, 1.3);
+      tl.from("#co-left", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.35);
+      tl.from("#co-right", { y: -20, opacity: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.65);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 2.0);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

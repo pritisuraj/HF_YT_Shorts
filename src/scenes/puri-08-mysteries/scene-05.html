@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-08-mysteries — Scene 05</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="5" data-duration="7.82" data-hero-mode="image">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="10 16" opacity="0.34"/>
+        <circle cx="540" cy="740" r="375" stroke="#06B6D4" stroke-width="1.4" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC HERITAGE</span>
+    </div>
+
+    <div class="hero-stage" style="top: 215px; height: 1050px;">
+      <div class="hero-img-wrap">
+        <img class="hero-img" style="max-width: 940px; max-height: 1020px;" src="./assets/5.png" alt="20 ft Ashtadhatu Nilachakra 360 degree optics" />
+      </div>
+      <svg class="hero-svg hero-svg-fallback" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="540" cy="490" r="220" fill="#101C2B" stroke="#F59E0B" stroke-width="8"/>
+        <text x="540" y="504" text-anchor="middle" fill="#F59E0B" font-size="38" font-weight="800">NILACHAKRA</text>
+      </svg>
+    </div>
+
+    <svg id="leader-svg" class="leader-layer" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path id="ld-left" d="M235 288 L385 440" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-left" cx="385" cy="440" r="8" fill="#F59E0B"/>
+      <path id="ld-right" d="M845 288 L695 440" stroke="#06B6D4" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+      <circle id="dot-right" cx="695" cy="440" r="8" fill="#06B6D4"/>
+    </svg>
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">20 FT ASHTADHATU</div>
+      <div id="co-right" class="callout-pill cyan" style="right: 44px; top: 204px;">360° OPTICS</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1295px;">
+      <span class="gold">MYSTERY #4</span> • <span class="cyan">SYMMETRICAL NILACHAKRA</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Chautha — 20 ft Ashtadhatu Nilachakra Puri ke har kone se face karta lagta hai. Yeh symmetrical circular optics hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-08-scene-05", 7.82, function (tl, ctx) {
+      tl.from(".hero-img-wrap", { scale: 0.88, opacity: 0, duration: 0.7, ease: "back.out(1.4)" }, 0);
+      tl.from("#co-left", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.35);
+      tl.from("#co-right", { y: -24, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.6);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-left"), 0.4, 0.45);
+      tl.from("#dot-left", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 0.8);
+      ctx.ambient.drawLine(tl, document.getElementById("ld-right"), 0.65, 0.45);
+      tl.from("#dot-right", { scale: 0, transformOrigin: "center center", duration: 0.25 }, 1.05);
+      tl.from("#sub-lbl", { y: 18, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.2);
+    }, { heroMode: "image", heroAsset: "./assets/5.png" });
+  </script>
+</body>
+</html>

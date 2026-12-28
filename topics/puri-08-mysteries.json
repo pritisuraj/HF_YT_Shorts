@@ -1,0 +1,146 @@
+{
+  "topic": "puri-08-mysteries",
+  "title": "Srimandir Mysteries, Architecture Science & Unique Traditions",
+  "series": "OPSC Puri Jagannath Temple Mini-Series (Part 8)",
+  "language": "hi-IN",
+  "pipeline": "v2",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "क्या आप जानते हैं पुरी जगन्नाथ मंदिर के ऊपर कोई पक्षी या विमान क्यों नहीं उड़ता — और पांच ऐसे तथ्य हैं जो विज्ञान और आस्था दोनों को चौंका देते हैं? पहला — पतितपावन बाना हवा के उल्टी दिशा में लहराता दिखता है। आस्था इसे चमत्कार मानती है, पर तटीय पवन गतिशीलता और शिखर का वायु प्रवाह इसका वैज्ञानिक कारण हैं। दूसरा — तेज दोपहर में मुख्य गुंबद की परछाई शायद ही दिखती है। वजह है इसकी खड़ी घुमावदार रेखा देउला ज्यामिति और सूर्य का कोण। तीसरा — सिंहद्वार पार करते ही समुद्र की आवाज कम हो जाती है। बाईस फीट ऊंची मेघनाद प्राचीर दीवार ध्वनि अवरोधक बनती है। चौथा — बीस फीट का अष्टधातु नीलचक्र पुरी के हर कोने से आपकी ओर देखता लगता है। यह सममित वृत्ताकार प्रकाशिकी है। पांचवां — चुनारा सेवक अट्ठारह सौ साल से हर दिन दो सौ चौदह फीट नंगे पांव चढ़कर ध्वज बदलते हैं, बिना एक दिन छोड़े। नीलचक्र पर पक्षी नहीं बैठते, और स्थानीय हवाई नियम इसे नो-फ्लाई ज़ोन बनाते हैं। आस्था और कलिंग वास्तुकला विज्ञान — दोनों पहलू ओपीएससी में पूछे जाते हैं। मंदिर के किस द्वार को पार करते ही समुद्र की आवाज कम हो जाती है? ऑप्शन ए सिंहद्वार, या ऑप्शन बी हस्तिद्वार? कमेंट करें।",
+  "text_caption": "Kya aap jaante hain Puri Jagannath Mandir ke upar koi bird ya plane kyun nahi udta — aur 5 aise facts hain jo science aur faith dono ko shock karte hain? Pehla — Patitapabana Bana hawa ke opposite lehrata dikhta hai. Faith ise chamatkar maanta hai, par coastal wind dynamics aur spire turbulence iska scientific reason hain. Doosra — peak daylight mein main dome ki shadow shayad hi dikhti hai. Wajah hai steep curvilinear Rekha Deula geometry aur solar angle. Teesra — Singhadwara paar karte hi samundar ki aawaz kam ho jati hai. 22 ft Meghanada Prachira wall acoustic barrier banti hai. Chautha — 20 ft Ashtadhatu Nilachakra Puri ke har kone se face karta lagta hai. Yeh symmetrical circular optics hai. Paanchwa — Chunara servitors 1,800 saal se har din 214 ft barefoot chadhkar flag badalte hain, bina ek din miss kiye. Nilachakra par birds nahi baithte, aur local air-traffic rules isse no-fly zone banate hain. Belief aur Kalinga architecture science — dono angle OPSC mein puche jaate hain. Mandir ke kis gate ko paar karte hi samundar ki aawaz kam ho jati hai? A: Singhadwara | B: Hastidwara. Comment karein.",
+  "palette": {
+    "bg": "#070D14",
+    "surface": "#101C2B",
+    "primary": "#06B6D4",
+    "secondary": "#F59E0B",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "image",
+      "heroAsset": "./assets/1.png",
+      "visualCue": "Dramatic Deep Ocean Midnight silhouette of the 214 ft Puri Jagannath Temple spire with golden Nilachakra & cyan airflow arcs, concentric orbital rings, and NO-FLY ZONE / 5 MYSTERIES callout pills with non-crossing dashed leader lines",
+      "text_devanagari": "क्या आप जानते हैं पुरी जगन्नाथ मंदिर के ऊपर कोई पक्षी या विमान क्यों नहीं उड़ता — और पांच ऐसे तथ्य हैं जो विज्ञान और आस्था दोनों को चौंका देते हैं?",
+      "text_caption": "Kya aap jaante hain Puri Jagannath Mandir ke upar koi bird ya plane kyun nahi udta — aur 5 aise facts hain jo science aur faith dono ko shock karte hain?",
+      "callouts": [
+        { "label": "NO-FLY ZONE", "color": "cyan", "from": [220, 290], "to": [430, 390] },
+        { "label": "5 MYSTERIES", "color": "gold", "from": [860, 290], "to": [650, 440] }
+      ]
+    },
+    {
+      "index": 2,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Animated coastal wind diagram showing the Bay of Bengal sea breeze arrow flowing in one direction while the sacred Patitapabana Bana flag waves opposite due to spire turbulence & daily reversal dynamics",
+      "text_devanagari": "पहला — पतितपावन बाना हवा के उल्टी दिशा में लहराता दिखता है। आस्था इसे चमत्कार मानती है, पर तटीय पवन गतिशीलता और शिखर का वायु प्रवाह इसका वैज्ञानिक कारण हैं।",
+      "text_caption": "Pehla — Patitapabana Bana hawa ke opposite lehrata dikhta hai. Faith ise chamatkar maanta hai, par coastal wind dynamics aur spire turbulence iska scientific reason hain.",
+      "callouts": [
+        { "label": "PATITAPABANA BANA", "color": "gold", "from": [225, 295], "to": [460, 360] },
+        { "label": "SEA BREEZE DYNAMICS", "color": "cyan", "from": [855, 315], "to": [620, 490] }
+      ]
+    },
+    {
+      "index": 3,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Solar angle ray diagram above the steep curvilinear Rekha Deula shikhara showing overhead sunlight falling inside the stepped base footprint with minimal ground shadow during peak daylight",
+      "text_devanagari": "दूसरा — तेज दोपहर में मुख्य गुंबद की परछाई शायद ही दिखती है। वजह है इसकी खड़ी घुमावदार रेखा देउला ज्यामिति और सूर्य का कोण।",
+      "text_caption": "Doosra — peak daylight mein main dome ki shadow shayad hi dikhti hai. Wajah hai steep curvilinear Rekha Deula geometry aur solar angle.",
+      "loupe": {
+        "enabled": true,
+        "label": "Peak sun angle",
+        "target": [540, 310]
+      },
+      "callouts": [
+        { "label": "REKHA DEULA", "color": "gold", "from": [225, 310], "to": [445, 460] },
+        { "label": "SOLAR ANGLE", "color": "cyan", "from": [855, 300], "to": [615, 355] }
+      ]
+    },
+    {
+      "index": 4,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Acoustic cross-section diagram: Bay of Bengal cyan sound waves hitting the ~22 ft Meghanada Prachira perimeter wall at Singhadwara (Lion's Gate) and dropping sharply in amplitude inside the temple courtyard",
+      "text_devanagari": "तीसरा — सिंहद्वार पार करते ही समुद्र की आवाज कम हो जाती है। बाईस फीट ऊंची मेघनाद प्राचीर दीवार ध्वनि अवरोधक बनती है।",
+      "text_caption": "Teesra — Singhadwara paar karte hi samundar ki aawaz kam ho jati hai. 22 ft Meghanada Prachira wall acoustic barrier banti hai.",
+      "callouts": [
+        { "label": "SINGHADWARA", "color": "gold", "from": [235, 295], "to": [455, 510] },
+        { "label": "~22 FT WALL", "color": "cyan", "from": [845, 310], "to": [600, 440] }
+      ]
+    },
+    {
+      "index": 5,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "image",
+      "heroAsset": "./assets/5.png",
+      "visualCue": "Glowing 20 ft Ashtadhatu Nilachakra suspended inside concentric circular sightlines showing 360-degree symmetrical perspective from four viewing angles across Puri",
+      "text_devanagari": "चौथा — बीस फीट का अष्टधातु नीलचक्र पुरी के हर कोने से आपकी ओर देखता लगता है। यह सममित वृत्ताकार प्रकाशिकी है।",
+      "text_caption": "Chautha — 20 ft Ashtadhatu Nilachakra Puri ke har kone se face karta lagta hai. Yeh symmetrical circular optics hai.",
+      "callouts": [
+        { "label": "20 FT ASHTADHATU", "color": "gold", "from": [225, 290], "to": [430, 420] },
+        { "label": "360° OPTICS", "color": "cyan", "from": [855, 290], "to": [650, 420] }
+      ]
+    },
+    {
+      "index": 6,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "image",
+      "heroAsset": "./assets/6.png",
+      "visualCue": "Silhouette of a Chunara servitor climbing the towering 214 ft shikhara barefoot at dusk carrying a saffron flag, with animated vertical height scale and ~1,800-year continuity badge",
+      "text_devanagari": "पांचवां — चुनारा सेवक अट्ठारह सौ साल से हर दिन दो सौ चौदह फीट नंगे पांव चढ़कर ध्वज बदलते हैं, बिना एक दिन छोड़े।",
+      "text_caption": "Paanchwa — Chunara servitors 1,800 saal se har din 214 ft barefoot chadhkar flag badalte hain, bina ek din miss kiye.",
+      "callouts": [
+        { "label": "~214 FT CLIMB", "color": "gold", "from": [225, 300], "to": [465, 420] },
+        { "label": "~1,800 YRS DAILY", "color": "cyan", "from": [855, 300], "to": [625, 490] }
+      ]
+    },
+    {
+      "index": 7,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Top-down radar ring over the Nilachakra apex showing a clean prohibited airspace circle, subtle dashed flight diversion arc, and bird flight path curving away",
+      "text_devanagari": "नीलचक्र पर पक्षी नहीं बैठते, और स्थानीय हवाई नियम इसे नो-फ्लाई ज़ोन बनाते हैं।",
+      "text_caption": "Nilachakra par birds nahi baithte, aur local air-traffic rules isse no-fly zone banate hain.",
+      "callouts": [
+        { "label": "NO BIRD PERCH", "color": "gold", "from": [235, 300], "to": [445, 430] },
+        { "label": "AIR-TRAFFIC RULE", "color": "cyan", "from": [845, 300], "to": [635, 430] }
+      ]
+    },
+    {
+      "index": 8,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "2-column .compare-grid / .compare-card contrasting Sacred Belief/Faith vs Architectural & Acoustic Science for OPSC exam clarity",
+      "text_devanagari": "आस्था और कलिंग वास्तुकला विज्ञान — दोनों पहलू ओपीएससी में पूछे जाते हैं।",
+      "text_caption": "Belief aur Kalinga architecture science — dono angle OPSC mein puche jaate hain.",
+      "compareCards": [
+        {
+          "badge": "BELIEF / FAITH",
+          "title": "Sacred Miracle",
+          "desc": "Opposite flag, silent gate & 1,800-yr daily Chunara tradition"
+        },
+        {
+          "badge": "SCIENCE",
+          "title": "Kalinga Physics",
+          "desc": "Wind dynamics, Rekha Deula geometry, 22 ft wall & optics"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "topicPill": "OPSC HERITAGE",
+      "heroMode": "svg",
+      "visualCue": "Ending binary-choice CTA quiz card asking which temple gate muffles the roar of the Bay of Bengal waves: Singhadwara (A) vs Hastidwara (B)",
+      "text_devanagari": "मंदिर के किस द्वार को पार करते ही समुद्र की आवाज कम हो जाती है? ऑप्शन ए सिंहद्वार, या ऑप्शन बी हस्तिद्वार? कमेंट करें।",
+      "text_caption": "Mandir ke kis gate ko paar karte hi samundar ki aawaz kam ho jati hai? A: Singhadwara | B: Hastidwara. Comment karein.",
+      "ctaBinary": {
+        "question": "Kis gate ko paar karte hi samundar ki aawaz kam ho jati hai?",
+        "optionA": "Singhadwara",
+        "optionB": "Hastidwara",
+        "hint": "COMMENT A YA B"
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-09-administration — Scene 07</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="7" data-duration="9.10" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#10B981" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="380" stroke="#EAB308" stroke-width="1.2" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC POLITY</span>
+    </div>
+
+    <div class="compare-grid topic-compare">
+      <div id="cmp-left" class="compare-card left">
+        <span class="compare-badge">TRADITIONAL ROLES</span>
+        <div class="compare-media">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="120" r="90" fill="#09100E" stroke="#EAB308" stroke-width="4"/>
+            <rect x="82" y="72" width="76" height="96" rx="12" fill="#121E1B" stroke="#EAB308" stroke-width="4"/>
+            <line x1="98" y1="100" x2="142" y2="100" stroke="#EAB308" stroke-width="4" stroke-linecap="round"/>
+            <line x1="98" y1="122" x2="142" y2="122" stroke="#F0FDF4" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="98" y1="144" x2="132" y2="144" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="compare-title">Chhatisa Nijoga</div>
+        <div class="compare-desc">
+          100+ hereditary servitors<br/>
+          guided by Swatwalipi
+        </div>
+      </div>
+
+      <div id="cmp-right" class="compare-card right">
+        <span class="compare-badge">MODERN SJTA ACT</span>
+        <div class="compare-media">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="120" r="90" fill="#09100E" stroke="#10B981" stroke-width="4"/>
+            <path d="M120 56 L172 78 L172 126 C172 158 148 180 120 192 C92 180 68 158 68 126 L68 78 Z" fill="#121E1B" stroke="#10B981" stroke-width="4"/>
+            <path d="M100 122 L114 136 L142 106" stroke="#EAB308" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="compare-title">1955 Statute</div>
+        <div class="compare-desc">
+          Statutory transparency led<br/>
+          by IAS Chief Administrator
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">OPSC EXAM ANGLE</div>
+      <div id="co-right" class="callout-pill mint" style="right: 44px; top: 204px;">TRADITION VS LAW</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      <span class="gold">PARAMPARA</span> • <span class="mint">MODERN GOVERNANCE</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Yaani ek taraf sadiyon purani sevayat parampara hai, to doosri taraf modern legal governance — dono ka balance hi Srimandir ki taakat hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-09-scene-07", 9.10, function (tl, ctx) {
+      tl.from("#cmp-left", { x: -50, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.15);
+      tl.from("#cmp-right", { x: 50, opacity: 0, duration: 0.5, ease: "back.out(1.4)" }, 1.1);
+      ctx.ambient.pulse(tl, "#cmp-left", 9.10, 1.02, 2.8);
+      ctx.ambient.pulse(tl, "#cmp-right", 9.10, 1.02, 3.2);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.25);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.55);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.7);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "topic": "puri-09-administration",
+  "audio": "voice.wav",
+  "duration": 83.53,
+  "fps": 30,
+  "frames": 2506,
+  "generatedAt": "2026-12-28T11:53:36.727Z",
+  "alignment": {
+    "method": "whisper-text",
+    "model": "base",
+    "language": "hi",
+    "words": 237
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 9.52,
+      "duration": 9.52
+    },
+    {
+      "index": 2,
+      "start": 9.52,
+      "end": 18.02,
+      "duration": 8.5
+    },
+    {
+      "index": 3,
+      "start": 18.02,
+      "end": 27.72,
+      "duration": 9.7
+    },
+    {
+      "index": 4,
+      "start": 27.72,
+      "end": 36.04,
+      "duration": 8.32
+    },
+    {
+      "index": 5,
+      "start": 36.04,
+      "end": 45.08,
+      "duration": 9.04
+    },
+    {
+      "index": 6,
+      "start": 45.08,
+      "end": 56.98,
+      "duration": 11.9
+    },
+    {
+      "index": 7,
+      "start": 56.98,
+      "end": 66.08,
+      "duration": 9.1
+    },
+    {
+      "index": 8,
+      "start": 66.08,
+      "end": 74.14,
+      "duration": 8.06
+    },
+    {
+      "index": 9,
+      "start": 74.14,
+      "end": 83.53,
+      "duration": 9.39
+    }
+  ]
+}

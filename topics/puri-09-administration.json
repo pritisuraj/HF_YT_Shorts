@@ -1,0 +1,147 @@
+{
+  "topic": "puri-09-administration",
+  "title": "Temple Administration, Chhatisa Nijoga & Shri Jagannath Temple Act 1955",
+  "series": "OPSC Puri Jagannath Temple Mini-Series (Part 9)",
+  "language": "hi-IN",
+  "pipeline": "v2",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "क्या आप जानते हैं पुरी जगन्नाथ मंदिर सिर्फ एक धार्मिक स्थल नहीं — बल्कि इसका शासन एक मिनी संविधान और उन्नीस सौ पचपन के कानून से चलता है? सबसे ऊपर होते हैं पुरी के गजपति महाराजा — आद्य सेवक यानी प्रथम सेवक, और मंदिर प्रबंध समिति के स्थायी अध्यक्ष। मंदिर की दैनिक सेवाएं छत्तीस निजोग द्वारा चलती हैं — पारंपरिक रूप से छत्तीस, पर आज सौ से अधिक सेवक श्रेणियां हैं, जिनका बंटवारा स्वत्वलिपि से होता है। इनमें दैतापति जनजातीय परंपरा के अनुष्ठान और रथ यात्रा संभालते हैं, जबकि पुस्पलाक देवता का श्रृंगार और वस्त्र सेवा करते हैं। सुआर और महासुआर रसोईघर तथा महाप्रभु का महाप्रसाद बनाते हैं। वहीं प्रतिहारी द्वार सुरक्षा और भक्तों की भीड़ का क्रम संभालते हैं। पारदर्शी प्रशासन के लिए ओडिशा विधानसभा ने श्री जगन्नाथ मंदिर अधिनियम उन्नीस सौ पचपन बनाया। इसके तहत एसजेटीए का गठन हुआ, जिसके मुख्य प्रशासक एक आईएएस अधिकारी होते हैं। यानी एक तरफ सदियों पुरानी सेवक परंपरा है, तो दूसरी तरफ आधुनिक कानूनी प्रशासन — दोनों का संतुलन ही श्रीमंदिर की ताकत है। आधुनिक संरक्षण के लिए श्रीमंदिर परिक्रमा परियोजना बनाई गई, ताकि मंदिर की विरासत सुरक्षित रहे और श्रद्धालुओं को बेहतर सुविधाएं मिलें। ओपीएससी सवाल — पुरी मंदिर प्रबंध समिति के स्थायी अध्यक्ष कौन होते हैं? ऑप्शन ए गजपति महाराजा, या ऑप्शन बी मुख्यमंत्री? कमेंट करें।",
+  "text_caption": "Kya aap jaante hain Puri Jagannath Mandir sirf ek dharmik sthal nahi — balki iska governance ek mini-constitution aur 1955 ke kanoon se chalta hai? Sabse upar hote hain Puri ke Gajapati Maharaja — Adya Sevaka yaani First Servitor, aur Managing Committee ke permanent Chairman. Mandir ki daily rituals Chhatisa Nijoga se chalte hain — traditionally 36, par aaj 100 se zyada servitor categories hain, jinka division Swatwalipi se hota hai. Inmein Daitapatis tribal-lineage rituals aur Rath Yatra sambhalte hain, jabki Puspalakas deity dressing aur shringar seva karte hain. Suaras aur Mahasuaras kitchen aur Mahaprasad banate hain. Wahin Pratiharis gatekeeping aur crowd order sambhalte hain. Transparent administration ke liye Odisha Legislature ne Shri Jagannath Temple Act 1955 banaya. Iske tahat SJTA bana, jiske Chief Administrator ek IAS officer hote hain. Yaani ek taraf sadiyon purani sevayat parampara hai, to doosri taraf modern legal governance — dono ka balance hi Srimandir ki taakat hai. Modern conservation ke liye Srimandir Heritage Corridor yaani Parikrama Project banaya gaya, taaki virasat surakshit rahe aur pilgrims ko better facilities milein. OPSC sawal — Puri Mandir ke Managing Committee ke permanent Chairman kaun hote hain? A: Gajapati Maharaja | B: Chief Minister. Comment karein.",
+  "palette": {
+    "bg": "#09100E",
+    "surface": "#121E1B",
+    "primary": "#10B981",
+    "secondary": "#EAB308",
+    "text": "#F0FDF4",
+    "muted": "#94A3B8"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "topicPill": "OPSC POLITY",
+      "heroMode": "image",
+      "heroAsset": "./assets/1.png",
+      "visualCue": "Deep Forest Charcoal silhouette of Srimandir spire encircled by an emerald governance crest and sovereign gold seal, concentric orbital rings, and 1955 ACT / MINI-CONSTITUTION callout pills with non-crossing dashed leader lines",
+      "text_devanagari": "क्या आप जानते हैं पुरी जगन्नाथ मंदिर सिर्फ एक धार्मिक स्थल नहीं — बल्कि इसका शासन एक मिनी संविधान और उन्नीस सौ पचपन के कानून से चलता है?",
+      "text_caption": "Kya aap jaante hain Puri Jagannath Mandir sirf ek dharmik sthal nahi — balki iska governance ek mini-constitution aur 1955 ke kanoon se chalta hai?",
+      "callouts": [
+        { "label": "1955 ACT", "color": "mint", "from": [220, 290], "to": [430, 390] },
+        { "label": "MINI-CONSTITUTION", "color": "gold", "from": [855, 290], "to": [650, 440] }
+      ]
+    },
+    {
+      "index": 2,
+      "topicPill": "OPSC POLITY",
+      "heroMode": "image",
+      "heroAsset": "./assets/2.png",
+      "visualCue": "Regal sovereign gold crown and ceremonial royal seal emblem representing the Gajapati Maharaja of Puri as Adya Sevaka (First Servitor) and permanent Chairman of the Managing Committee",
+      "text_devanagari": "सबसे ऊपर होते हैं पुरी के गजपति महाराजा — आद्य सेवक यानी प्रथम सेवक, और मंदिर प्रबंध समिति के स्थायी अध्यक्ष।",
+      "text_caption": "Sabse upar hote hain Puri ke Gajapati Maharaja — Adya Sevaka yaani First Servitor, aur Managing Committee ke permanent Chairman.",
+      "callouts": [
+        { "label": "ADYA SEVAKA", "color": "gold", "from": [225, 295], "to": [455, 390] },
+        { "label": "PERMANENT CHAIRMAN", "color": "mint", "from": [855, 305], "to": [625, 460] }
+      ]
+    },
+    {
+      "index": 3,
+      "topicPill": "OPSC POLITY",
+      "heroMode": "svg",
+      "visualCue": "Concentric radial guild diagram showing Chhatisa Nijoga expanding from 36 traditional rings to 100+ servitor categories anchored by a golden Swatwalipi (Record of Rights) scroll with zoom loupe",
+      "text_devanagari": "मंदिर की दैनिक सेवाएं छत्तीस निजोग द्वारा चलती हैं — पारंपरिक रूप से छत्तीस, पर आज सौ से अधिक सेवक श्रेणियां हैं, जिनका बंटवारा स्वत्वलिपि से होता है।",
+      "text_caption": "Mandir ki daily rituals Chhatisa Nijoga se chalte hain — traditionally 36, par aaj 100 se zyada servitor categories hain, jinka division Swatwalipi se hota hai.",
+      "loupe": {
+        "enabled": true,
+        "label": "Swatwalipi",
+        "target": [540, 450]
+      },
+      "callouts": [
+        { "label": "36 → 100+ NIJOGAS", "color": "mint", "from": [225, 300], "to": [440, 430] },
+        { "label": "RECORD OF RIGHTS", "color": "gold", "from": [855, 300], "to": [640, 430] }
+      ]
+    },
+    {
+      "index": 4,
+      "topicPill": "OPSC POLITY",
+      "heroMode": "image",
+      "heroAsset": "./assets/4.png",
+      "visualCue": "Twin illustrated servitor role cards: Daitapatis (tribal-lineage rituals & Rath Yatra) and Puspalakas (deity dressing & floral adornment) inside glowing emerald and gold frames",
+      "text_devanagari": "इनमें दैतापति जनजातीय परंपरा के अनुष्ठान और रथ यात्रा संभालते हैं, जबकि पुस्पलाक देवता का श्रृंगार और वस्त्र सेवा करते हैं।",
+      "text_caption": "Inmein Daitapatis tribal-lineage rituals aur Rath Yatra sambhalte hain, jabki Puspalakas deity dressing aur shringar seva karte hain.",
+      "callouts": [
+        { "label": "DAITAPATIS", "color": "gold", "from": [225, 295], "to": [400, 450] },
+        { "label": "PUSPALAKAS", "color": "mint", "from": [855, 295], "to": [680, 450] }
+      ]
+    },
+    {
+      "index": 5,
+      "topicPill": "OPSC POLITY",
+      "heroMode": "svg",
+      "visualCue": "Clean twin flat-vector emblems: golden stacked earthen Kudua pots for Suaras/Mahasuaras (kitchen & Mahaprasad) and emerald-gold temple gate shield for Pratiharis (gatekeeping & crowd order)",
+      "text_devanagari": "सुआर और महासुआर रसोईघर तथा महाप्रभु का महाप्रसाद बनाते हैं। वहीं प्रतिहारी द्वार सुरक्षा और भक्तों की भीड़ का क्रम संभालते हैं।",
+      "text_caption": "Suaras aur Mahasuaras kitchen aur Mahaprasad banate hain. Wahin Pratiharis gatekeeping aur crowd order sambhalte hain.",
+      "callouts": [
+        { "label": "SUARAS / MAHASUARAS", "color": "gold", "from": [230, 300], "to": [395, 455] },
+        { "label": "PRATIHARIS", "color": "mint", "from": [850, 300], "to": [685, 455] }
+      ]
+    },
+    {
+      "index": 6,
+      "topicPill": "OPSC POLITY",
+      "heroMode": "svg",
+      "visualCue": "Animated legislative org-flow diagram: Odisha Legislature → Shri Jagannath Temple Act 1955 (gold seal) → SJTA (Shree Jagannath Temple Administration) → Chief Administrator (IAS officer)",
+      "text_devanagari": "पारदर्शी प्रशासन के लिए ओडिशा विधानसभा ने श्री जगन्नाथ मंदिर अधिनियम उन्नीस सौ पचपन बनाया। इसके तहत एसजेटीए का गठन हुआ, जिसके मुख्य प्रशासक एक आईएएस अधिकारी होते हैं।",
+      "text_caption": "Transparent administration ke liye Odisha Legislature ne Shri Jagannath Temple Act 1955 banaya. Iske tahat SJTA bana, jiske Chief Administrator ek IAS officer hote hain.",
+      "callouts": [
+        { "label": "TEMPLE ACT 1955", "color": "gold", "from": [230, 295], "to": [445, 385] },
+        { "label": "IAS CHIEF ADMIN", "color": "mint", "from": [850, 320], "to": [625, 520] }
+      ]
+    },
+    {
+      "index": 7,
+      "topicPill": "OPSC POLITY",
+      "heroMode": "svg",
+      "visualCue": "2-column .compare-grid / .compare-card contrasting Traditional Sevayat Roles (Chhatisa Nijoga & Swatwalipi) vs Modern SJTA Act (1955 Act & IAS Chief Administrator)",
+      "text_devanagari": "यानी एक तरफ सदियों पुरानी सेवक परंपरा है, तो दूसरी तरफ आधुनिक कानूनी प्रशासन — दोनों का संतुलन ही श्रीमंदिर की ताकत है।",
+      "text_caption": "Yaani ek taraf sadiyon purani sevayat parampara hai, to doosri taraf modern legal governance — dono ka balance hi Srimandir ki taakat hai.",
+      "compareCards": [
+        {
+          "badge": "TRADITIONAL ROLES",
+          "title": "Chhatisa Nijoga",
+          "desc": "100+ hereditary servitor groups guided by Swatwalipi"
+        },
+        {
+          "badge": "MODERN SJTA ACT",
+          "title": "1955 Statute",
+          "desc": "Statutory transparency led by IAS Chief Administrator"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "topicPill": "OPSC POLITY",
+      "heroMode": "image",
+      "heroAsset": "./assets/8.png",
+      "visualCue": "Top-down emerald-and-gold architectural ring of the Srimandir Heritage Corridor (Parikrama Project) framing Meghanada Prachira with conservation zone and pilgrim infrastructure markers",
+      "text_devanagari": "आधुनिक संरक्षण के लिए श्रीमंदिर परिक्रमा परियोजना बनाई गई, ताकि मंदिर की विरासत सुरक्षित रहे और श्रद्धालुओं को बेहतर सुविधाएं मिलें।",
+      "text_caption": "Modern conservation ke liye Srimandir Heritage Corridor yaani Parikrama Project banaya gaya, taaki virasat surakshit rahe aur pilgrims ko better facilities milein.",
+      "callouts": [
+        { "label": "CONSERVATION", "color": "mint", "from": [230, 300], "to": [435, 430] },
+        { "label": "PILGRIM CORRIDOR", "color": "gold", "from": [850, 300], "to": [645, 430] }
+      ]
+    },
+    {
+      "index": 9,
+      "topicPill": "OPSC POLITY",
+      "heroMode": "svg",
+      "visualCue": "Ending binary-choice CTA quiz card asking who is the permanent Chairman of the Puri Temple Managing Committee: Gajapati Maharaja (A) vs Chief Minister (B)",
+      "text_devanagari": "ओपीएससी सवाल — पुरी मंदिर प्रबंध समिति के स्थायी अध्यक्ष कौन होते हैं? ऑप्शन ए गजपति महाराजा, या ऑप्शन बी मुख्यमंत्री? कमेंट करें।",
+      "text_caption": "OPSC sawal — Puri Mandir ke Managing Committee ke permanent Chairman kaun hote hain? A: Gajapati Maharaja | B: Chief Minister. Comment karein.",
+      "ctaBinary": {
+        "question": "Puri Mandir ke Managing Committee ke permanent Chairman kaun hote hain?",
+        "optionA": "Gajapati Maharaja",
+        "optionB": "Chief Minister",
+        "hint": "COMMENT A YA B"
+      }
+    }
+  ]
+}

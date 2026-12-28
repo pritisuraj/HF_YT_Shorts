@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-09-administration — Scene 03</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="3" data-duration="9.70" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#10B981" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.30"/>
+        <circle cx="540" cy="740" r="380" stroke="#EAB308" stroke-width="1.3" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC POLITY</span>
+    </div>
+
+    <div class="hero-stage" style="top: 235px; height: 1020px;">
+      <svg class="hero-svg hero-svg-fallback" style="display:block;" viewBox="0 0 1080 1020" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="nijogaGlow" cx="50%" cy="48%" r="44%">
+            <stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>
+            <stop offset="55%" stop-color="#EAB308" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#09100E" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <circle cx="540" cy="495" r="390" fill="url(#nijogaGlow)"/>
+
+        <!-- Outer 100+ Categories Ring -->
+        <g id="outer-ring">
+          <circle cx="540" cy="495" r="325" stroke="#10B981" stroke-width="4" stroke-dasharray="14 14" opacity="0.88"/>
+          <circle cx="540" cy="170" r="14" fill="#10B981"/>
+          <circle cx="770" cy="265" r="12" fill="#EAB308"/>
+          <circle cx="865" cy="495" r="14" fill="#10B981"/>
+          <circle cx="770" cy="725" r="12" fill="#EAB308"/>
+          <circle cx="540" cy="820" r="14" fill="#10B981"/>
+          <circle cx="310" cy="725" r="12" fill="#EAB308"/>
+          <circle cx="215" cy="495" r="14" fill="#10B981"/>
+          <circle cx="310" cy="265" r="12" fill="#EAB308"/>
+        </g>
+
+        <!-- Inner Traditional 36 Nijoga Ring -->
+        <g id="inner-ring">
+          <circle cx="540" cy="495" r="228" fill="#121E1B" fill-opacity="0.85" stroke="#EAB308" stroke-width="4.5"/>
+          <circle cx="540" cy="495" r="185" stroke="#10B981" stroke-width="2" stroke-dasharray="6 10" opacity="0.65"/>
+        </g>
+
+        <!-- Central Swatwalipi Scroll Emblem -->
+        <g id="scroll-core">
+          <rect x="434" y="392" width="212" height="206" rx="22" fill="#09100E" stroke="#EAB308" stroke-width="5"/>
+          <rect x="414" y="378" width="252" height="26" rx="13" fill="#EAB308"/>
+          <rect x="414" y="586" width="252" height="26" rx="13" fill="#EAB308"/>
+          <line x1="472" y1="438" x2="608" y2="438" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+          <line x1="472" y1="472" x2="608" y2="472" stroke="#F0FDF4" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+          <line x1="472" y1="504" x2="588" y2="504" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>
+          <line x1="472" y1="536" x2="600" y2="536" stroke="#10B981" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+          <text x="540" y="572" text-anchor="middle" fill="#EAB308" font-size="19" font-weight="800" letter-spacing="1">SWATWALIPI</text>
+        </g>
+
+        <!-- Labels on Rings -->
+        <rect x="316" y="88" width="448" height="62" rx="31" fill="#121E1B" stroke="#10B981" stroke-width="3"/>
+        <text x="540" y="128" text-anchor="middle" fill="#F0FDF4" font-size="28" font-weight="800" letter-spacing="1.4">36 → 100+ CATEGORIES</text>
+
+        <rect x="276" y="866" width="528" height="66" rx="33" fill="#121E1B" stroke="#EAB308" stroke-width="3"/>
+        <text x="540" y="908" text-anchor="middle" fill="#EAB308" font-size="26" font-weight="800" letter-spacing="1.4">RECORD OF RIGHTS (ROLES)</text>
+
+        <!-- Highlight Ring (Loupe Target) -->
+        <circle cx="540" cy="495" r="122" stroke="#EAB308" stroke-width="3" stroke-dasharray="10 8" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill mint" style="left: 44px; top: 204px;">CHHATISA NIJOGA</div>
+      <div id="co-right" class="callout-pill gold" style="right: 44px; top: 204px;">SWATWALIPI</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1280px;">
+      <span class="mint">36 TRADITIONAL</span> → <span class="gold">100+ SERVITOR GUILDS</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Mandir ki daily rituals Chhatisa Nijoga se chalte hain — traditionally 36, par aaj 100 se zyada servitor categories hain, jinka division Swatwalipi se hota hai."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-09-scene-03", 9.70, function (tl, ctx) {
+      tl.fromTo("#inner-ring",
+        { scale: 0.72, opacity: 0, svgOrigin: "540 495" },
+        { scale: 1, opacity: 1, svgOrigin: "540 495", duration: 0.65, ease: "back.out(1.5)" },
+        0.1
+      );
+      tl.fromTo("#outer-ring",
+        { scale: 0.68, opacity: 0, svgOrigin: "540 495" },
+        { scale: 1, opacity: 1, svgOrigin: "540 495", duration: 0.75, ease: "back.out(1.4)" },
+        0.35
+      );
+      tl.fromTo("#scroll-core",
+        { scale: 0.72, opacity: 0, svgOrigin: "540 495" },
+        { scale: 1, opacity: 1, svgOrigin: "540 495", duration: 0.6, ease: "back.out(1.6)" },
+        0.9
+      );
+      tl.to("#outer-ring", { rotation: 24, duration: 9.70, ease: "none", svgOrigin: "540 495" }, 0);
+      tl.to("#inner-ring", { rotation: -14, duration: 9.70, ease: "none", svgOrigin: "540 495" }, 0);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.25);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.45, ease: "back.out(1.7)" }, 0.55);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.2);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

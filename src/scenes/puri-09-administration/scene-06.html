@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-09-administration — Scene 06</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="6" data-duration="11.90" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#10B981" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="380" stroke="#EAB308" stroke-width="1.3" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC POLITY</span>
+    </div>
+
+    <div class="hero-stage" style="top: 250px; height: 990px;">
+      <svg class="hero-svg hero-svg-fallback" style="display:block;" viewBox="0 0 1080 990" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Node 1: Odisha Legislature -->
+        <g id="node-1">
+          <rect x="170" y="70" width="740" height="148" rx="34" fill="#121E1B" stroke="#10B981" stroke-width="4.5"/>
+          <text x="540" y="132" text-anchor="middle" fill="#10B981" font-size="26" font-weight="800" letter-spacing="2">STEP 1 • ENACTED BY</text>
+          <text x="540" y="180" text-anchor="middle" fill="#F0FDF4" font-size="40" font-weight="800">Odisha Legislature</text>
+        </g>
+
+        <!-- Arrow 1 -->
+        <g id="arr-1">
+          <line x1="540" y1="218" x2="540" y2="286" stroke="#EAB308" stroke-width="5" stroke-dasharray="10 8"/>
+          <polygon points="524,274 556,274 540,296" fill="#EAB308"/>
+        </g>
+
+        <!-- Node 2: Shri Jagannath Temple Act 1955 -->
+        <g id="node-2">
+          <rect x="130" y="298" width="820" height="162" rx="34" fill="#121E1B" stroke="#EAB308" stroke-width="5"/>
+          <text x="540" y="362" text-anchor="middle" fill="#EAB308" font-size="26" font-weight="800" letter-spacing="2">STEP 2 • STATUTORY LAW</text>
+          <text x="540" y="416" text-anchor="middle" fill="#F0FDF4" font-size="38" font-weight="800">Shri Jagannath Temple Act, 1955</text>
+        </g>
+
+        <!-- Arrow 2 -->
+        <g id="arr-2">
+          <line x1="540" y1="460" x2="540" y2="528" stroke="#10B981" stroke-width="5" stroke-dasharray="10 8"/>
+          <polygon points="524,516 556,516 540,538" fill="#10B981"/>
+        </g>
+
+        <!-- Node 3: SJTA -->
+        <g id="node-3">
+          <rect x="170" y="540" width="740" height="148" rx="34" fill="#121E1B" stroke="#10B981" stroke-width="4.5"/>
+          <text x="540" y="602" text-anchor="middle" fill="#10B981" font-size="26" font-weight="800" letter-spacing="2">STEP 3 • BODY CORPORATE</text>
+          <text x="540" y="650" text-anchor="middle" fill="#F0FDF4" font-size="38" font-weight="800">SJTA Administration</text>
+        </g>
+
+        <!-- Arrow 3 -->
+        <g id="arr-3">
+          <line x1="540" y1="688" x2="540" y2="756" stroke="#EAB308" stroke-width="5" stroke-dasharray="10 8"/>
+          <polygon points="524,744 556,744 540,766" fill="#EAB308"/>
+        </g>
+
+        <!-- Node 4: Chief Administrator (IAS Officer) -->
+        <g id="node-4">
+          <rect x="170" y="768" width="740" height="154" rx="34" fill="#09100E" stroke="#EAB308" stroke-width="5"/>
+          <text x="540" y="830" text-anchor="middle" fill="#EAB308" font-size="26" font-weight="800" letter-spacing="2">EXECUTIVE HEAD</text>
+          <text x="540" y="880" text-anchor="middle" fill="#F0FDF4" font-size="38" font-weight="800">Chief Administrator (IAS)</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill gold" style="left: 44px; top: 204px;">TEMPLE ACT 1955</div>
+      <div id="co-right" class="callout-pill mint" style="right: 44px; top: 204px;">IAS CHIEF ADMIN</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label" style="top: 1280px;">
+      <span class="gold">STATUTORY GOVERNANCE</span> • <span class="mint">SJTA</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Transparent administration ke liye Odisha Legislature ne Shri Jagannath Temple Act 1955 banaya. Iske tahat SJTA bana, jiske Chief Administrator ek IAS officer hote hain."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-09-scene-06", 11.90, function (tl, ctx) {
+      tl.from("#node-1", { y: -28, opacity: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.2);
+      tl.from("#arr-1", { scaleY: 0, opacity: 0, transformOrigin: "540px 218px", duration: 0.3 }, 1.2);
+      tl.from("#node-2", { scale: 0.88, opacity: 0, transformOrigin: "center center", duration: 0.5, ease: "back.out(1.5)" }, 1.5);
+      tl.from("#arr-2", { scaleY: 0, opacity: 0, transformOrigin: "540px 460px", duration: 0.3 }, 3.4);
+      tl.from("#node-3", { scale: 0.88, opacity: 0, transformOrigin: "center center", duration: 0.5, ease: "back.out(1.5)" }, 3.7);
+      tl.from("#arr-3", { scaleY: 0, opacity: 0, transformOrigin: "540px 688px", duration: 0.3 }, 5.6);
+      tl.from("#node-4", { y: 28, opacity: 0, duration: 0.5, ease: "back.out(1.5)" }, 5.9);
+      ctx.ambient.pulse(tl, "#node-2", 11.90, 1.02, 3.0);
+      ctx.ambient.pulse(tl, "#node-4", 11.90, 1.02, 3.4);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.3);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.6);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.8);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

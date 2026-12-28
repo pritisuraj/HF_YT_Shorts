@@ -1,0 +1,147 @@
+{
+  "topic": "puri-05-nabakalebara",
+  "title": "Nabakalebara & Daru Brahma — Sacred Re-embodiment Ritual",
+  "series": "OPSC Puri Jagannath Temple Mini-Series (Part 5)",
+  "language": "hi-IN",
+  "pipeline": "v2",
+  "target_duration_sec": [60, 90],
+  "text_devanagari": "क्या आप जानते हैं कि पुरी के लॉर्ड जगन्नाथ अपना वुडेन बॉडी हर बारह से उन्नीस साल में चेंज करते हैं — और ये दुनिया का सबसे बड़ा सीक्रेट रिचुअल है? इसे नवकलेबर कहते हैं — नव यानी नया, कलेबर यानी शरीर। यह तब होता है जब एक साल में दो आषाढ़, यानी जोड़ आषाढ़, आते हैं। यह आठ, बारह, या उन्नीस साल में आता है। पिछली बार 2015 में हुआ था — अगला लगभग 2034 में। दारू ब्रह्म की खोज यानी वनजाग यात्रा में दैतापति सेवक नंगे पांव निकलते हैं — काकटपुर के मंगला मंदिर में स्वप्नादेश लेने। खास नीम के पेड़ पर शंख, चक्र, गदा, पद्म के निशान होते हैं। पास बांबी या सांप, कोई घोंसला नहीं, और पानी या श्मशान पास। इन पवित्र नीम के तनों से मंदिर के अंदर सीक्रेटली नए जगन्नाथ, बलभद्र, सुभद्रा और सुदर्शन गढ़े जाते हैं। फिर होती है ब्रह्म परिवर्तन की रात — घने अंधेरे में दैतापति आंखों पर पट्टी बांधकर ब्रह्म पदार्थ नए विग्रह में रखते हैं। पुराने विग्रह मंदिर परिसर के कोइली वैकुंठ में समाधि पा लेते हैं, और नए दारू ब्रह्म गर्भगृह में विराजते हैं। नवकलेबर में नए विग्रह किस पेड़ की लकड़ी से बनते हैं? ऑप्शन ए नीम, या ऑप्शन बी चंदन? कमेंट में बताइए।",
+  "text_caption": "Kya aap jaante hain ki Puri ke Lord Jagannath apna wooden body har 12 se 19 saal mein change karte hain — aur ye duniya ka sabse bada secret ritual hai? Ise Nabakalebara kehte hain — Naba yaani New, Kalebara yaani Body. Yeh tab hota hai jab ek saal mein do Ashadha, yaani Joda Ashadha, aate hain. Yeh 8, 12, ya 19 saal mein aata hai. Pichli baar 2015 mein hua tha — agla lagbhag 2034 mein. Daru Brahma ki khoj yaani Vanajaga Yatra mein Daitapati sevak nange paon nikalte hain — Kakatpur ke Mangala Temple mein swapnadesh lene. Khaas Neem ke ped par Shankha, Chakra, Gada, Padma ke nishaan hote hain. Paas anthill ya saamp, koi bird nest nahi, aur paani ya cremation ground paas. In pavitra Neem ke tanon se mandir ke andar secretly naye Jagannath, Balabhadra, Subhadra aur Sudarshana gadhe jaate hain. Phir hoti hai Brahma Parivartana ki raat — ghane andhere mein Daitapati aankhon par patti baandhkar Brahma Padartha naye vigraha mein rakhte hain. Purane vigraha mandir parisar ke Koili Vaikuntha mein samadhi pa lete hain, aur naye Daru Brahma garbhagriha mein virajte hain. Nabakalebara mein naye idols kis ped ki lakdi se bante hain? A: Neem, ya B: Sandalwood? Comment mein batayein.",
+  "palette": {
+    "bg": "#0D0A14",
+    "surface": "#1A1326",
+    "primary": "#C084FC",
+    "secondary": "#34D399",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8"
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "topicPill": "OPSC RITUALS",
+      "heroMode": "image",
+      "heroAsset": "./assets/1.png",
+      "visualCue": "Mystic midnight-plum sanctuary silhouette of the sacred wooden Daru Brahma aura with glowing lavender lotus halo, emerald neem leaves, concentric orbital rings, and 12–19 YRS / SECRET RITUAL callout pills",
+      "text_devanagari": "क्या आप जानते हैं कि पुरी के लॉर्ड जगन्नाथ अपना वुडेन बॉडी हर बारह से उन्नीस साल में चेंज करते हैं — और ये दुनिया का सबसे बड़ा सीक्रेट रिचुअल है?",
+      "text_caption": "Kya aap jaante hain ki Puri ke Lord Jagannath apna wooden body har 12 se 19 saal mein change karte hain — aur ye duniya ka sabse bada secret ritual hai?",
+      "callouts": [
+        { "label": "12–19 YR CYCLE", "color": "gold", "from": [220, 290], "to": [410, 410] },
+        { "label": "SECRET RITUAL", "color": "coral", "from": [855, 290], "to": [670, 460] }
+      ]
+    },
+    {
+      "index": 2,
+      "topicPill": "OPSC RITUALS",
+      "heroMode": "svg",
+      "visualCue": "Lunar calendar wheel diagram showing two Ashadha months (Joda Ashadha) lighting up in emerald and lavender alongside Naba (New) + Kalebara (Body) etymology badges",
+      "text_devanagari": "इसे नवकलेबर कहते हैं — नव यानी नया, कलेबर यानी शरीर। यह तब होता है जब एक साल में दो आषाढ़, यानी जोड़ आषाढ़, आते हैं।",
+      "text_caption": "Ise Nabakalebara kehte hain — Naba yaani New, Kalebara yaani Body. Yeh tab hota hai jab ek saal mein do Ashadha, yaani Joda Ashadha, aate hain.",
+      "callouts": [
+        { "label": "NABA = NEW", "color": "mint", "from": [225, 290], "to": [405, 420] },
+        { "label": "JODA ASHADHA", "color": "gold", "from": [855, 290], "to": [665, 420] }
+      ]
+    },
+    {
+      "index": 3,
+      "topicPill": "OPSC RITUALS",
+      "heroMode": "svg",
+      "visualCue": "Glowing timeline arc illustrating the 8, 12, or 19 year Nabakalebara cycle highlighting 2015 (Last) to ~2034 (Next Expected)",
+      "text_devanagari": "यह आठ, बारह, या उन्नीस साल में आता है। पिछली बार 2015 में हुआ था — अगला लगभग 2034 में।",
+      "text_caption": "Yeh 8, 12, ya 19 saal mein aata hai. Pichli baar 2015 mein hua tha — agla lagbhag 2034 mein.",
+      "callouts": [
+        { "label": "LAST: 2015", "color": "coral", "from": [235, 340], "to": [365, 510] },
+        { "label": "NEXT: ~2034", "color": "mint", "from": [845, 340], "to": [715, 510] }
+      ]
+    },
+    {
+      "index": 4,
+      "topicPill": "OPSC RITUALS",
+      "heroMode": "image",
+      "heroAsset": "./assets/4.png",
+      "visualCue": "Atmospheric flat-vector scene of barefoot Daitapati servitors on the Vanajaga Yatra path toward Mangala Temple at Kakatpur under a glowing dream-guidance halo",
+      "text_devanagari": "दारू ब्रह्म की खोज यानी वनजाग यात्रा में दैतापति सेवक नंगे पांव निकलते हैं — काकटपुर के मंगला मंदिर में स्वप्नादेश लेने।",
+      "text_caption": "Daru Brahma ki khoj yaani Vanajaga Yatra mein Daitapati sevak nange paon nikalte hain — Kakatpur ke Mangala Temple mein swapnadesh lene.",
+      "callouts": [
+        { "label": "VANAJAGA YATRA", "color": "mint", "from": [225, 290], "to": [410, 445] },
+        { "label": "SWAPNADESH", "color": "gold", "from": [850, 290], "to": [665, 420] }
+      ]
+    },
+    {
+      "index": 5,
+      "topicPill": "OPSC RITUALS",
+      "heroMode": "image",
+      "heroAsset": "./assets/5.png",
+      "visualCue": "Sacred Neem tree trunk illuminated with Shankha, Chakra, Gada, Padma marks, circular zoom-in loupe inspecting sacred markings, anthill/water icons, and no-bird-nest badge",
+      "text_devanagari": "खास नीम के पेड़ पर शंख, चक्र, गदा, पद्म के निशान होते हैं। पास बांबी या सांप, कोई घोंसला नहीं, और पानी या श्मशान पास।",
+      "text_caption": "Khaas Neem ke ped par Shankha, Chakra, Gada, Padma ke nishaan hote hain. Paas anthill ya saamp, koi bird nest nahi, aur paani ya cremation ground paas.",
+      "loupe": {
+        "enabled": true,
+        "label": "zoom karke dekho",
+        "target": [540, 495]
+      },
+      "callouts": [
+        { "label": "SHANKHA • CHAKRA", "color": "mint", "from": [225, 290], "to": [425, 430] },
+        { "label": "NO BIRD NEST", "color": "coral", "from": [855, 290], "to": [655, 390] }
+      ]
+    },
+    {
+      "index": 6,
+      "topicPill": "OPSC RITUALS",
+      "heroMode": "svg",
+      "visualCue": "Clean architectural silhouette lineup of the 4 sacred Neem logs transforming into Jagannath, Balabhadra, Subhadra, and Sudarshana Daru Brahma forms",
+      "text_devanagari": "इन पवित्र नीम के तनों से मंदिर के अंदर सीक्रेटली नए जगन्नाथ, बलभद्र, सुभद्रा और सुदर्शन गढ़े जाते हैं।",
+      "text_caption": "In pavitra Neem ke tanon se mandir ke andar secretly naye Jagannath, Balabhadra, Subhadra aur Sudarshana gadhe jaate hain.",
+      "callouts": [
+        { "label": "SACRED NEEM LOGS", "color": "mint", "from": [225, 290], "to": [425, 460] },
+        { "label": "4 DARU FORMS", "color": "gold", "from": [850, 290], "to": [665, 460] }
+      ]
+    },
+    {
+      "index": 7,
+      "topicPill": "OPSC RITUALS",
+      "heroMode": "image",
+      "heroAsset": "./assets/7.png",
+      "visualCue": "Deep midnight-darkness ritual chamber with a luminous sacred lavender Brahma Padartha energy orb transferring between two subtle veiled silhouettes",
+      "text_devanagari": "फिर होती है ब्रह्म परिवर्तन की रात — घने अंधेरे में दैतापति आंखों पर पट्टी बांधकर ब्रह्म पदार्थ नए विग्रह में रखते हैं।",
+      "text_caption": "Phir hoti hai Brahma Parivartana ki raat — ghane andhere mein Daitapati aankhon par patti baandhkar Brahma Padartha naye vigraha mein rakhte hain.",
+      "callouts": [
+        { "label": "TOTAL DARKNESS", "color": "coral", "from": [230, 290], "to": [420, 440] },
+        { "label": "BRAHMA PADARTHA", "color": "gold", "from": [850, 290], "to": [650, 450] }
+      ]
+    },
+    {
+      "index": 8,
+      "topicPill": "OPSC RITUALS",
+      "heroMode": "svg",
+      "visualCue": "Side-by-side compare-grid contrasting Old Idols buried at Koili Vaikuntha inside the temple complex versus New Daru Idols installed in the Garbhagriha",
+      "text_devanagari": "पुराने विग्रह मंदिर परिसर के कोइली वैकुंठ में समाधि पा लेते हैं, और नए दारू ब्रह्म गर्भगृह में विराजते हैं।",
+      "text_caption": "Purane vigraha mandir parisar ke Koili Vaikuntha mein samadhi pa lete hain, aur naye Daru Brahma garbhagriha mein virajte hain.",
+      "compareCards": [
+        {
+          "badge": "KOILI VAIKUNTHA",
+          "title": "Old Idols",
+          "desc": "Buried inside temple complex • Sacred Samadhi"
+        },
+        {
+          "badge": "GARBHAGRIHA",
+          "title": "New Daru Idols",
+          "desc": "Fresh sacred Neem • Brahma Padartha installed"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "topicPill": "OPSC RITUALS",
+      "heroMode": "svg",
+      "visualCue": "Ending binary-choice CTA quiz card driving comments between Neem and Sandalwood",
+      "text_devanagari": "नवकलेबर में नए विग्रह किस पेड़ की लकड़ी से बनते हैं? ऑप्शन ए नीम, या ऑप्शन बी चंदन? कमेंट में बताइए।",
+      "text_caption": "Nabakalebara mein naye idols kis ped ki lakdi se bante hain? A: Neem, ya B: Sandalwood? Comment mein batayein.",
+      "ctaBinary": {
+        "question": "Nabakalebara mein naye idols kis ped ki lakdi se bante hain?",
+        "optionA": "Neem",
+        "optionB": "Sandalwood",
+        "hint": "COMMENT A YA B"
+      }
+    }
+  ]
+}

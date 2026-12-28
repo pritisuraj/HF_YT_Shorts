@@ -1,0 +1,70 @@
+{
+  "topic": "puri-05-nabakalebara",
+  "audio": "voice.wav",
+  "duration": 76.78,
+  "fps": 30,
+  "frames": 2303,
+  "generatedAt": "2026-12-28T11:02:54.502Z",
+  "alignment": {
+    "method": "whisper-text",
+    "model": "base",
+    "language": "hi",
+    "words": 210
+  },
+  "scenes": [
+    {
+      "index": 1,
+      "start": 0,
+      "end": 9.935,
+      "duration": 9.935
+    },
+    {
+      "index": 2,
+      "start": 9.935,
+      "end": 19.56,
+      "duration": 9.625
+    },
+    {
+      "index": 3,
+      "start": 19.56,
+      "end": 26.7,
+      "duration": 7.14
+    },
+    {
+      "index": 4,
+      "start": 26.7,
+      "end": 35.52,
+      "duration": 8.82
+    },
+    {
+      "index": 5,
+      "start": 35.52,
+      "end": 45,
+      "duration": 9.48
+    },
+    {
+      "index": 6,
+      "start": 45,
+      "end": 52.9,
+      "duration": 7.9
+    },
+    {
+      "index": 7,
+      "start": 52.9,
+      "end": 61.8,
+      "duration": 8.9
+    },
+    {
+      "index": 8,
+      "start": 61.8,
+      "end": 70.14,
+      "duration": 8.34
+    },
+    {
+      "index": 9,
+      "start": 70.14,
+      "end": 76.78,
+      "duration": 6.64
+    }
+  ]
+}

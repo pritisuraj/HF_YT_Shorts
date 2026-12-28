@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-05-nabakalebara — Scene 08</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="8" data-duration="8.34" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.3"/>
+        <circle cx="540" cy="740" r="380" stroke="#34D399" stroke-width="1.2" opacity="0.22"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC RITUALS</span>
+    </div>
+
+    <div class="compare-grid topic-compare">
+      <div id="cmp-left" class="compare-card left">
+        <span class="compare-badge">KOILI VAIKUNTHA</span>
+        <div class="compare-media">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="44" y="138" width="152" height="62" rx="14" fill="#251B37" stroke="#C084FC" stroke-width="3"/>
+            <path d="M84 138 L84 86 Q120 56 156 86 L156 138" fill="#1A1326" stroke="#C084FC" stroke-width="3.5"/>
+            <line x1="62" y1="168" x2="178" y2="168" stroke="#C084FC" stroke-width="2.5" stroke-dasharray="6 6"/>
+            <circle cx="120" cy="108" r="10" fill="#94A3B8"/>
+          </svg>
+        </div>
+        <div class="compare-title">Old Idols</div>
+        <div class="compare-desc">
+          Buried inside<br/>
+          temple complex
+        </div>
+      </div>
+
+      <div id="cmp-right" class="compare-card right">
+        <span class="compare-badge">GARBHAGRIHA</span>
+        <div class="compare-media">
+          <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="110" r="68" fill="#34D399" fill-opacity="0.14"/>
+            <rect x="78" y="64" width="84" height="78" rx="22" fill="#0D0A14" stroke="#34D399" stroke-width="4"/>
+            <circle cx="104" cy="98" r="11" fill="#F8FAFC"/>
+            <circle cx="104" cy="98" r="5" fill="#0D0A14"/>
+            <circle cx="136" cy="98" r="11" fill="#F8FAFC"/>
+            <circle cx="136" cy="98" r="5" fill="#0D0A14"/>
+            <path d="M98 122 Q120 138 142 122" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+            <rect x="84" y="146" width="72" height="54" rx="14" fill="#0F3D31" stroke="#34D399" stroke-width="3.5"/>
+          </svg>
+        </div>
+        <div class="compare-title">New Daru Idols</div>
+        <div class="compare-desc">
+          Fresh sacred Neem<br/>
+          Brahma Padartha
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill coral" style="left: 44px; top: 214px;">SACRED SAMADHI</div>
+      <div id="co-right" class="callout-pill mint" style="right: 44px; top: 214px;">NEW EMBODIMENT</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      <span class="lavender">KOILI VAIKUNTHA</span> → <span class="mint">GARBHAGRIHA</span>
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Purane vigraha mandir parisar ke Koili Vaikuntha mein samadhi pa lete hain, aur naye Daru Brahma garbhagriha mein virajte hain."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-05-scene-08", 8.34, function (tl, ctx) {
+      tl.from("#cmp-left", { x: -50, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 0.25);
+      tl.from("#cmp-right", { x: 50, opacity: 0, duration: 0.55, ease: "back.out(1.4)" }, 2.6);
+      ctx.ambient.pulse(tl, "#cmp-left", 8.34, 1.02, 3.0);
+      ctx.ambient.pulse(tl, "#cmp-right", 8.34, 1.02, 3.4);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 0.6);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 3.1);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 1.1);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>

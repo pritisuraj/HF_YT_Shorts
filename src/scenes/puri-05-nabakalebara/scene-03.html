@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>puri-05-nabakalebara — Scene 03</title>
+  <link rel="stylesheet" href="../../templates/v2/base.css" />
+  <link rel="stylesheet" href="./theme.css" />
+</head>
+<body>
+  <div class="stage" data-scene="3" data-duration="7.14" data-hero-mode="svg">
+    <div class="sky"></div>
+    <div class="starfield"></div>
+    <div class="ambient-halo"></div>
+    <svg class="concentric-rings" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="rings-spin">
+        <circle cx="540" cy="740" r="460" stroke="#34D399" stroke-width="1.6" stroke-dasharray="10 16" opacity="0.28"/>
+        <circle cx="540" cy="740" r="370" stroke="#C084FC" stroke-width="1.3" opacity="0.24"/>
+      </g>
+    </svg>
+    <div class="vignette"></div>
+
+    <div class="topbar-v2">
+      <span class="topic-pill">OPSC RITUALS</span>
+    </div>
+
+    <div class="hero-stage">
+      <svg class="hero-svg" viewBox="0 0 1080 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cycle Frequency Badges at top -->
+        <g id="freq-group">
+          <rect x="130" y="130" width="240" height="120" rx="28" fill="#1A1326" stroke="#94A3B8" stroke-width="3"/>
+          <text x="250" y="186" text-anchor="middle" fill="#F8FAFC" font-size="48" font-weight="900">8</text>
+          <text x="250" y="226" text-anchor="middle" fill="#94A3B8" font-size="24" font-weight="800" letter-spacing="2">YEARS</text>
+
+          <rect x="420" y="110" width="240" height="140" rx="28" fill="#1A1326" stroke="#C084FC" stroke-width="4"/>
+          <text x="540" y="176" text-anchor="middle" fill="#C084FC" font-size="56" font-weight="900">12</text>
+          <text x="540" y="220" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" letter-spacing="2">YEARS</text>
+
+          <rect x="710" y="130" width="240" height="120" rx="28" fill="#1A1326" stroke="#34D399" stroke-width="3.5"/>
+          <text x="830" y="186" text-anchor="middle" fill="#34D399" font-size="48" font-weight="900">19</text>
+          <text x="830" y="226" text-anchor="middle" fill="#F8FAFC" font-size="24" font-weight="800" letter-spacing="2">YEARS</text>
+        </g>
+
+        <!-- Glowing Timeline Arc -->
+        <path id="arc-bg" d="M180 680 Q540 310 900 680" stroke="rgba(192,132,252,0.22)" stroke-width="18" stroke-linecap="round" fill="none"/>
+        <path id="arc-fg" d="M180 680 Q540 310 900 680" stroke="#34D399" stroke-width="10" stroke-dasharray="16 14" stroke-linecap="round" fill="none"/>
+
+        <!-- Gap pill in center of arc -->
+        <g id="gap-badge">
+          <rect x="422" y="424" width="236" height="68" rx="34" fill="#0D0A14" stroke="#FACC15" stroke-width="3"/>
+          <text x="540" y="468" text-anchor="middle" fill="#FACC15" font-size="30" font-weight="900">19 YR GAP</text>
+        </g>
+
+        <!-- 2015 Node -->
+        <g id="node-2015">
+          <circle cx="180" cy="680" r="88" fill="#1A1326" stroke="#C084FC" stroke-width="5"/>
+          <text x="180" y="676" text-anchor="middle" fill="#F8FAFC" font-size="44" font-weight="900">2015</text>
+          <text x="180" y="714" text-anchor="middle" fill="#C084FC" style="font-size:19px" font-weight="800" letter-spacing="1.2">LAST HELD</text>
+        </g>
+
+        <!-- 2034 Node -->
+        <g id="node-2034">
+          <circle cx="900" cy="680" r="94" fill="#0F3D31" stroke="#34D399" stroke-width="5"/>
+          <text x="900" y="676" text-anchor="middle" fill="#F8FAFC" font-size="44" font-weight="900">~2034</text>
+          <text x="900" y="714" text-anchor="middle" fill="#34D399" style="font-size:17px" font-weight="800" letter-spacing="1">NEXT EXPECTED</text>
+        </g>
+
+        <!-- Bottom note -->
+        <rect x="135" y="852" width="810" height="72" rx="36" fill="#1A1326" stroke="rgba(192,132,252,0.5)" stroke-width="2.5"/>
+        <text x="540" y="898" text-anchor="middle" fill="#F8FAFC" style="font-size:26px" font-weight="800">RARE OPSC EXAM FACT • JODA ASHADHA CYCLE</text>
+      </svg>
+    </div>
+
+    <div class="callout-layer">
+      <div id="co-left" class="callout-pill coral" style="left: 44px; top: 214px;">LAST: 2015</div>
+      <div id="co-right" class="callout-pill mint" style="right: 44px; top: 214px;">NEXT: ~2034</div>
+    </div>
+
+    <div id="sub-lbl" class="scene-sub-label">
+      EVERY <span class="lavender">8, 12, OR 19</span> YEARS
+    </div>
+
+    <div class="caption-zone full-width">
+      <div class="caption-v2" data-caption="Yeh 8, 12, ya 19 saal mein aata hai. Pichli baar 2015 mein hua tha — agla lagbhag 2034 mein."></div>
+    </div>
+  </div>
+
+  <script src="../../../node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="../../templates/v2/motion.js"></script>
+  <script>
+    window.registerScene("puri-05-scene-03", 7.14, function (tl, ctx) {
+      tl.from("#freq-group > rect, #freq-group > text", { y: -26, opacity: 0, stagger: 0.08, duration: 0.5, ease: "back.out(1.6)" }, 0.15);
+      tl.from("#node-2015", { scale: 0.75, opacity: 0, svgOrigin: "180 680", duration: 0.5, ease: "back.out(1.6)" }, 2.2);
+      ctx.ambient.drawLine(tl, document.getElementById("arc-fg"), 2.5, 1.4);
+      tl.from("#gap-badge", { scale: 0.75, opacity: 0, svgOrigin: "540 458", duration: 0.4, ease: "back.out(1.7)" }, 3.1);
+      tl.from("#node-2034", { scale: 0.75, opacity: 0, svgOrigin: "900 680", duration: 0.55, ease: "back.out(1.6)" }, 3.8);
+      ctx.ambient.pulse(tl, "#node-2034", 7.14, 1.03, 2.8);
+      tl.from("#co-left", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 2.4);
+      tl.from("#co-right", { y: -22, opacity: 0, duration: 0.4, ease: "back.out(1.7)" }, 4.0);
+      tl.from("#sub-lbl", { y: 16, opacity: 0, duration: 0.45, ease: "power2.out" }, 0.8);
+    }, { heroMode: "svg" });
+  </script>
+</body>
+</html>
